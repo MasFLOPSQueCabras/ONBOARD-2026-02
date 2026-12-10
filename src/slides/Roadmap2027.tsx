@@ -1,6 +1,6 @@
 import { Slide } from "../components/RevealDeck";
 import { SlideSection } from "../components/SlideSection";
-import { FeatureItem } from "../components/FeatureGrid";
+import { FeatureItem } from "../components/FeatureItem";
 
 export function Roadmap2027() {
   return (

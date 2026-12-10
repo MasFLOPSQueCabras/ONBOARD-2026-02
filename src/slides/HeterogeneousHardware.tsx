@@ -1,8 +1,8 @@
 import { Slide } from "../components/RevealDeck";
-import { SlideSection } from "../components/SlideSection";
+import { SlideParagraph, SlideSection } from "../components/SlideSection";
 import { StatementSlide } from "../components/StatementSlide";
 import { SystolicArray } from "../components/SystolicArray";
-import { FeatureItem } from "../components/FeatureGrid";
+import { FeatureItem } from "../components/FeatureItem";
 
 export function HeterogeneousHardware() {
   return (
@@ -62,15 +62,13 @@ export function HeterogeneousHardware() {
         }
         lead="Diseñadas exclusivamente para el álgebra de tensores de redes neuronales, desechando el overhead de una GPU genérica."
       >
-        <div className="max-w-[1240px]">
-          <p className="font-sans text-[14px] leading-[1.55] text-white/90 @min-[768px]/deck:text-[25px] @min-[768px]/deck:leading-[1.6]">
-            En lugar de leer y escribir registros por cada hilo en cada ciclo, la Matrix Multiply
-            Unit (<strong className="text-mfqc-yellow">MXU</strong>) de una TPU hace fluir los datos
-            como en una onda cardíaca (sístole): las entradas y pesos se deslizan rítmicamente entre
-            celdas acumuladoras adyacentes sin pasar por el banco de registros intermedio,
-            minimizando el movimiento de datos y maximizando la densidad de operaciones por vatio.
-          </p>
-        </div>
+        <SlideParagraph>
+          En lugar de leer y escribir registros por cada hilo en cada ciclo, la Matrix Multiply Unit
+          (<strong className="text-mfqc-yellow">MXU</strong>) de una TPU hace fluir los datos como
+          en una onda cardíaca (sístole): las entradas y pesos se deslizan rítmicamente entre celdas
+          acumuladoras adyacentes sin pasar por el banco de registros intermedio, minimizando el
+          movimiento de datos y maximizando la densidad de operaciones por vatio.
+        </SlideParagraph>
       </SlideSection>
 
       <SlideSection
@@ -97,16 +95,14 @@ export function HeterogeneousHardware() {
         }
         lead="Reconfigurar la topología física de un supercomputador en tiempo real usando haces de luz."
       >
-        <div className="max-w-[1240px]">
-          <p className="font-sans text-[14px] leading-[1.55] text-white/90 @min-[768px]/deck:text-[25px] @min-[768px]/deck:leading-[1.6]">
-            A escala de clúster, miles de TPUs (v4, v5p) se interconectan en{" "}
-            <strong className="text-mfqc-cyan">toros tridimensionales directos</strong> mediante
-            conmutación óptica (
-            <strong className="text-white">Optical Circuit Switches - OCS</strong>) con espejos
-            micrométricos MEMS que redirigen haces de luz en tiempo real, permitiendo reconfigurar
-            la topología física del supercomputador según el grafo específico del modelo entrenado.
-          </p>
-        </div>
+        <SlideParagraph>
+          A escala de clúster, miles de TPUs (v4, v5p) se interconectan en{" "}
+          <strong className="text-mfqc-cyan">toros tridimensionales directos</strong> mediante
+          conmutación óptica (<strong className="text-white">Optical Circuit Switches - OCS</strong>
+          ) con espejos micrométricos MEMS que redirigen haces de luz en tiempo real, permitiendo
+          reconfigurar la topología física del supercomputador según el grafo específico del modelo
+          entrenado.
+        </SlideParagraph>
       </SlideSection>
 
       {/* 3a. TENSTORRENT: NÚCLEOS TENSIX */}
@@ -121,15 +117,13 @@ export function HeterogeneousHardware() {
         }
         lead="Liderada por la leyenda del silicio Jim Keller, Tenstorrent propone una arquitectura modular basada en RISC-V orientada al flujo espacial de grafos."
       >
-        <div className="max-w-[1240px]">
-          <p className="font-sans text-[14px] leading-[1.55] text-white/90 @min-[768px]/deck:text-[25px] @min-[768px]/deck:leading-[1.6]">
-            Cada procesador Tenstorrent (Wormhole, Blackhole) contiene una cuadrícula masiva de
-            núcleos <strong className="text-mfqc-cyan">Tensix</strong>. Cada núcleo combina cinco
-            micro-procesadores <strong className="text-white">RISC-V</strong> ("baby cores")
-            dedicados a orquestar paquetes y formatos numéricos, junto con motores matemáticos
-            matriciales y memoria SRAM ultrarrápida acoplada directamente al cómputo.
-          </p>
-        </div>
+        <SlideParagraph>
+          Cada procesador Tenstorrent (Wormhole, Blackhole) contiene una cuadrícula masiva de
+          núcleos <strong className="text-mfqc-cyan">Tensix</strong>. Cada núcleo combina cinco
+          micro-procesadores <strong className="text-white">RISC-V</strong> ("baby cores") dedicados
+          a orquestar paquetes y formatos numéricos, junto con motores matemáticos matriciales y
+          memoria SRAM ultrarrápida acoplada directamente al cómputo.
+        </SlideParagraph>
       </SlideSection>
 
       {/* 3b. TENSTORRENT: NOC BIDIMENSIONAL */}
@@ -143,16 +137,14 @@ export function HeterogeneousHardware() {
         }
         lead="Sin la penalización de mantener coherencia de caché global: el silicio como un río programable de datos."
       >
-        <div className="max-w-[1240px]">
-          <p className="font-sans text-[14px] leading-[1.55] text-white/90 @min-[768px]/deck:text-[25px] @min-[768px]/deck:leading-[1.6]">
-            En lugar de gastar silicio y vatios en mantener coherencia de caché global entre cientos
-            de núcleos, Tenstorrent conecta su cuadrícula mediante una{" "}
-            <strong className="text-mfqc-yellow">red en chip (NoC) bidimensional</strong>: el
-            compilador proyecta el grafo neuronal directamente sobre la topología física, moviendo
-            paquetes de datos de núcleo a núcleo como un río programable sin atascos en memoria
-            externa.
-          </p>
-        </div>
+        <SlideParagraph>
+          En lugar de gastar silicio y vatios en mantener coherencia de caché global entre cientos
+          de núcleos, Tenstorrent conecta su cuadrícula mediante una{" "}
+          <strong className="text-mfqc-yellow">red en chip (NoC) bidimensional</strong>: el
+          compilador proyecta el grafo neuronal directamente sobre la topología física, moviendo
+          paquetes de datos de núcleo a núcleo como un río programable sin atascos en memoria
+          externa.
+        </SlideParagraph>
       </SlideSection>
 
       {/* 4a. RDMA & KERNEL BYPASS */}
@@ -167,16 +159,14 @@ export function HeterogeneousHardware() {
         }
         lead="En HPC la tarjeta de red no espera al sistema operativo: accede directamente a la memoria de otros servidores a velocidades vertiginosas."
       >
-        <div className="max-w-[1240px]">
-          <p className="font-sans text-[14px] leading-[1.55] text-white/90 @min-[768px]/deck:text-[25px] @min-[768px]/deck:leading-[1.6]">
-            En una pila de red tradicional, cada paquete TCP/IP debe atravesar múltiples capas del
-            kernel Linux, provocando cambios de contexto e interrupciones en la CPU del servidor.{" "}
-            <strong className="text-white">Remote Direct Memory Access (RDMA)</strong> rompe este
-            esquema mediante{" "}
-            <strong className="text-mfqc-yellow">kernel bypass y transferencias zero-copy</strong>:
-            la tarjeta de red lee y escribe directamente en la memoria del proceso remoto.
-          </p>
-        </div>
+        <SlideParagraph>
+          En una pila de red tradicional, cada paquete TCP/IP debe atravesar múltiples capas del
+          kernel Linux, provocando cambios de contexto e interrupciones en la CPU del servidor.{" "}
+          <strong className="text-white">Remote Direct Memory Access (RDMA)</strong> rompe este
+          esquema mediante{" "}
+          <strong className="text-mfqc-yellow">kernel bypass y transferencias zero-copy</strong>: la
+          tarjeta de red lee y escribe directamente en la memoria del proceso remoto.
+        </SlideParagraph>
       </SlideSection>
 
       {/* 4b. STATEMENT: GPUDIRECT RDMA */}
@@ -209,16 +199,14 @@ export function HeterogeneousHardware() {
         }
         lead="Las interfaces de red modernas son verdaderos aceleradores programables con hardware dedicado para telemetría y congestión."
       >
-        <div className="max-w-[1240px]">
-          <p className="font-sans text-[14px] leading-[1.55] text-white/90 @min-[768px]/deck:text-[25px] @min-[768px]/deck:leading-[1.6]">
-            Adaptadores de última generación como{" "}
-            <strong className="text-white">NVIDIA Mellanox ConnectX-7/8</strong> y{" "}
-            <strong className="text-mfqc-cyan">AMD Pensando Pollara 400</strong> no son simples
-            puertos Ethernet: integran motores de procesamiento en silicio capaces de gestionar
-            flujos de datos a <strong className="text-mfqc-yellow">400 y 800 Gb/s</strong> por
-            puerto con control de congestión adaptativo en tiempo real.
-          </p>
-        </div>
+        <SlideParagraph>
+          Adaptadores de última generación como{" "}
+          <strong className="text-white">NVIDIA Mellanox ConnectX-7/8</strong> y{" "}
+          <strong className="text-mfqc-cyan">AMD Pensando Pollara 400</strong> no son simples
+          puertos Ethernet: integran motores de procesamiento en silicio capaces de gestionar flujos
+          de datos a <strong className="text-mfqc-yellow">400 y 800 Gb/s</strong> por puerto con
+          control de congestión adaptativo en tiempo real.
+        </SlideParagraph>
       </SlideSection>
 
       {/* 5b. TELEMETRÍA & ULTRA ETHERNET */}
@@ -232,16 +220,14 @@ export function HeterogeneousHardware() {
         }
         lead="Adaptando la red al tsunami de tráfico de la inteligencia artificial generativa."
       >
-        <div className="max-w-[1240px]">
-          <p className="font-sans text-[14px] leading-[1.55] text-white/90 @min-[768px]/deck:text-[25px] @min-[768px]/deck:leading-[1.6]">
-            Estas tarjetas analizan la latencia de cada paquete y el estado de los buffers
-            intermedios en el tejido de la red, ajustando dinámicamente las ventanas de transmisión
-            para protocolos como <strong className="text-white">InfiniBand, RoCEv2</strong> y el
-            nuevo estándar abierto del{" "}
-            <strong className="text-mfqc-yellow">Ultra Ethernet Consortium (UEC)</strong>, diseñado
-            para soportar la avalancha de tráfico de la IA generativa sin pérdida de paquetes.
-          </p>
-        </div>
+        <SlideParagraph>
+          Estas tarjetas analizan la latencia de cada paquete y el estado de los buffers intermedios
+          en el tejido de la red, ajustando dinámicamente las ventanas de transmisión para
+          protocolos como <strong className="text-white">InfiniBand, RoCEv2</strong> y el nuevo
+          estándar abierto del{" "}
+          <strong className="text-mfqc-yellow">Ultra Ethernet Consortium (UEC)</strong>, diseñado
+          para soportar la avalancha de tráfico de la IA generativa sin pérdida de paquetes.
+        </SlideParagraph>
       </SlideSection>
 
       {/* 6a. DATA PROCESSING UNITS (DPUS) */}
@@ -255,16 +241,14 @@ export function HeterogeneousHardware() {
         }
         lead="La DPU convierte a la tarjeta de red en un computador autónomo que descarga por completo al procesador principal."
       >
-        <div className="max-w-[1240px]">
-          <p className="font-sans text-[14px] leading-[1.55] text-white/90 @min-[768px]/deck:text-[25px] @min-[768px]/deck:leading-[1.6]">
-            Junto a la CPU y la GPU, la <strong className="text-mfqc-yellow">DPU</strong> (NVIDIA
-            BlueField, AMD Pensando Elba) se erige como el tercer componente central del centro de
-            datos: integra una docena de núcleos ARM de 64 bits, aceleradores criptográficos y
-            controladores PCIe para descargar por completo la pila de red, el almacenamiento
-            paralelo distribuido (<strong className="text-white">Lustre / NVMe-oF</strong>) y la
-            seguridad, liberando el 100% de la CPU para cómputo de usuario.
-          </p>
-        </div>
+        <SlideParagraph>
+          Junto a la CPU y la GPU, la <strong className="text-mfqc-yellow">DPU</strong> (NVIDIA
+          BlueField, AMD Pensando Elba) se erige como el tercer componente central del centro de
+          datos: integra una docena de núcleos ARM de 64 bits, aceleradores criptográficos y
+          controladores PCIe para descargar por completo la pila de red, el almacenamiento paralelo
+          distribuido (<strong className="text-white">Lustre / NVMe-oF</strong>) y la seguridad,
+          liberando el 100% de la CPU para cómputo de usuario.
+        </SlideParagraph>
       </SlideSection>
 
       {/* 6b. IN-NETWORK COMPUTING & SHARP */}
@@ -278,15 +262,13 @@ export function HeterogeneousHardware() {
         }
         lead="Calcular operaciones matemáticas dentro del propio cable mientras los datos viajan."
       >
-        <div className="max-w-[1240px]">
-          <p className="font-sans text-[14px] leading-[1.55] text-white/90 @min-[768px]/deck:text-[25px] @min-[768px]/deck:leading-[1.6]">
-            Mediante tecnologías como <strong className="text-mfqc-cyan">NVIDIA SHARP</strong>, los
-            propios switches y DPUs calculan operaciones de reducción colectiva (
-            <strong className="text-white">AllReduce, sumas y mínimos</strong> de gradientes) dentro
-            del silicio de la red en pleno tránsito, eliminando la necesidad de reenviar datos
-            redundantes a los nodos de cálculo y acelerando el entrenamiento distribuido de IA.
-          </p>
-        </div>
+        <SlideParagraph>
+          Mediante tecnologías como <strong className="text-mfqc-cyan">NVIDIA SHARP</strong>, los
+          propios switches y DPUs calculan operaciones de reducción colectiva (
+          <strong className="text-white">AllReduce, sumas y mínimos</strong> de gradientes) dentro
+          del silicio de la red en pleno tránsito, eliminando la necesidad de reenviar datos
+          redundantes a los nodos de cálculo y acelerando el entrenamiento distribuido de IA.
+        </SlideParagraph>
       </SlideSection>
     </Slide>
   );

@@ -5,7 +5,7 @@ export interface HardwareFact {
   referenceDate: string;
 }
 
-export interface HardwareMetric extends HardwareFact {
+interface HardwareMetric extends HardwareFact {
   value: number;
 }
 

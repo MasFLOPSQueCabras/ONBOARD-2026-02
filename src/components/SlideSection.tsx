@@ -48,3 +48,11 @@ export function SlideSection({
     </section>
   );
 }
+
+export function SlideParagraph({ children }: { children: ReactNode }) {
+  return (
+    <p className="max-w-[1240px] font-sans text-[14px] leading-[1.55] text-white/90 @min-[768px]/deck:text-[25px] @min-[768px]/deck:leading-[1.6]">
+      {children}
+    </p>
+  );
+}

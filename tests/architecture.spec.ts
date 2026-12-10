@@ -1,12 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
-import type {} from "../src/components/RevealDeck";
+import { openDeck, expectSlideFits } from "./support/deck";
 
 const sequence = "[data-compute-transformation]";
-async function ready(page: Page, url = "./#/what-is-hpc") {
-  await page.goto(url);
-  await page.waitForFunction(() => window.RevealDeck?.isReady());
-  await page.evaluate(() => document.fonts.ready);
-}
 async function expectStage(page: Page, stage: "laptop" | "gpu" | "node") {
   await expect(
     page.locator(`${sequence} .motion-screen [data-stage-copy="${stage}"]`),
@@ -16,23 +11,8 @@ async function expectStage(page: Page, stage: "laptop" | "gpu" | "node") {
     "1",
   );
 }
-async function fits(page: Page, selector = "section.present:not(.stack)") {
-  expect(
-    await page.locator(selector).evaluate((slide) => {
-      const outer = slide.getBoundingClientRect();
-      return [...slide.querySelectorAll("h2, h3, p, svg, figcaption, .diagram-steps")]
-        .filter((el) => el.getClientRects().length && getComputedStyle(el).visibility !== "hidden")
-        .every((el) => {
-          const b = el.getBoundingClientRect();
-          return (
-            b.left >= outer.left - 1 &&
-            b.right <= outer.right + 1 &&
-            b.top >= outer.top - 1 &&
-            b.bottom <= outer.bottom + 1
-          );
-        });
-    }),
-  ).toBe(true);
+function expectArchitectureFits(page: Page, selector = "section.present:not(.stack)") {
+  return expectSlideFits(page.locator(selector), "h2,h3,p,svg,figcaption,.diagram-steps", 1);
 }
 
 test.beforeEach(async ({ page }) => {
@@ -45,7 +25,7 @@ test("architecture fragments advance and reverse; the same node continues into t
   page,
 }, testInfo) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await ready(page);
+  await openDeck(page, "./#/what-is-hpc");
   await expectStage(page, "laptop");
   await page.keyboard.press("Space");
   await expectStage(page, "gpu");
@@ -103,27 +83,27 @@ for (const viewport of [
     page,
   }, testInfo) => {
     await page.setViewportSize(viewport);
-    await ready(page);
+    await openDeck(page, "./#/what-is-hpc");
     for (const stage of ["laptop", "gpu", "node"] as const) {
       await expectStage(page, stage);
-      await fits(page);
+      await expectArchitectureFits(page);
       await page.screenshot({ path: testInfo.outputPath(`${stage}.png`) });
       await page.keyboard.press("Space");
     }
     await expect(page.locator("[data-connected-cluster]")).toBeVisible();
-    await fits(page);
+    await expectArchitectureFits(page);
     await page.screenshot({ path: testInfo.outputPath("cluster.png") });
     await page.keyboard.press("p");
     await page.setViewportSize({ width: viewport.height, height: viewport.width });
     await expectStage(page, "node");
-    await fits(page);
+    await expectArchitectureFits(page);
   });
 }
 
 test("direct PDF shows the complete static sequence; normal print restores the current step", async ({
   page,
 }, testInfo) => {
-  await ready(page, "./?print-pdf");
+  await openDeck(page, "./?print-pdf");
   await expect(page.locator(".pdf-page").last()).toBeVisible();
   await expect(page.locator(`${sequence} > .motion-screen`)).toBeHidden();
   await expect(page.locator(`${sequence} .compute-print-stage`)).toHaveCount(3);
@@ -137,14 +117,14 @@ test("direct PDF shows the complete static sequence; normal print restores the c
       0,
     );
   }
-  await fits(page, "section:has(> .box-border [data-compute-transformation])");
-  await fits(page, "section:has(> .box-border [data-connected-cluster])");
+  await expectArchitectureFits(page, "section:has(> .box-border [data-compute-transformation])");
+  await expectArchitectureFits(page, "section:has(> .box-border [data-connected-cluster])");
   await page.pdf({
     path: testInfo.outputPath("architecture.pdf"),
     preferCSSPageSize: true,
     printBackground: true,
   });
-  await ready(page);
+  await openDeck(page, "./#/what-is-hpc");
   for (const step of [-1, 0]) {
     await page.evaluate(
       (step) =>
@@ -159,7 +139,7 @@ test("direct PDF shows the complete static sequence; normal print restores the c
     await page.emulateMedia({ media: "print" });
     await expect(page.locator(`${sequence} > .motion-screen`)).toBeHidden();
     await expect(page.locator(`${sequence} .compute-print-sequence`)).toBeVisible();
-    await fits(page, "section:has(> .box-border [data-compute-transformation])");
+    await expectArchitectureFits(page, "section:has(> .box-border [data-compute-transformation])");
     await page.evaluate(
       () =>
         new Promise<void>((resolve) =>
@@ -185,7 +165,7 @@ test("diagram motion does not change the rasterization of the text below it", as
 }, testInfo) => {
   await page.setViewportSize({ width: 878, height: 900 });
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await ready(page);
+  await openDeck(page, "./#/what-is-hpc");
   for (const step of [0, 1, 0]) {
     await page.evaluate(async (step) => {
       window.RevealDeck?.slide(

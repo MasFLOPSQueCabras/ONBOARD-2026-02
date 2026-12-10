@@ -15,7 +15,7 @@ export default defineConfig({
       manifest: false,
       workbox: {
         cacheId: "mfqc-onboard",
-        globPatterns: ["**/*.{html,js,css,svg,png,jpg,jpeg,webp,woff,woff2}"],
+        globPatterns: ["**/*.{html,js,css,svg,png,jpg,jpeg,webp,woff2}"],
         navigateFallback: null,
         directoryIndex: "index.html",
         ignoreURLParametersMatching: [/^(poster|layout|print-pdf)$/, /^utm_/, /^fbclid$/],

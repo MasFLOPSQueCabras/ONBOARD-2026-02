@@ -1,0 +1,12 @@
+{
+  "entry": ["src/main.tsx", "src/posters/main.tsx", "emails/*.tsx", "scripts/*.ts"],
+  "project": [
+    "src/**/*.{ts,tsx,css}",
+    "emails/**/*.tsx",
+    "scripts/**/*.ts",
+    "tests/**/*.ts",
+    "*.ts",
+  ],
+  // AGENTS.md invokes the local intent CLI to discover and load repository skills.
+  "ignoreDependencies": ["@tanstack/intent"],
+}

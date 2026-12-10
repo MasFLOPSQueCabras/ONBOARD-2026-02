@@ -1,7 +1,7 @@
 import { Slide } from "../components/RevealDeck";
 import carlaGroupPhoto from "../assets/CARLA_SCC_GROUP.jpeg";
 import { SlideSection } from "../components/SlideSection";
-import { FeatureItem } from "../components/FeatureGrid";
+import { FeatureItem } from "../components/FeatureItem";
 
 export function CarlaSCC2026() {
   return (

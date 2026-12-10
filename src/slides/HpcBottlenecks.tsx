@@ -1,5 +1,5 @@
 import { Slide } from "../components/RevealDeck";
-import { SlideSection } from "../components/SlideSection";
+import { SlideParagraph, SlideSection } from "../components/SlideSection";
 import { StatementSlide } from "../components/StatementSlide";
 import { HardwarePacketFlow } from "../components/HardwarePacketFlow";
 
@@ -61,18 +61,15 @@ export function HpcBottlenecks() {
         }
         lead="Conectar decenas de miles de aceleradores a 800 Gb/s exige conmutadores de cientos de puertos y topologías no bloqueantes."
       >
-        <div className="max-w-[1240px]">
-          <p className="font-sans text-[14px] leading-[1.55] text-white/90 @min-[768px]/deck:text-[25px] @min-[768px]/deck:leading-[1.6]">
-            A escala de centro de datos, los clústeres despliegan conmutadores gigantescos de alta
-            radix (
-            <strong className="text-white">NVSwitch, InfiniBand Quantum-2, Ultra Ethernet</strong>)
-            organizados en topologías de red no bloqueantes como{" "}
-            <strong className="text-mfqc-yellow">Fat-Tree</strong> o{" "}
-            <strong className="text-mfqc-cyan">Dragonfly+</strong>. La meta es garantizar múltiples
-            caminos de comunicación sin cuellos de botella estructurales entre cualquier par de
-            nodos.
-          </p>
-        </div>
+        <SlideParagraph>
+          A escala de centro de datos, los clústeres despliegan conmutadores gigantescos de alta
+          radix (
+          <strong className="text-white">NVSwitch, InfiniBand Quantum-2, Ultra Ethernet</strong>)
+          organizados en topologías de red no bloqueantes como{" "}
+          <strong className="text-mfqc-yellow">Fat-Tree</strong> o{" "}
+          <strong className="text-mfqc-cyan">Dragonfly+</strong>. La meta es garantizar múltiples
+          caminos de comunicación sin cuellos de botella estructurales entre cualquier par de nodos.
+        </SlideParagraph>
       </SlideSection>
 
       {/* 2b. CONGESTIÓN Y HEAD-OF-LINE BLOCKING */}
@@ -130,16 +127,13 @@ export function HpcBottlenecks() {
         }
         lead="Un único enlace rezagado transforma cientos de millones de dólares en silicio ocioso."
       >
-        <div className="max-w-[1240px]">
-          <p className="font-sans text-[14px] leading-[1.55] text-white/90 @min-[768px]/deck:text-[25px] @min-[768px]/deck:leading-[1.6]">
-            Esto genera la tiranía de la{" "}
-            <strong className="text-white">latencia de cola (tail latency)</strong>: si un solo
-            enlace sufre fluctuación térmica (<em>jitter</em>), una retransmisión por pérdida de
-            paquetes o contención transitoria, ese único rezagado (<em>straggler</em>) detiene en
-            seco a decenas de miles de GPUs de última generación, multiplicando los tiempos de
-            entrenamiento.
-          </p>
-        </div>
+        <SlideParagraph>
+          Esto genera la tiranía de la{" "}
+          <strong className="text-white">latencia de cola (tail latency)</strong>: si un solo enlace
+          sufre fluctuación térmica (<em>jitter</em>), una retransmisión por pérdida de paquetes o
+          contención transitoria, ese único rezagado (<em>straggler</em>) detiene en seco a decenas
+          de miles de GPUs de última generación, multiplicando los tiempos de entrenamiento.
+        </SlideParagraph>
       </SlideSection>
 
       {/* 4a. LITOGRAFÍA EUV & TRANSISTORES GAA */}
@@ -154,17 +148,15 @@ export function HpcBottlenecks() {
         }
         lead="Al aproximarse a las dimensiones de un átomo de silicio, la litografía tradicional colisiona frontalmente contra la mecánica cuántica."
       >
-        <div className="max-w-[1240px]">
-          <p className="font-sans text-[14px] leading-[1.55] text-white/90 @min-[768px]/deck:text-[25px] @min-[768px]/deck:leading-[1.6]">
-            En la era de los nodos sub-2 nm y la escala Angstrom (
-            <strong className="text-white">2 nm, A16, 14A</strong>), la fabricación de chips exige
-            escáneres ópticos de radiación ultravioleta extrema{" "}
-            <strong className="text-mfqc-yellow">EUV High-NA (0.55 NA)</strong>. A estas escalas,
-            los transistores FinFET tradicionales son reemplazados por nanocintas apiladas{" "}
-            <em>Gate-All-Around (GAA)</em>, donde la compuerta envuelve por completo el canal de
-            silicio para suprimir fugas cuánticas por efecto túnel.
-          </p>
-        </div>
+        <SlideParagraph>
+          En la era de los nodos sub-2 nm y la escala Angstrom (
+          <strong className="text-white">2 nm, A16, 14A</strong>), la fabricación de chips exige
+          escáneres ópticos de radiación ultravioleta extrema{" "}
+          <strong className="text-mfqc-yellow">EUV High-NA (0.55 NA)</strong>. A estas escalas, los
+          transistores FinFET tradicionales son reemplazados por nanocintas apiladas{" "}
+          <em>Gate-All-Around (GAA)</em>, donde la compuerta envuelve por completo el canal de
+          silicio para suprimir fugas cuánticas por efecto túnel.
+        </SlideParagraph>
       </SlideSection>
 
       {/* 4b. BACKSIDE POWER DELIVERY */}
@@ -178,16 +170,14 @@ export function HpcBottlenecks() {
         }
         lead="Mover los rieles de suministro eléctrico al reverso del silicio para eliminar la resistencia parásita."
       >
-        <div className="max-w-[1240px]">
-          <p className="font-sans text-[14px] leading-[1.55] text-white/90 @min-[768px]/deck:text-[25px] @min-[768px]/deck:leading-[1.6]">
-            Para resolver la resistencia parásita en las líneas de potencia, la industria introduce
-            la alimentación por el reverso:{" "}
-            <strong className="text-mfqc-cyan">Backside Power Delivery</strong> (PowerVia). Mover
-            los rieles de suministro eléctrico al reverso del die elimina caídas críticas de voltaje
-            (<em>IR drop</em>) y libera la cara frontal exclusivamente para pistas de señal de
-            altísima velocidad.
-          </p>
-        </div>
+        <SlideParagraph>
+          Para resolver la resistencia parásita en las líneas de potencia, la industria introduce la
+          alimentación por el reverso:{" "}
+          <strong className="text-mfqc-cyan">Backside Power Delivery</strong> (PowerVia). Mover los
+          rieles de suministro eléctrico al reverso del die elimina caídas críticas de voltaje (
+          <em>IR drop</em>) y libera la cara frontal exclusivamente para pistas de señal de altísima
+          velocidad.
+        </SlideParagraph>
       </SlideSection>
 
       {/* 5a. EL LÍMITE DE RETÍCULO */}
@@ -202,14 +192,12 @@ export function HpcBottlenecks() {
         }
         lead="Construir megachips de una sola pieza ya no es viable física ni económicamente: el silicio monolítico ha muerto."
       >
-        <div className="max-w-[1240px]">
-          <p className="font-sans text-[14px] leading-[1.55] text-white/90 @min-[768px]/deck:text-[25px] @min-[768px]/deck:leading-[1.6]">
-            Un acelerador moderno de IA o HPC superaría con creces el límite físico de retículo de
-            las máquinas de litografía (<strong className="text-white">~858 mm²</strong>). Intentar
-            fabricar un die gigante monolítico se traduce en rendimientos de oblea (<em>yield</em>)
-            desastrosos y costos multimillonarios por cada chip funcional.
-          </p>
-        </div>
+        <SlideParagraph>
+          Un acelerador moderno de IA o HPC superaría con creces el límite físico de retículo de las
+          máquinas de litografía (<strong className="text-white">~858 mm²</strong>). Intentar
+          fabricar un die gigante monolítico se traduce en rendimientos de oblea (<em>yield</em>)
+          desastrosos y costos multimillonarios por cada chip funcional.
+        </SlideParagraph>
       </SlideSection>
 
       {/* 5b. CHIPLETS & COWOS 3D */}
@@ -223,17 +211,15 @@ export function HpcBottlenecks() {
         }
         lead="El futuro del cómputo radica en la modularidad 3D con micro-bumps y sustratos de alta densidad."
       >
-        <div className="max-w-[1240px]">
-          <p className="font-sans text-[14px] leading-[1.55] text-white/90 @min-[768px]/deck:text-[25px] @min-[768px]/deck:leading-[1.6]">
-            La respuesta universal es la{" "}
-            <strong className="text-mfqc-yellow">arquitectura de chiplets</strong>: el procesador se
-            descompone en dies especializados interconectados a través de sustratos de silicio
-            pasivo o activo de ultra alta densidad (
-            <strong className="text-white">TSMC CoWoS</strong>, Intel EMIB) y apilamiento 3D (
-            <strong className="text-mfqc-cyan">TSMC SoIC</strong>), rodeando los núcleos con pilas
-            verticales de memoria HBM3e con miles de micro-bumps por milímetro cuadrado.
-          </p>
-        </div>
+        <SlideParagraph>
+          La respuesta universal es la{" "}
+          <strong className="text-mfqc-yellow">arquitectura de chiplets</strong>: el procesador se
+          descompone en dies especializados interconectados a través de sustratos de silicio pasivo
+          o activo de ultra alta densidad (<strong className="text-white">TSMC CoWoS</strong>, Intel
+          EMIB) y apilamiento 3D (<strong className="text-mfqc-cyan">TSMC SoIC</strong>), rodeando
+          los núcleos con pilas verticales de memoria HBM3e con miles de micro-bumps por milímetro
+          cuadrado.
+        </SlideParagraph>
       </SlideSection>
 
       {/* 6a. EL COBRE TOCA TECHO */}
@@ -247,15 +233,12 @@ export function HpcBottlenecks() {
         }
         lead="A velocidades de 800G y 1.6T, enviar electrones por cables de cobre genera pérdidas resistivas inasumibles."
       >
-        <div className="max-w-[1240px]">
-          <p className="font-sans text-[14px] leading-[1.55] text-white/90 @min-[768px]/deck:text-[25px] @min-[768px]/deck:leading-[1.6]">
-            A frecuencias de decenas de gigahercios por canal SerDes, el efecto pelicular y la
-            atenuación disipan la señal eléctrica en apenas uno o dos metros. Los cables de cobre
-            directos (DAC) se vuelven tan gruesos, rígidos y calientes que saturan el volumen físico
-            de los racks y disipan vatios preciosos únicamente en vencer la resistencia del
-            conductor.
-          </p>
-        </div>
+        <SlideParagraph>
+          A frecuencias de decenas de gigahercios por canal SerDes, el efecto pelicular y la
+          atenuación disipan la señal eléctrica en apenas uno o dos metros. Los cables de cobre
+          directos (DAC) se vuelven tan gruesos, rígidos y calientes que saturan el volumen físico
+          de los racks y disipan vatios preciosos únicamente en vencer la resistencia del conductor.
+        </SlideParagraph>
       </SlideSection>
 
       {/* 6b. CO-PACKAGED OPTICS (CPO) */}
@@ -269,16 +252,14 @@ export function HpcBottlenecks() {
         }
         lead="Integrar motores fotónicos directamente en el sustrato del procesador o switch."
       >
-        <div className="max-w-[1240px]">
-          <p className="font-sans text-[14px] leading-[1.55] text-white/90 @min-[768px]/deck:text-[25px] @min-[768px]/deck:leading-[1.6]">
-            La respuesta disruptiva es{" "}
-            <strong className="text-mfqc-cyan">Co-Packaged Optics (CPO)</strong>: en lugar de
-            convertir señales eléctricas a ópticas en transceptores del panel frontal, se integran{" "}
-            <strong className="text-white">motores fotónicos de silicio (Silicon Photonics)</strong>{" "}
-            directamente en el sustrato del procesador. Los fotones nacen a milímetros de los
-            núcleos, recortando drásticamente la latencia y el consumo energético de la red.
-          </p>
-        </div>
+        <SlideParagraph>
+          La respuesta disruptiva es{" "}
+          <strong className="text-mfqc-cyan">Co-Packaged Optics (CPO)</strong>: en lugar de
+          convertir señales eléctricas a ópticas en transceptores del panel frontal, se integran{" "}
+          <strong className="text-white">motores fotónicos de silicio (Silicon Photonics)</strong>{" "}
+          directamente en el sustrato del procesador. Los fotones nacen a milímetros de los núcleos,
+          recortando drásticamente la latencia y el consumo energético de la red.
+        </SlideParagraph>
       </SlideSection>
 
       {/* 7a. TERMODINÁMICA: 1,000 W POR SOCKET */}
@@ -292,15 +273,13 @@ export function HpcBottlenecks() {
         }
         lead="Los ventiladores ruidosos han tocado techo: remover calor masivo de un área milimétrica exige física de fluidos."
       >
-        <div className="max-w-[1240px]">
-          <p className="font-sans text-[14px] leading-[1.55] text-white/90 @min-[768px]/deck:text-[25px] @min-[768px]/deck:leading-[1.6]">
-            Con procesadores superando los{" "}
-            <strong className="text-mfqc-yellow">1,000 W por socket</strong> y densidades de rack de
-            100 a 130+ kW, el enfriamiento por aire forzado es físicamente inviable: requeriría
-            turbinas que consumirían más electricidad que los propios cálculos y provocarían
-            estrangulamiento térmico (<em>thermal throttling</em>) inmediato en los nodos.
-          </p>
-        </div>
+        <SlideParagraph>
+          Con procesadores superando los{" "}
+          <strong className="text-mfqc-yellow">1,000 W por socket</strong> y densidades de rack de
+          100 a 130+ kW, el enfriamiento por aire forzado es físicamente inviable: requeriría
+          turbinas que consumirían más electricidad que los propios cálculos y provocarían
+          estrangulamiento térmico (<em>thermal throttling</em>) inmediato en los nodos.
+        </SlideParagraph>
       </SlideSection>
 
       {/* 7b. DIRECT LIQUID COOLING & INMERSIÓN */}
@@ -314,16 +293,14 @@ export function HpcBottlenecks() {
         }
         lead="Placas frías con agua tibia y fluidos dieléctricos con transferencia de calor por cambio de fase."
       >
-        <div className="max-w-[1240px]">
-          <p className="font-sans text-[14px] leading-[1.55] text-white/90 @min-[768px]/deck:text-[25px] @min-[768px]/deck:leading-[1.6]">
-            Los centros de datos de supercómputo han hecho la transición obligatoria a{" "}
-            <strong className="text-mfqc-cyan">Direct Liquid Cooling (DLC)</strong> mediante placas
-            frías que bombean agua tibia (~30–45 °C) acopladas directamente sobre el silicio con
-            CDUs, o a <strong className="text-white">inmersión bifásica</strong>, donde los
-            servidores completos se sumergen en fluidos dieléctricos que hierven al contacto con el
-            chip transfiriendo calor con eficiencia extrema.
-          </p>
-        </div>
+        <SlideParagraph>
+          Los centros de datos de supercómputo han hecho la transición obligatoria a{" "}
+          <strong className="text-mfqc-cyan">Direct Liquid Cooling (DLC)</strong> mediante placas
+          frías que bombean agua tibia (~30–45 °C) acopladas directamente sobre el silicio con CDUs,
+          o a <strong className="text-white">inmersión bifásica</strong>, donde los servidores
+          completos se sumergen en fluidos dieléctricos que hierven al contacto con el chip
+          transfiriendo calor con eficiencia extrema.
+        </SlideParagraph>
       </SlideSection>
 
       {/* 8a. CONSUMO ELÉCTRICO GIGAWATT */}
@@ -338,14 +315,12 @@ export function HpcBottlenecks() {
         }
         lead="El techo de cristal para la próxima era de la IA y el supercómputo ya no son los transistores, sino la capacidad física de la red eléctrica."
       >
-        <div className="max-w-[1240px]">
-          <p className="font-sans text-[14px] leading-[1.55] text-white/90 @min-[768px]/deck:text-[25px] @min-[768px]/deck:leading-[1.6]">
-            Los clústeres proyectados para la frontera de la inteligencia artificial demandan entre{" "}
-            <strong className="text-mfqc-yellow">cientos de megavatios y más de 1 Gigavatio</strong>{" "}
-            de potencia eléctrica continua por instalación: el consumo equivalente al de una ciudad
-            entera, colapsando la capacidad de las subestaciones y líneas de transmisión regionales.
-          </p>
-        </div>
+        <SlideParagraph>
+          Los clústeres proyectados para la frontera de la inteligencia artificial demandan entre{" "}
+          <strong className="text-mfqc-yellow">cientos de megavatios y más de 1 Gigavatio</strong>{" "}
+          de potencia eléctrica continua por instalación: el consumo equivalente al de una ciudad
+          entera, colapsando la capacidad de las subestaciones y líneas de transmisión regionales.
+        </SlideParagraph>
       </SlideSection>
 
       {/* 8b. REACTORES SMR & GREEN500 */}
@@ -359,15 +334,13 @@ export function HpcBottlenecks() {
         }
         lead="Sin eficiencia energética extrema, ningún algoritmo a gran escala puede desplegarse en el planeta."
       >
-        <div className="max-w-[1240px]">
-          <p className="font-sans text-[14px] leading-[1.55] text-white/90 @min-[768px]/deck:text-[25px] @min-[768px]/deck:leading-[1.6]">
-            Esta crisis impulsa contratos directos con centrales nucleares, inversiones masivas en{" "}
-            <strong className="text-mfqc-cyan">Reactores Modulares Pequeños (SMRs)</strong>{" "}
-            dedicados en el campus del datacenter y una obsesión absoluta por la métrica reina del
-            supercómputo: el ranking <strong className="text-white">Green500</strong> y los{" "}
-            <strong className="text-white">GFLOPS por Vatio</strong>.
-          </p>
-        </div>
+        <SlideParagraph>
+          Esta crisis impulsa contratos directos con centrales nucleares, inversiones masivas en{" "}
+          <strong className="text-mfqc-cyan">Reactores Modulares Pequeños (SMRs)</strong> dedicados
+          en el campus del datacenter y una obsesión absoluta por la métrica reina del supercómputo:
+          el ranking <strong className="text-white">Green500</strong> y los{" "}
+          <strong className="text-white">GFLOPS por Vatio</strong>.
+        </SlideParagraph>
       </SlideSection>
 
       {/* 9a. JERARQUÍAS PROFUNDAS DE MEMORIA */}
@@ -382,16 +355,14 @@ export function HpcBottlenecks() {
         }
         lead="En un acelerador moderno no existe una sola memoria: dominar el rendimiento exige orquestar datos a través de una pirámide vertical de latencias."
       >
-        <div className="max-w-[1240px]">
-          <p className="font-sans text-[14px] leading-[1.55] text-white/90 @min-[768px]/deck:text-[25px] @min-[768px]/deck:leading-[1.6]">
-            Un chip de cómputo avanzado alberga múltiples niveles de almacenamiento interno con
-            características radicalmente opuestas: registros vectoriales privados de velocidad de
-            ciclo cero, memoria compartida (<strong className="text-white">SRAM</strong>) de baja
-            latencia por Streaming Multiprocessor, y memorias apiladas{" "}
-            <strong className="text-mfqc-yellow">HBM3e</strong> con varios terabytes por segundo de
-            ancho de banda agregado.
-          </p>
-        </div>
+        <SlideParagraph>
+          Un chip de cómputo avanzado alberga múltiples niveles de almacenamiento interno con
+          características radicalmente opuestas: registros vectoriales privados de velocidad de
+          ciclo cero, memoria compartida (<strong className="text-white">SRAM</strong>) de baja
+          latencia por Streaming Multiprocessor, y memorias apiladas{" "}
+          <strong className="text-mfqc-yellow">HBM3e</strong> con varios terabytes por segundo de
+          ancho de banda agregado.
+        </SlideParagraph>
       </SlideSection>
 
       {/* 9b. LA PENALIZACIÓN DE ESCALÓN */}
@@ -406,16 +377,13 @@ export function HpcBottlenecks() {
         }
         lead="Mantener el flujo de datos lo más cerca posible de las unidades de cálculo en todo momento."
       >
-        <div className="max-w-[1240px]">
-          <p className="font-sans text-[14px] leading-[1.55] text-white/90 @min-[768px]/deck:text-[25px] @min-[768px]/deck:leading-[1.6]">
-            Subir un escalón innecesario en la jerarquía (por ejemplo, permitir que un tensor de uso
-            frecuente resida en HBM en lugar de en SRAM compartida o registros) penaliza el tiempo
-            de acceso en{" "}
-            <strong className="text-mfqc-cyan">órdenes de magnitud (10× a 100×)</strong>. El arte
-            del cómputo de alto rendimiento consiste en diseñar software que respete estrictamente
-            la jerarquía física del chip.
-          </p>
-        </div>
+        <SlideParagraph>
+          Subir un escalón innecesario en la jerarquía (por ejemplo, permitir que un tensor de uso
+          frecuente resida en HBM en lugar de en SRAM compartida o registros) penaliza el tiempo de
+          acceso en <strong className="text-mfqc-cyan">órdenes de magnitud (10× a 100×)</strong>. El
+          arte del cómputo de alto rendimiento consiste en diseñar software que respete
+          estrictamente la jerarquía física del chip.
+        </SlideParagraph>
       </SlideSection>
 
       {/* 10a. ASINCRONÍA & TMA */}
@@ -429,16 +397,14 @@ export function HpcBottlenecks() {
         }
         lead="Tener silicio de última generación no garantiza velocidad: sin asincronía agresiva, los motores matriciales pasan la mayor parte del tiempo durmiendo."
       >
-        <div className="max-w-[1240px]">
-          <p className="font-sans text-[14px] leading-[1.55] text-white/90 @min-[768px]/deck:text-[25px] @min-[768px]/deck:leading-[1.6]">
-            Para evitar que los núcleos de cómputo se detengan a esperar transferencias de memoria,
-            arquitecturas modernas como NVIDIA Hopper y Blackwell incorporan motores de copia por
-            hardware independientes, como el{" "}
-            <strong className="text-mfqc-cyan">Tensor Memory Accelerator (TMA)</strong>. El TMA
-            transfiere bloques multidimensionales entre memoria global y SRAM de forma completamente
-            asíncrona mientras los núcleos ejecutan operaciones matemáticas concurrentes.
-          </p>
-        </div>
+        <SlideParagraph>
+          Para evitar que los núcleos de cómputo se detengan a esperar transferencias de memoria,
+          arquitecturas modernas como NVIDIA Hopper y Blackwell incorporan motores de copia por
+          hardware independientes, como el{" "}
+          <strong className="text-mfqc-cyan">Tensor Memory Accelerator (TMA)</strong>. El TMA
+          transfiere bloques multidimensionales entre memoria global y SRAM de forma completamente
+          asíncrona mientras los núcleos ejecutan operaciones matemáticas concurrentes.
+        </SlideParagraph>
       </SlideSection>
 
       {/* 10b. EL PELIGRO DEL SILICIO OCIOSO */}
@@ -452,15 +418,13 @@ export function HpcBottlenecks() {
         }
         lead="Un supercomputador multimillonario puede terminar rindiendo a menos del 15% por sincronizaciones torpes."
       >
-        <div className="max-w-[1240px]">
-          <p className="font-sans text-[14px] leading-[1.55] text-white/90 @min-[768px]/deck:text-[25px] @min-[768px]/deck:leading-[1.6]">
-            Si el programador introduce sincronizaciones innecesarias (<em>barriers</em>),
-            contención en los bancos de memoria (<em>bank conflicts</em>) o falla en solapar las
-            copias de red con el cálculo local, el clúster sufre de{" "}
-            <strong className="text-white">silicio ocioso</strong>: el hardware de vanguardia queda
-            esperando datos y disipando teravatios de potencia eléctrica sin avanzar el cálculo.
-          </p>
-        </div>
+        <SlideParagraph>
+          Si el programador introduce sincronizaciones innecesarias (<em>barriers</em>), contención
+          en los bancos de memoria (<em>bank conflicts</em>) o falla en solapar las copias de red
+          con el cálculo local, el clúster sufre de{" "}
+          <strong className="text-white">silicio ocioso</strong>: el hardware de vanguardia queda
+          esperando datos y disipando teravatios de potencia eléctrica sin avanzar el cálculo.
+        </SlideParagraph>
       </SlideSection>
 
       {/* 11a. LA TORRE DE BABEL DEL SOFTWARE */}
@@ -475,15 +439,13 @@ export function HpcBottlenecks() {
         }
         lead="De nada sirve construir un supercomputador de gigavatios si el software no es capaz de exprimir el silicio sin reescribir millones de líneas cada dos años."
       >
-        <div className="max-w-[1240px]">
-          <p className="font-sans text-[14px] leading-[1.55] text-white/90 @min-[768px]/deck:text-[25px] @min-[768px]/deck:leading-[1.6]">
-            El supercómputo enfrenta una auténtica Torre de Babel de pilas de software propietarias:
-            CUDA, ROCm/HIP, SYCL/oneAPI, Triton, OpenMP y MPI. El código sintonizado minuciosamente
-            al ciclo de reloj para una arquitectura específica queda con frecuencia completamente
-            inutilizable al migrar a otro fabricante o a aceleradores emergentes como TPUs o
-            Tenstorrent.
-          </p>
-        </div>
+        <SlideParagraph>
+          El supercómputo enfrenta una auténtica Torre de Babel de pilas de software propietarias:
+          CUDA, ROCm/HIP, SYCL/oneAPI, Triton, OpenMP y MPI. El código sintonizado minuciosamente al
+          ciclo de reloj para una arquitectura específica queda con frecuencia completamente
+          inutilizable al migrar a otro fabricante o a aceleradores emergentes como TPUs o
+          Tenstorrent.
+        </SlideParagraph>
       </SlideSection>
 
       {/* 11b. COMPILACIÓN MULTINIVEL CON MLIR */}
@@ -497,17 +459,13 @@ export function HpcBottlenecks() {
         }
         lead="Ergonomía, portabilidad y rendimiento sin sacrificar el control bare-metal sobre el silicio."
       >
-        <div className="max-w-[1240px]">
-          <p className="font-sans text-[14px] leading-[1.55] text-white/90 @min-[768px]/deck:text-[25px] @min-[768px]/deck:leading-[1.6]">
-            La solución moderna no consiste en programar ensamblador a mano para cada silicio, sino
-            en adoptar infraestructuras de compilación multinivel como{" "}
-            <strong className="text-mfqc-cyan">
-              MLIR (Multi-Level Intermediate Representation)
-            </strong>{" "}
-            y lenguajes diseñados nativamente para hardware heterogéneo que otorguen ergonomía y
-            seguridad sin sacrificar ni un nanosegundo de control <em>bare-metal</em>.
-          </p>
-        </div>
+        <SlideParagraph>
+          La solución moderna no consiste en programar ensamblador a mano para cada silicio, sino en
+          adoptar infraestructuras de compilación multinivel como{" "}
+          <strong className="text-mfqc-cyan">MLIR (Multi-Level Intermediate Representation)</strong>{" "}
+          y lenguajes diseñados nativamente para hardware heterogéneo que otorguen ergonomía y
+          seguridad sin sacrificar ni un nanosegundo de control <em>bare-metal</em>.
+        </SlideParagraph>
       </SlideSection>
     </Slide>
   );

@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import type {} from "../src/components/RevealDeck";
+import { openDeck, EXPECTED_SLIDES } from "./support/deck";
 test("section glitch fires once per section entry and not on fragments or overview", async ({
   page,
 }, info) => {
@@ -7,8 +7,7 @@ test("section glitch fires once per section entry and not on fragments or overvi
     throw e;
   });
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("./");
-  await page.waitForFunction(() => window.RevealDeck?.isReady());
+  await openDeck(page);
   await page.evaluate(() => {
     document.documentElement.dataset.glitchCount = "0";
     document.addEventListener("animationstart", (e) => {
@@ -86,12 +85,11 @@ test("section glitch fires once per section entry and not on fragments or overvi
 });
 test("direct entry and print suppress decorative motion as requested", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("./#/bottlenecks");
-  await page.waitForFunction(() => window.RevealDeck?.isReady());
+  await openDeck(page, "./#/bottlenecks");
   await expect(page.locator(".section-entry-glitch")).toHaveCount(0);
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await expect(page.locator(".section-entry-glitch")).toHaveCount(0);
   await page.goto("./?print-pdf");
-  await expect(page.locator(".pdf-page")).toHaveCount(103);
+  await expect(page.locator(".pdf-page")).toHaveCount(EXPECTED_SLIDES);
   await expect(page.locator(".section-entry-glitch")).toHaveCount(0);
 });

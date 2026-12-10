@@ -1,7 +1,7 @@
 import { Slide } from "../components/RevealDeck";
 import { SlideSection } from "../components/SlideSection";
 import { StatementSlide } from "../components/StatementSlide";
-import { FeatureItem } from "../components/FeatureGrid";
+import { FeatureItem } from "../components/FeatureItem";
 
 export function Skillset() {
   return (

@@ -43,6 +43,9 @@ jobs:
       - name: Static checks
         run: bun run check
 
+      - name: Check unused code and dependencies
+        run: bun run check:unused
+
       - name: Render email HTML and text
         run: bun run email:build
 

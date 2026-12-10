@@ -30,13 +30,6 @@ export function Deck({ config, initialSlide, children }: DeckProps) {
     const currentMountId = mountIdRef.current;
 
     if (!deckRef.current) {
-      // Ensure vertical stack sections have .stack before Reveal's printView.activate() runs
-      el.querySelectorAll(".slides > section").forEach((section) => {
-        if (section.querySelector("section")) {
-          section.classList.add("stack");
-        }
-      });
-
       const deck = new Reveal(el, initialConfigRef.current);
       deckRef.current = deck;
       window.RevealDeck = deck;
@@ -57,6 +50,10 @@ export function Deck({ config, initialSlide, children }: DeckProps) {
       deck.on("slidechanged", unhideOverview);
 
       if (/print-pdf/i.test(window.location.search)) {
+        // The PDF view needs vertical stacks marked before Reveal initializes.
+        el.querySelectorAll(".slides > section:has(> section)").forEach((section) => {
+          section.classList.add("stack");
+        });
         const unhideSections = () => {
           el.querySelectorAll("section").forEach((section) => {
             section.removeAttribute("hidden");

@@ -1,21 +1,6 @@
 import type { ReactNode } from "react";
 
-export interface FeatureGridProps {
-  children: ReactNode;
-  className?: string;
-}
-
-export function FeatureGrid({ children, className = "" }: FeatureGridProps) {
-  return (
-    <div
-      className={`grid grid-cols-1 items-start gap-4 @min-[768px]/deck:grid-cols-2 @min-[768px]/deck:gap-18 ${className}`}
-    >
-      {children}
-    </div>
-  );
-}
-
-export interface FeatureItemProps {
+interface FeatureItemProps {
   tag: string;
   title: ReactNode;
   accent?: "yellow" | "cyan";

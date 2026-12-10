@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import type {} from "../src/components/RevealDeck";
+import { openDeck, EXPECTED_SLIDES } from "./support/deck";
 
 const viewports = [
   { width: 320, height: 568 },
@@ -13,15 +13,20 @@ for (const viewport of viewports) {
     page,
   }) => {
     await page.setViewportSize(viewport);
-    await page.goto("./");
-    await page.waitForFunction(() => window.RevealDeck?.isReady());
-    await page.evaluate(() => document.fonts.ready);
+    await openDeck(page);
+    expect(await page.evaluate(() => window.RevealDeck!.getSlides().length)).toBe(EXPECTED_SLIDES);
     const issues = await page.evaluate(async () => {
       const deck = window.RevealDeck!;
       const issues: { h: number; v: number; step: number; text: string; problem: string }[] = [];
       for (const slide of deck.getSlides()) {
         const { h, v } = deck.getIndices(slide);
-        for (const step of [-1, 999]) {
+        const steps = new Set([-1]);
+        for (const fragment of slide.querySelectorAll<HTMLElement>(
+          ".fragment[data-fragment-index]",
+        )) {
+          steps.add(Number(fragment.dataset.fragmentIndex));
+        }
+        for (const step of [...steps].sort((a, b) => a - b)) {
           deck.slide(h, v, step);
           await new Promise(requestAnimationFrame);
           const box = slide.getBoundingClientRect();

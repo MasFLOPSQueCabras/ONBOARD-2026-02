@@ -12,6 +12,7 @@ Onboarding presentation for the **Más FLOPS que Cabras** Student Supercomputing
 bun install          # Install dependencies
 bun run dev          # Start development server (vp dev)
 bun run check        # Format, lint & type-check (vp check)
+bun run check:unused # Find unused files, exports and dependencies (Knip)
 bun run build        # Build for production (vp build)
 bun run fmt          # Format code (vp fmt)
 bun run lint         # Lint code (vp lint)
@@ -31,9 +32,11 @@ bun run test:e2e     # Build and run Chromium smoke checks
 
 ## Verification
 
-`bun run check`, `bun run email:build`, and `bun run test:e2e` run in CI for pull requests and deployment branches. Only non-PR runs on `main`/`master` can deploy to Pages.
+`bun run check`, `bun run check:unused`, `bun run email:build`, and `bun run test:e2e` run in CI for pull requests and deployment branches. Only non-PR runs on `main`/`master` can deploy to Pages.
 
 The Chromium suite checks slide navigation, overview, poster return navigation, reduced motion, desktop/phone/tablet layouts, rotation, chart labels, and PDF geometry. It writes deck and poster PDFs under `test-results/` for visual inspection; failures also retain screenshots and traces. Inspect those PDFs after changing print styles. Tests use the production `/ONBOARD-2026-02/` base path.
+
+The repository’s Codex configuration starts Playwright MCP with the same local Chromium installation as the tests. Use `bun run build` and `bun run preview` to inspect the production deck. Browser artifacts go in `test-results/playwright-mcp/`.
 
 Open `/?print-pdf` to export the deck or `/posters/?layout=landscape` for a landscape poster. The existing `?poster` and `#poster` preview entry points remain supported. Wait for fonts and charts to load before printing.
 
@@ -51,4 +54,4 @@ Offline storage requires HTTPS (or localhost) and browser support for service wo
 
 Use **Bun 1.4.5**, pinned in `.bun-version` and `package.json`, with Node 24.11 or newer in the Node 24 series. Run `bun run scripts/verify-bun.ts` to verify the pin. CI installs the exact Bun version, checks it against package metadata, and uses `bun install --frozen-lockfile`. Vite Plus, its Vite alias, and the Vitest override are upgraded together to keep the toolchain compatible.
 
-The browser suite also verifies offline first visits, poster-first loading, cache failures and retries, and activation of a second release only after browser Reload. It checks every slide before and after revealing its fragments at 320×568, 360×800, 390×844, and 844×390, including clipped code, navigation touch targets, and poster overflow. Poster toolbars contain the offline status so it never floats over a QR code.
+The browser suite also verifies offline first visits, poster-first loading, cache failures and retries, and activation of a second release only after browser Reload. It checks every slide at every fragment step at 320×568, 360×800, 390×844, and 844×390, including clipped code, navigation touch targets, and poster overflow. Poster toolbars contain the offline status so it never floats over a QR code.

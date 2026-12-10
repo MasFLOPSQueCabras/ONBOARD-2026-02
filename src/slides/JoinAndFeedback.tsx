@@ -1,7 +1,7 @@
 import { Slide } from "../components/RevealDeck";
 import { MFQC_CONFIG } from "../config";
 import { SlideSection } from "../components/SlideSection";
-import { FeatureItem } from "../components/FeatureGrid";
+import { FeatureItem } from "../components/FeatureItem";
 
 export function JoinAndFeedback() {
   return (

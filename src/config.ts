@@ -4,7 +4,6 @@ export const MFQC_CONFIG = {
   onboardingQrUrl: `${PRODUCTION_BASE_URL}/`,
   posterUrl: `${PRODUCTION_BASE_URL}/posters/`,
   repositoryUrl: "https://github.com/MasFLOPSQueCabras/ONBOARD-2026-02",
-  githubDiscussionsUrl: "https://github.com/MasFLOPSQueCabras/schedule/discussions",
   githubOrgUrl: "https://github.com/MasFLOPSQueCabras",
   contactEmail: "i.bermudezl@uniandes.edu.co",
 } as const;

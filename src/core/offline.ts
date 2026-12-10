@@ -1,105 +1,85 @@
-type OfflineState = "disabled" | "downloading" | "ready" | "error";
-interface OfflineSnapshot {
-  state: OfflineState;
-  updateReady: boolean;
-}
+type OfflineState = "disabled" | "downloading" | "ready" | "update-ready" | "error";
 
-let snapshot: OfflineSnapshot = { state: "disabled", updateReady: false };
+let state: OfflineState = "disabled";
 const listeners = new Set<() => void>();
-let started = false;
 
 export function getOfflineSnapshot() {
-  return snapshot;
+  return state;
 }
 
 export function subscribeOffline(listener: () => void) {
   listeners.add(listener);
-  return () => {
-    listeners.delete(listener);
-  };
+  return () => listeners.delete(listener);
 }
 
-function publish(state: OfflineState, updateReady = false) {
-  snapshot = { state, updateReady };
+function publish(next: OfflineState) {
+  if (state === next) return;
+  state = next;
   listeners.forEach((listener) => listener());
 }
 
-// Outside React: StrictMode and poster navigation must not register duplicate listeners.
+function observe(registration: ServiceWorkerRegistration) {
+  function refresh() {
+    if (registration.active?.state === "activated") {
+      publish(registration.waiting ? "update-ready" : "ready");
+    }
+  }
+
+  function watch(worker: ServiceWorker | null) {
+    worker?.addEventListener("statechange", () => {
+      if (worker.state === "redundant" && !registration.active) publish("error");
+      else refresh();
+    });
+  }
+
+  registration.addEventListener("updatefound", () => watch(registration.installing));
+  watch(registration.installing);
+  watch(registration.waiting);
+  watch(registration.active);
+  refresh();
+}
+
+function activateOnReload(worker: ServiceWorker | null) {
+  const [navigation] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
+  if (!worker || navigation?.type !== "reload") return;
+
+  navigator.serviceWorker.addEventListener("controllerchange", () => window.location.reload(), {
+    once: true,
+  });
+  worker.postMessage({ type: "SKIP_WAITING" });
+}
+
 export function startOffline() {
-  if (started || !import.meta.env.PROD) return;
-  started = true;
+  if (!import.meta.env.PROD || state !== "disabled") return;
   if (!window.isSecureContext || !("serviceWorker" in navigator)) {
     publish("error");
     return;
   }
 
-  publish("downloading");
   let registration: ServiceWorkerRegistration | undefined;
-  let registering = false;
-  const isReload = performance
-    .getEntriesByType("navigation")
-    .some((entry) => (entry as PerformanceNavigationTiming).type === "reload");
-
-  const observe = (current: ServiceWorkerRegistration) => {
-    const refreshStatus = () => {
-      if (current.active?.state === "activated") {
-        publish("ready", !!current.waiting);
-      }
-    };
-    const watchWorker = (worker: ServiceWorker | null) => {
-      if (!worker) return;
-      worker.addEventListener("statechange", () => {
-        if (worker.state === "redundant" && !current.active) publish("error");
-        else refreshStatus();
-      });
-    };
-    current.addEventListener("updatefound", () => watchWorker(current.installing));
-    watchWorker(current.installing);
-    watchWorker(current.waiting);
-    watchWorker(current.active);
-    refreshStatus();
-  };
-
-  const register = async () => {
-    if (registering) return;
-    registering = true;
+  async function register() {
+    // A failed first install is discarded by the browser. Reconnecting starts a fresh install.
+    if (state === "downloading") return;
+    publish("downloading");
     try {
-      if (
-        registration &&
-        (registration.active || registration.installing || registration.waiting)
-      ) {
-        if (!registration.active) publish("downloading");
-        await registration.update();
-        return;
-      }
-      // Browsers discard a registration when its first install fails. Register it anew.
-      publish("downloading");
       registration = await navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`, {
-        scope: import.meta.env.BASE_URL,
         updateViaCache: "none",
       });
       observe(registration);
-
-      // A downloaded update waits until an explicit browser refresh. Other tabs keep running.
-      if (isReload && registration.waiting) {
-        navigator.serviceWorker.addEventListener(
-          "controllerchange",
-          () => {
-            window.location.reload();
-          },
-          { once: true },
-        );
-        registration.waiting.postMessage({ type: "SKIP_WAITING" });
-      }
+      activateOnReload(registration.waiting);
     } catch {
-      if (!registration?.active) publish("error");
-    } finally {
-      registering = false;
+      publish("error");
     }
-  };
+  }
 
   window.addEventListener("online", () => {
-    void register();
+    if (registration?.active) {
+      void registration.update().catch(() => {
+        // The active release remains available if the update check fails.
+      });
+    } else {
+      void register();
+    }
   });
   void register();
 }

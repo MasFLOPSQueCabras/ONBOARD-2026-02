@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import type {} from "../src/components/RevealDeck";
+import { openDeck, selectSlide, expectSlideFits, EXPECTED_SLIDES } from "./support/deck";
 
 for (const viewport of [
   { width: 1440, height: 900 },
@@ -12,32 +12,14 @@ for (const viewport of [
       throw error;
     });
     await page.setViewportSize(viewport);
-    await page.goto("./");
-    await page.waitForFunction(() => window.RevealDeck?.isReady());
-    await page.evaluate(async () => {
-      await document.fonts.ready;
-      const slide = document.querySelector("section.systolic-slide");
-      if (!slide || !window.RevealDeck) throw new Error("Missing slide");
-      const { h, v } = window.RevealDeck.getIndices(slide as HTMLElement);
-      window.RevealDeck.slide(h, v, -1);
-    });
+    await openDeck(page);
+    const slide = page.locator("section.systolic-slide");
+    await selectSlide(slide);
     const figure = page.locator(".systolic-array");
     for (let stage = 0; stage < 3; stage++) {
       if (stage) await page.keyboard.press("Space");
       await expect(figure.locator(`.systolic-stage-${stage}`)).toBeVisible();
-      expect(
-        await page.locator("section.systolic-slide").evaluate((slide) => {
-          const box = slide.getBoundingClientRect();
-          return [...slide.querySelectorAll("p, svg, figcaption")]
-            .filter((e) => e.getClientRects().length)
-            .every((e) => {
-              const r = e.getBoundingClientRect();
-              return (
-                r.bottom <= box.bottom + 1 && r.right <= box.right + 1 && r.left >= box.left - 1
-              );
-            });
-        }),
-      ).toBe(true);
+      await expectSlideFits(slide, "p,svg,figcaption", 1);
     }
     await page.screenshot({ path: info.outputPath("outputs.png") });
     await page.keyboard.press("p");
@@ -71,9 +53,8 @@ for (const viewport of [
 }
 
 test("systolic static PDF contains all three explanations", async ({ page }, info) => {
-  await page.goto("./?print-pdf");
-  await page.waitForFunction(() => window.RevealDeck?.isReady());
-  await expect(page.locator(".pdf-page")).toHaveCount(103);
+  await openDeck(page, "./?print-pdf");
+  await expect(page.locator(".pdf-page")).toHaveCount(EXPECTED_SLIDES);
   await page.emulateMedia({ media: "print" });
   await page.evaluate(async () => {
     await document.fonts.ready;

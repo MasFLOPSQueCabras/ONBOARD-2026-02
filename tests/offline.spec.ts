@@ -1,94 +1,34 @@
-import { createServer } from "node:http";
-import { readFile } from "node:fs/promises";
-import { resolve, extname, sep } from "node:path";
-import { expect, test as base, type Page } from "@playwright/test";
-import type {} from "../src/components/RevealDeck";
+import { expect, type Page } from "@playwright/test";
+import { openDeck, EXPECTED_SLIDES } from "./support/deck";
+import { test } from "./support/release";
 
-const dist = resolve("dist");
-interface ReleaseServer {
-  url: string;
-  version: number;
-  failAsset: boolean;
+async function cachedUrls(page: Page) {
+  return page.evaluate(async () => {
+    const keys = await caches.keys();
+    const requests = await Promise.all(keys.map(async (key) => (await caches.open(key)).keys()));
+    return requests.flat().map((request) => request.url);
+  });
 }
 
-// Serve two revisions of the real production output, without mutating dist or other tests.
-const test = base.extend<{ release: ReleaseServer }>({
-  release: async ({ baseURL }, provide) => {
-    if (!baseURL) throw new Error("Missing production base URL");
-    const basePath = new URL(baseURL).pathname;
-    const release: ReleaseServer = { url: "", version: 1, failAsset: false };
-    const server = createServer(async (request, response) => {
-      try {
-        const url = new URL(request.url!, "http://localhost");
-        if (!url.pathname.startsWith(basePath)) {
-          response.writeHead(404).end();
-          return;
-        }
-        let name = decodeURIComponent(url.pathname.slice(basePath.length));
-        if (!name || name.endsWith("/")) name += "index.html";
-        const file = resolve(dist, name);
-        if (!file.startsWith(dist + sep)) {
-          response.writeHead(404).end();
-          return;
-        }
-        if (
-          release.failAsset &&
-          (name.endsWith(".woff") || (release.version > 1 && name === "index.html"))
-        ) {
-          response.writeHead(503).end("Download interrupted");
-          return;
-        }
-        let content = await readFile(file);
-        if (name.endsWith(".html")) {
-          content = Buffer.from(
-            content
-              .toString()
-              .replace("<head>", `<head><meta name="test-release" content="${release.version}">`),
-          );
-        }
-        if (name === "sw.js") {
-          content = Buffer.from(
-            content
-              .toString()
-              .replace(
-                /(url:"(?:posters\/)?index\.html",revision:")[^"]+/g,
-                `$1test-release-${release.version}`,
-              ),
-          );
-        }
-        const types: Record<string, string> = {
-          ".html": "text/html",
-          ".js": "application/javascript",
-          ".css": "text/css",
-          ".svg": "image/svg+xml",
-          ".woff": "font/woff",
-          ".woff2": "font/woff2",
-          ".jpeg": "image/jpeg",
-          ".png": "image/png",
-        };
-        response.writeHead(200, {
-          "Content-Type": types[extname(file)] ?? "application/octet-stream",
-          "Cache-Control": "no-store",
-        });
-        response.end(content);
-      } catch {
-        response.writeHead(404).end();
-      }
-    });
-    await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
-    const address = server.address();
-    if (!address || typeof address === "string") throw new Error("Missing test server address");
-    release.url = `http://127.0.0.1:${address.port}${basePath}`;
-    try {
-      await provide(release);
-    } finally {
-      server.closeAllConnections();
-      await new Promise<void>((done, reject) =>
-        server.close((error) => (error ? reject(error) : done())),
+async function attemptFailedUpdate(page: Page) {
+  await page.evaluate(async () => {
+    const registration = (await navigator.serviceWorker.getRegistration())!;
+    const failed = new Promise<void>((resolve) => {
+      registration.addEventListener(
+        "updatefound",
+        () => {
+          const worker = registration.installing!;
+          worker.addEventListener("statechange", () => {
+            if (worker.state === "redundant") resolve();
+          });
+        },
+        { once: true },
       );
-    }
-  },
-});
+    });
+    await registration.update();
+    await failed;
+  });
+}
 
 async function readyOffline(page: Page) {
   await expect(page.locator('[data-offline-state="ready"]')).toBeVisible();
@@ -101,20 +41,24 @@ test("a first-slide visit saves every slide, font and both poster views for reop
   release,
 }, info) => {
   const errors: string[] = [];
-  const external: string[] = [];
+  const requests: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   context.on("request", (request) => {
-    if (!request.url().startsWith(release.url)) external.push(request.url());
+    requests.push(request.url());
   });
-  await page.goto(release.url);
-  await page.waitForFunction(() => window.RevealDeck?.isReady());
+  await openDeck(page, release.url);
   await readyOffline(page);
   expect(await page.evaluate(() => window.RevealDeck?.getIndices().h)).toBe(0);
   await context.setOffline(true);
   await page.reload();
   await page.waitForFunction(() => window.RevealDeck?.isReady());
-  const total = await page.evaluate(() => window.RevealDeck!.getSlides().length);
-  for (let index = 0; index < total; index++) {
+  expect(await page.evaluate(() => window.RevealDeck!.getSlides().length)).toBe(EXPECTED_SLIDES);
+  const fonts = (await cachedUrls(page))
+    .map((url) => new URL(url).pathname)
+    .filter((path) => /\.woff2?$/.test(path));
+  expect(fonts).toHaveLength(6);
+  expect(fonts.every((path) => path.endsWith(".woff2"))).toBe(true);
+  for (let index = 0; index < EXPECTED_SLIDES; index++) {
     await page.evaluate((index) => {
       const deck = window.RevealDeck!;
       const slide = deck.getSlides()[index]!;
@@ -150,15 +94,22 @@ test("a first-slide visit saves every slide, font and both poster views for reop
     }
   }
   await reopened.goto(release.url + "?print-pdf");
-  await expect(reopened.locator(".pdf-page")).toHaveCount(total);
+  await expect(reopened.locator(".pdf-page")).toHaveCount(EXPECTED_SLIDES);
   await reopened.evaluate(() => document.fonts.ready);
-  expect(
-    await reopened.evaluate(() =>
-      ["800 16px Syne", '700 16px "Space Grotesk"', '400 16px "JetBrains Mono"'].every((font) =>
-        document.fonts.check(font),
-      ),
-    ),
-  ).toBe(true);
+  for (const font of [
+    '400 16px "JetBrains Mono"',
+    '700 16px "JetBrains Mono"',
+    '800 16px "JetBrains Mono"',
+    '400 16px "Space Grotesk"',
+    '700 16px "Space Grotesk"',
+    "800 16px Syne",
+  ]) {
+    const loaded = await reopened.evaluate(async (font) => {
+      const faces = await document.fonts.load(font, "áéíóúñ¿¡");
+      return faces.map((face) => face.status);
+    }, font);
+    expect(loaded, font).toEqual(["loaded"]);
+  }
   for (const chart of await reopened.locator("[data-chart] svg").all()) {
     expect(await chart.evaluate((svg) => svg.getBoundingClientRect().width)).toBeGreaterThan(0);
     expect(await chart.innerHTML()).not.toMatch(/NaN|Infinity/);
@@ -169,7 +120,11 @@ test("a first-slide visit saves every slide, font and both poster views for reop
     printBackground: true,
   });
   expect(errors).toEqual([]);
-  expect(external).toEqual([]);
+  expect(
+    requests.filter(
+      (url) => !url.startsWith(release.url) || new URL(url).pathname.endsWith(".woff"),
+    ),
+  ).toEqual([]);
 });
 
 test("poster-first visits also save the deck", async ({ page, context, release }) => {
@@ -182,14 +137,16 @@ test("poster-first visits also save the deck", async ({ page, context, release }
 
 test("interrupted caching never reports ready and retries after reconnecting", async ({
   page,
+  context,
   release,
 }) => {
-  release.failAsset = true;
+  release.unavailableFileSuffix = ".woff2";
   await page.goto(release.url);
   await expect(page.locator('[data-offline-state="error"]')).toBeVisible();
   await expect(page.locator('[data-offline-state="ready"]')).toHaveCount(0);
-  release.failAsset = false;
-  await page.evaluate(() => window.dispatchEvent(new Event("online")));
+  await context.setOffline(true);
+  delete release.unavailableFileSuffix;
+  await context.setOffline(false);
   await readyOffline(page);
 });
 
@@ -213,26 +170,10 @@ test("a failed update preserves the cached release", async ({ page, context, rel
   await page.goto(release.url);
   await readyOffline(page);
   release.version = 2;
-  release.failAsset = true;
-  await page.evaluate(async () => {
-    const registration = (await navigator.serviceWorker.getRegistration())!;
-    const failed = new Promise<void>((resolve) => {
-      registration.addEventListener(
-        "updatefound",
-        () => {
-          const worker = registration.installing!;
-          worker.addEventListener("statechange", () => {
-            if (worker.state === "redundant") resolve();
-          });
-        },
-        { once: true },
-      );
-    });
-    await registration.update();
-    await failed;
-  });
+  release.unavailableFileSuffix = "index.html";
+  await attemptFailedUpdate(page);
   await expect(page.locator('[data-offline-state="ready"]')).toBeVisible();
-  await expect(page.locator('[data-update-ready="true"]')).toHaveCount(0);
+  await expect(page.locator('[data-offline-state="update-ready"]')).toHaveCount(0);
   await context.setOffline(true);
   await page.reload();
   await expect(page.locator('meta[name="test-release"]')).toHaveAttribute("content", "1");
@@ -253,23 +194,19 @@ test("a prepared update activates on browser Reload, preserves position and leav
   other.on("load", () => otherLoads++);
   release.version = 2;
   await page.evaluate(async () => (await navigator.serviceWorker.getRegistration())!.update());
-  await expect(page.locator('[data-update-ready="true"]')).toBeVisible();
+  await expect(page.locator('[data-offline-state="update-ready"]')).toBeVisible();
   await expect(page.locator('meta[name="test-release"]')).toHaveAttribute("content", "1");
   let loads = 0;
   page.on("load", () => loads++);
   await page.reload();
   await expect(page.locator('meta[name="test-release"]')).toHaveAttribute("content", "2");
   await expect(page.locator("#navigation")).toHaveClass(/present/);
-  await expect(page.locator('[data-update-ready="false"]')).toBeVisible();
+  await expect(page.locator('[data-offline-state="ready"]')).toBeVisible();
   await page.waitForFunction(
     async () => !(await navigator.serviceWorker.getRegistration())?.waiting,
   );
   expect(loads).toBeLessThanOrEqual(2);
-  const cachedRevisions = await page.evaluate(async () => {
-    const keys = await caches.keys();
-    const requests = await Promise.all(keys.map(async (key) => (await caches.open(key)).keys()));
-    return requests.flat().map((request) => request.url);
-  });
+  const cachedRevisions = await cachedUrls(page);
   expect(cachedRevisions.some((url) => url.includes("test-release-1"))).toBe(false);
   expect(cachedRevisions.some((url) => url.includes("test-release-2"))).toBe(true);
   expect(otherLoads).toBe(0);

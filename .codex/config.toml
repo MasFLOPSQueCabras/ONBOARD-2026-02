@@ -1,0 +1,13 @@
+[mcp_servers.playwright]
+command = "bunx"
+args = [
+  "--no-install",
+  "playwright",
+  "mcp",
+  "--browser",
+  "chromium",
+  "--headless",
+  "--isolated",
+  "--output-dir",
+  "test-results/playwright-mcp",
+]

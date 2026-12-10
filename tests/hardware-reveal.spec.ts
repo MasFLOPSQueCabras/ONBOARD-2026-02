@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import type {} from "../src/components/RevealDeck";
+import { openDeck, selectSlide, expectSlideFits, EXPECTED_SLIDES } from "./support/deck";
 for (const viewport of [
   { width: 1440, height: 900 },
   { width: 390, height: 844 },
@@ -11,36 +11,28 @@ for (const viewport of [
       throw e;
     });
     await page.setViewportSize(viewport);
-    await page.goto("./");
-    await page.waitForFunction(() => window.RevealDeck?.isReady());
-    await page.evaluate(() => document.fonts.ready);
+    await openDeck(page);
     for (const cards of await page.locator("[data-hardware-cards]").all()) {
-      await cards.evaluate((el) => {
-        const slide = el.closest("section");
-        const deck = window.RevealDeck;
-        if (!slide || !deck) throw new Error("Missing slide");
-        const { h, v } = deck.getIndices(slide);
-        deck.slide(h, v, -1);
-      });
-      for (const step of [0, 1, 2, 3, 2, 1, 0]) {
-        if (step === 0 && (await cards.locator(".fragment.visible").count()) === 0) {
-        } else if ((await cards.locator(".fragment.visible").count()) < step)
-          await page.keyboard.press("Space");
-        else await page.keyboard.press("p");
+      await selectSlide(cards);
+      async function expectCapabilities(lastVisible: number) {
         for (let i = 0; i < 4; i++) {
           await expect(cards.locator("h3").nth(i)).toBeVisible();
           await expect(cards.locator("a").nth(i)).toBeVisible();
-          if (i <= step) await expect(cards.locator(".hardware-capability").nth(i)).toBeVisible();
-          else await expect(cards.locator(".hardware-capability").nth(i)).toBeHidden();
+          await expect(cards.locator(".hardware-capability").nth(i)).toBeVisible({
+            visible: i <= lastVisible,
+          });
         }
       }
-      expect(
-        await cards.evaluate((el) => {
-          const b = el.closest("section")!.getBoundingClientRect();
-          const r = el.getBoundingClientRect();
-          return r.bottom <= b.bottom + 1 && r.right <= b.right + 1;
-        }),
-      ).toBe(true);
+      await expectCapabilities(0);
+      for (const step of [1, 2, 3]) {
+        await page.keyboard.press("Space");
+        await expectCapabilities(step);
+      }
+      for (const step of [2, 1, 0]) {
+        await page.keyboard.press("p");
+        await expectCapabilities(step);
+      }
+      await expectSlideFits(cards, "[data-hardware-cards]", 1);
     }
     await page.screenshot({ path: info.outputPath("initial.png") });
     await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -54,7 +46,7 @@ for (const viewport of [
 }
 test("hardware print reveals all cards without fragment pages", async ({ page }, info) => {
   await page.goto("./?print-pdf");
-  await expect(page.locator(".pdf-page")).toHaveCount(103);
+  await expect(page.locator(".pdf-page")).toHaveCount(EXPECTED_SLIDES);
   for (const capability of await page.locator(".hardware-capability").all())
     await expect(capability).toBeVisible();
   await page.emulateMedia({ media: "print" });

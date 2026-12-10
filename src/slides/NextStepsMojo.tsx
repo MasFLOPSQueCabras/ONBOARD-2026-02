@@ -2,7 +2,7 @@ import { Slide } from "../components/RevealDeck";
 import { MojoCodeBox } from "../components/MojoCodeBox";
 import { SlideSection } from "../components/SlideSection";
 import { StatementSlide } from "../components/StatementSlide";
-import { FeatureItem } from "../components/FeatureGrid";
+import { FeatureItem } from "../components/FeatureItem";
 
 const VECADD_MOJO = `from gpu import thread_idx, block_idx, block_dim
 
