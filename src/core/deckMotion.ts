@@ -9,6 +9,15 @@ export function attachDeckMotion(deck: RevealApi, root: HTMLElement) {
   let printing = printMedia.matches;
   const hadPrintClass = document.documentElement.classList.contains("print-pdf");
   let active: HTMLElement | null = null;
+  let sectionIndex: number | null = null;
+  let glitchHeader: HTMLElement | null = null;
+  const clearGlitch = () => {
+    glitchHeader?.classList.remove("section-entry-glitch");
+    glitchHeader = null;
+  };
+  const finishGlitch = (event: AnimationEvent) => {
+    if (event.animationName === "mfqc-section-glitch") clearGlitch();
+  };
 
   const update = () => {
     // Disable Reveal's legacy paper stylesheet without activating its irreversible PDF view.
@@ -18,12 +27,24 @@ export function attachDeckMotion(deck: RevealApi, root: HTMLElement) {
     }
     const current = deck.isReady() ? deck.getCurrentSlide() : null;
     if (active !== current) {
+      clearGlitch();
       active?.removeAttribute("data-motion-active");
       active = current;
       active?.setAttribute("data-motion-active", "true");
     }
     root.dataset.motion = isPrintPdf || printing || reducedMotion.matches ? "static" : "enabled";
     root.dataset.motionPaused = String(document.hidden || deck.isOverview());
+    if (root.dataset.motion === "static" || root.dataset.motionPaused === "true") clearGlitch();
+    if (deck.isReady()) {
+      const h = deck.getIndices().h;
+      if (h !== sectionIndex) {
+        sectionIndex = h;
+        if (h > 0 && root.dataset.motion === "enabled" && root.dataset.motionPaused === "false") {
+          glitchHeader = current?.querySelector<HTMLElement>(".inky-header") ?? null;
+          glitchHeader?.classList.add("section-entry-glitch");
+        }
+      }
+    }
     const autoAnimate =
       autoAnimateEnabled &&
       root.dataset.motion === "enabled" &&
@@ -49,6 +70,7 @@ export function attachDeckMotion(deck: RevealApi, root: HTMLElement) {
     "overviewhidden",
   ];
   events.forEach((event) => deck.on(event, update));
+  root.addEventListener("animationend", finishGlitch);
   reducedMotion.addEventListener("change", update);
   printMedia.addEventListener("change", afterPrint);
   document.addEventListener("visibilitychange", update);
@@ -58,6 +80,8 @@ export function attachDeckMotion(deck: RevealApi, root: HTMLElement) {
 
   return () => {
     events.forEach((event) => deck.off(event, update));
+    root.removeEventListener("animationend", finishGlitch);
+    clearGlitch();
     reducedMotion.removeEventListener("change", update);
     printMedia.removeEventListener("change", afterPrint);
     document.removeEventListener("visibilitychange", update);

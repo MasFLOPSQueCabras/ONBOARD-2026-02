@@ -1,5 +1,8 @@
 import { useMemo, useState } from "react";
 import { Deck } from "./components/RevealDeck";
+import { Connect } from "./slides/Connect";
+import { NavigationGuide } from "./slides/NavigationGuide";
+import { createDeckConfig } from "./core/deckConfig";
 import { Title } from "./slides/Title";
 import { WhatIsHPC } from "./slides/WhatIsHPC";
 import { HpcMagnitude } from "./slides/HpcMagnitude";
@@ -12,6 +15,7 @@ import { Roadmap2027 } from "./slides/Roadmap2027";
 import { Skillset } from "./slides/Skillset";
 import { JoinAndFeedback } from "./slides/JoinAndFeedback";
 import { PosterModal } from "./components/PosterModal";
+import { OfflineStatus } from "./components/OfflineStatus";
 import { DeckViewportContext } from "./core/DeckViewportContext";
 import { useRevealViewport } from "./core/useRevealViewport";
 import "reveal.js/reveal.css";
@@ -29,32 +33,13 @@ export function Presentation() {
     return false;
   });
 
-  const deckConfig = useMemo(
-    () => ({
-      width: viewport.width,
-      height: viewport.height,
-      margin: viewport.margin,
-      minScale: 0.15,
-      maxScale: 2.5,
-      hash: true,
-      center: true,
-      scrollActivationWidth: 0,
-      slideNumber: "c/t" as const,
-      showSlideNumber: "all" as const,
-      controls: true,
-      controlsTutorial: true,
-      controlsLayout: "bottom-right" as const,
-      controlsBackArrows: "faded" as const,
-      overview: true,
-      pdfSeparateFragments: false,
-      viewDistance: 50,
-      mobileViewDistance: 50,
-      transition: viewport.isPrintPdf ? ("none" as const) : ("slide" as const),
-      backgroundTransition: viewport.isPrintPdf ? ("none" as const) : ("slide" as const),
-      transitionSpeed: "default" as const,
-    }),
-    [viewport.width, viewport.height, viewport.margin, viewport.isPrintPdf],
-  );
+  const deckConfig = useMemo(() => createDeckConfig(viewport), [viewport]);
+
+  const openPoster = () => {
+    const indices = window.RevealDeck?.getIndices();
+    if (indices) setReturnSlide({ h: indices.h, v: indices.v, f: indices.f });
+    setShowPoster(true);
+  };
 
   if (showPoster) {
     return <PosterModal onClose={() => setShowPoster(false)} />;
@@ -64,6 +49,8 @@ export function Presentation() {
     <DeckViewportContext value={viewport}>
       <Deck config={deckConfig} initialSlide={returnSlide}>
         <Title />
+        <Connect onOpenPoster={openPoster} />
+        <NavigationGuide />
         <WhatIsHPC />
         <HpcMagnitude />
         <UarchAndBenchmarks />
@@ -73,14 +60,9 @@ export function Presentation() {
         <CarlaSCC2026 />
         <Roadmap2027 />
         <Skillset />
-        <JoinAndFeedback
-          onOpenPoster={() => {
-            const indices = window.RevealDeck?.getIndices();
-            if (indices) setReturnSlide({ h: indices.h, v: indices.v, f: indices.f });
-            setShowPoster(true);
-          }}
-        />
+        <JoinAndFeedback />
       </Deck>
+      <OfflineStatus floating />
     </DeckViewportContext>
   );
 }

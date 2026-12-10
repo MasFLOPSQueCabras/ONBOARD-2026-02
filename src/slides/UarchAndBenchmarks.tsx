@@ -6,7 +6,7 @@ import { MemoryLatencyChart } from "../components/charts/MemoryLatencyChart";
 
 export function UarchAndBenchmarks() {
   return (
-    <Slide>
+    <Slide id="architecture">
       {/* 1. UARCH: CPU & MEMORIA */}
       <SlideSection
         brand="MFQC // UARCH"

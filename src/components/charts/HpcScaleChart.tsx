@@ -100,7 +100,7 @@ export function HpcScaleChart({ metric }: { metric: MetricType }) {
 export function HpcScaleCards({ architecture = false }: { architecture?: boolean }) {
   return (
     <div className="grid grid-cols-2 gap-3 @min-[768px]/deck:gap-5" data-hardware-cards>
-      {HARDWARE_TIERS.map((item) => (
+      {HARDWARE_TIERS.map((item, index) => (
         <article
           key={item.id}
           className="min-w-0 border-2 border-white/15 bg-white/[0.025] p-3 @min-[768px]/deck:p-5"
@@ -109,15 +109,21 @@ export function HpcScaleCards({ architecture = false }: { architecture?: boolean
           <h3 className="font-display text-[14px]! leading-tight! @min-[768px]/deck:text-[24px]!">
             {item.name}
           </h3>
-          <p
-            className="pt-2 font-mono text-[16px]! font-bold @min-[768px]/deck:text-[28px]!"
-            style={{ color: item.color }}
+          <div
+            className={index === 0 ? "hardware-capability" : "hardware-capability fragment custom"}
+            data-fragment-index={index === 0 ? undefined : index - 1}
+            data-hardware-id={item.id}
           >
-            {item.capability.display}
-          </p>
-          <p className="pt-2 text-[11px]! leading-snug! text-mfqc-gray @min-[768px]/deck:text-[18px]!">
-            {architecture ? item.role : item.capability.basis}
-          </p>
+            <p
+              className="pt-2 font-mono text-[16px]! font-bold @min-[768px]/deck:text-[28px]!"
+              style={{ color: item.color }}
+            >
+              {item.capability.display}
+            </p>
+            <p className="pt-2 text-[11px]! leading-snug! text-mfqc-gray @min-[768px]/deck:text-[18px]!">
+              {architecture ? item.role : item.capability.basis}
+            </p>
+          </div>
           <a
             href={item.capability.sourceUrl}
             target="_blank"

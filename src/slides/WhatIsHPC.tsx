@@ -5,7 +5,7 @@ import { ComputeTransformation, ConnectedCluster } from "../components/ComputeAr
 
 export function WhatIsHPC() {
   return (
-    <Slide>
+    <Slide id="what-is-hpc">
       {/* 1. CLÚSTER: CÓMPUTO */}
       <SlideSection
         data-auto-animate

@@ -60,9 +60,36 @@ test("keyboard navigation, overview and returning from the poster", async ({ pag
   await expect.poll(() => page.evaluate(() => !!window.RevealDeck)).toBe(false);
   await page.getByRole("button", { name: "Volver a Slides" }).click();
   await page.waitForFunction(() => window.RevealDeck?.isReady());
-  await expect.poll(() => page.evaluate(() => window.RevealDeck?.getIndices().h)).toBe(10);
+  await expect(page.locator("#connect")).toHaveClass(/present/);
   await page.keyboard.press("ArrowLeft");
-  await expect.poll(() => page.evaluate(() => window.RevealDeck?.getIndices().h)).toBe(9);
+  await expect(page.locator("#title")).toHaveClass(/present/);
+});
+
+test("opening order and navigation guide match the keyboard behavior", async ({ page }) => {
+  await ready(page);
+  await expect(page.locator(".slides > section").nth(0)).toHaveAttribute("id", "title");
+  await expect(page.locator(".slides > section").nth(1)).toHaveAttribute("id", "connect");
+  await expect(page.locator(".slides > section").nth(2)).toHaveAttribute("id", "navigation");
+  await page.keyboard.press("ArrowRight");
+  await expect(page.locator("#connect svg title")).toHaveText(
+    "Código QR para ver la presentación de Más FLOPS que Cabras",
+  );
+  await page.keyboard.press("ArrowRight");
+  await expect(page.locator("#navigation")).toHaveClass(/present/);
+  await expect(page.locator("#navigation")).toContainText("↑ / ↓");
+  await expect(page.locator("#navigation")).toContainText("← / →");
+  await page.keyboard.press("ArrowRight");
+  await expect(page.locator("#what-is-hpc")).toHaveClass(/present/);
+  await page.keyboard.press("ArrowDown");
+  await expect.poll(() => page.evaluate(() => window.RevealDeck?.getIndices().f)).toBe(0);
+  await expect.poll(() => page.evaluate(() => window.RevealDeck?.getIndices().v)).toBe(0);
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("ArrowDown");
+  await expect.poll(() => page.evaluate(() => window.RevealDeck?.getIndices().v)).toBe(1);
+  await page.keyboard.press("ArrowUp");
+  await expect.poll(() => page.evaluate(() => window.RevealDeck?.getIndices().v)).toBe(0);
+  await page.keyboard.press("ArrowRight");
+  await expect(page.locator("#hpc-magnitude")).toHaveClass(/present/);
 });
 
 for (const viewport of [
@@ -75,6 +102,11 @@ for (const viewport of [
     await page.setViewportSize(viewport);
     await ready(page);
     await fitsSlide(page.locator(".slides > section").first());
+    for (const selector of ["#connect", "#navigation"]) {
+      await selectSlide(page, selector);
+      await fitsSlide(page.locator(selector));
+      await page.screenshot({ path: testInfo.outputPath(`${selector.slice(1)}.png`) });
+    }
     for (const selector of [
       "[data-hardware-cards]",
       "[data-rubin-dsx]",

@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import type {} from "../src/components/RevealDeck";
 
 const sequence = "[data-compute-transformation]";
-async function ready(page: Page, url = "./#/1") {
+async function ready(page: Page, url = "./#/what-is-hpc") {
   await page.goto(url);
   await page.waitForFunction(() => window.RevealDeck?.isReady());
   await page.evaluate(() => document.fonts.ready);
@@ -146,7 +146,15 @@ test("direct PDF shows the complete static sequence; normal print restores the c
   });
   await ready(page);
   for (const step of [-1, 0]) {
-    await page.evaluate((step) => window.RevealDeck?.slide(1, 0, step), step);
+    await page.evaluate(
+      (step) =>
+        window.RevealDeck?.slide(
+          window.RevealDeck.getIndices(document.getElementById("what-is-hpc")!).h,
+          0,
+          step,
+        ),
+      step,
+    );
     await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
     await page.emulateMedia({ media: "print" });
     await expect(page.locator(`${sequence} > .motion-screen`)).toBeHidden();
@@ -180,7 +188,11 @@ test("diagram motion does not change the rasterization of the text below it", as
   await ready(page);
   for (const step of [0, 1, 0]) {
     await page.evaluate(async (step) => {
-      window.RevealDeck?.slide(1, 0, step);
+      window.RevealDeck?.slide(
+        window.RevealDeck.getIndices(document.getElementById("what-is-hpc")!).h,
+        0,
+        step,
+      );
       await new Promise<void>((resolve) =>
         requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
       );

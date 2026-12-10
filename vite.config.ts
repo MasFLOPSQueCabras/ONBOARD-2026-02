@@ -2,9 +2,29 @@ import { resolve } from "node:path";
 import { defineConfig, lazyPlugins } from "vite-plus";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
+import { VitePWA } from "vite-plugin-pwa";
 
 export default defineConfig({
-  plugins: lazyPlugins(() => [react(), tailwindcss()]),
+  plugins: lazyPlugins(() => [
+    react(),
+    tailwindcss(),
+    VitePWA({
+      strategies: "generateSW",
+      injectRegister: false,
+      registerType: "prompt",
+      manifest: false,
+      workbox: {
+        cacheId: "mfqc-onboard",
+        globPatterns: ["**/*.{html,js,css,svg,png,jpg,jpeg,webp,woff,woff2}"],
+        navigateFallback: null,
+        directoryIndex: "index.html",
+        ignoreURLParametersMatching: [/^(poster|layout|print-pdf)$/, /^utm_/, /^fbclid$/],
+        cleanupOutdatedCaches: true,
+        clientsClaim: true,
+        skipWaiting: false,
+      },
+    }),
+  ]),
   base: process.env.NODE_ENV === "production" ? "/ONBOARD-2026-02/" : "/",
   fmt: {
     ignorePatterns: ["dist/**"],

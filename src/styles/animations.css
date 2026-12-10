@@ -101,3 +101,59 @@
     transition: none !important;
   }
 }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  @keyframes mfqc-section-glitch {
+    0%,
+    100% {
+      transform: translateX(0);
+      text-shadow: none;
+    }
+    20% {
+      transform: translateX(-1px);
+      text-shadow:
+        3px 0 #00f5d4,
+        -3px 0 #ff2a85;
+    }
+    55% {
+      transform: translateX(1px);
+      text-shadow:
+        -2px 0 #00f5d4,
+        2px 0 #ff2a85;
+    }
+    80% {
+      transform: translateX(0);
+      text-shadow:
+        1px 0 #00f5d4,
+        -1px 0 #ff2a85;
+    }
+  }
+  .reveal[data-motion="enabled"] [data-motion-active] .section-entry-glitch {
+    animation: mfqc-section-glitch 120ms linear;
+  }
+}
+
+/* Reveal each metric and its basis together; names and sources remain available. */
+.reveal [data-hardware-cards] .hardware-capability.fragment {
+  opacity: 0;
+  visibility: hidden;
+}
+.reveal [data-hardware-cards] .hardware-capability.fragment.visible {
+  opacity: 1;
+  visibility: visible;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .reveal[data-motion="enabled"] [data-motion-active] .hardware-capability.fragment {
+    transition: opacity 300ms ease-out;
+  }
+}
+html.reveal-print .reveal [data-hardware-cards] .hardware-capability.fragment {
+  visibility: visible;
+  opacity: 1;
+}
+@media print {
+  .reveal [data-hardware-cards] .hardware-capability.fragment {
+    visibility: visible;
+    opacity: 1;
+  }
+}

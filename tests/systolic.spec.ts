@@ -72,7 +72,8 @@ for (const viewport of [
 
 test("systolic static PDF contains all three explanations", async ({ page }, info) => {
   await page.goto("./?print-pdf");
-  await expect(page.locator(".pdf-page")).toHaveCount(102);
+  await page.waitForFunction(() => window.RevealDeck?.isReady());
+  await expect(page.locator(".pdf-page")).toHaveCount(103);
   await page.emulateMedia({ media: "print" });
   await page.evaluate(async () => {
     await document.fonts.ready;

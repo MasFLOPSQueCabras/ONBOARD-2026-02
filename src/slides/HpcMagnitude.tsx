@@ -6,7 +6,7 @@ import { HpcScaleChart, HpcScaleCards } from "../components/charts/HpcScaleChart
 
 export function HpcMagnitude() {
   return (
-    <Slide>
+    <Slide id="hpc-magnitude">
       {/* 1. PORTÁTIL ULTRACOMPACTO */}
       <SlideSection
         brand="MFQC // ESCALA HPC"

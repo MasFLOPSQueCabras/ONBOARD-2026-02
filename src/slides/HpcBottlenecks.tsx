@@ -5,7 +5,7 @@ import { HardwarePacketFlow } from "../components/HardwarePacketFlow";
 
 export function HpcBottlenecks() {
   return (
-    <Slide>
+    <Slide id="bottlenecks">
       {/* 1a. THE MEMORY WALL: FLOPS VS BANDWIDTH */}
       <SlideSection
         className="packet-slide"

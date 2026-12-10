@@ -12,37 +12,47 @@
     "preview": "vp preview",
     "email:dev": "email dev --dir emails --port 3000",
     "email:build": "bun run scripts/render-email.ts",
-    "test:e2e": "bun run build && playwright test"
+    "test:e2e": "bun run build && playwright test",
+    "preinstall": "bun run scripts/verify-bun.ts"
   },
   "dependencies": {
-    "@tanstack/charts": "^1.1.0",
-    "@tanstack/react-charts": "^1.1.0",
-    "@types/d3-scale": "^4.0.9",
-    "d3-scale": "^4.0.2",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/space-grotesk": "^5.3.1",
+    "@fontsource/syne": "^5.3.1",
+    "@tanstack/charts": "^1.5.0",
+    "@tanstack/react-charts": "^1.5.0",
+    "d3-scale": "^4.0.3",
     "qrcode.react": "^4.2.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-email": "^6.11.3",
     "reveal.js": "^6.0.2"
   },
   "devDependencies": {
-    "@playwright/test": "^1.64.1",
-    "@react-email/ui": "6.11.3",
-    "@tailwindcss/vite": "^4.3.3",
-    "@tanstack/intent": "^0.5.6",
-    "@types/node": "^24.19.2",
-    "@types/react": "^19.3.0",
+    "@playwright/test": "^1.65.2",
+    "@react-email/ui": "6.11.19",
+    "@tailwindcss/vite": "^4.3.5",
+    "@tanstack/intent": "^0.5.7",
+    "@types/d3-scale": "^4.0.9",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.1.2",
-    "tailwindcss": "^4.3.3",
-    "typescript": "~6.0.3",
-    "vite": "npm:@voidzero-dev/vite-plus-core@1.4.0",
-    "vite-plus": "1.4.0"
+    "@vitejs/plugin-react": "^6.3.1",
+    "react-email": "^6.11.19",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~7.0.2",
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.2000",
+    "vite-plugin-pwa": "^2.0.0",
+    "vite-plus": "1.10.0"
   },
   "overrides": {
-    "vite": "npm:@voidzero-dev/vite-plus-core@1.4.0",
-    "vitest": "5.0.5"
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.2000",
+    "vitest": "5.1.2"
   },
+  "engines": {
+    "bun": "1.4.5",
+    "node": ">=24.11.0 <25"
+  },
+  "packageManager": "bun@1.4.5",
   "intent": {
     "skills": [
       "*"

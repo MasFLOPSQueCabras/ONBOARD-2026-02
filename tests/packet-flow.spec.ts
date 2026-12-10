@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import type {} from "../src/components/RevealDeck";
 
-async function ready(page: Page, url = "./#/4") {
+async function ready(page: Page, url = "./#/bottlenecks") {
   await page.goto(url);
   await page.waitForFunction(() => window.RevealDeck?.isReady());
   await page.evaluate(() => document.fonts.ready);
@@ -123,7 +123,7 @@ test("packet PDF and ordinary printing show labeled static queues without partic
   page,
 }, testInfo) => {
   await ready(page, "./?print-pdf");
-  await expect.poll(() => page.locator(".pdf-page").count()).toBe(102);
+  await expect(page.locator(".pdf-page")).toHaveCount(103);
   for (const kind of ["memory", "network"] as const) {
     await fits(page, kind);
     const figure = page.locator(`[data-packet-flow="${kind}"]`);
@@ -143,7 +143,9 @@ test("packet PDF and ordinary printing show labeled static queues without partic
     preferCSSPageSize: true,
     printBackground: true,
   });
-  expect(pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)?.length).toBe(102);
+  expect(pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)?.length).toBe(
+    await page.evaluate(() => window.RevealDeck?.getSlides().length),
+  );
   await page.emulateMedia({ media: "screen" });
   await page.setViewportSize({ width: 390, height: 844 });
   await ready(page);
