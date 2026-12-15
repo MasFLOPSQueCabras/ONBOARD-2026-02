@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { openDeck, EXPECTED_SLIDES } from "./support/deck";
+import { openDeck, readyOffline, EXPECTED_SLIDES } from "./support/deck";
 
 const viewports = [
   { width: 320, height: 568 },
@@ -79,7 +79,7 @@ for (const viewport of viewports) {
     ] as const) {
       await page.goto(path);
       await page.evaluate(() => document.fonts.ready);
-      await expect(page.locator('[data-offline-state="ready"]')).toBeVisible();
+      await readyOffline(page);
       const overflow = await page.evaluate(() => {
         const selectors = "h1,p,a,button,svg,header,main,h1 span";
         return [...document.querySelectorAll(selectors)].flatMap((element) => {
@@ -89,12 +89,6 @@ for (const viewport of viewports) {
       });
       expect(overflow).toEqual([]);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(viewport.width);
-      // The status belongs to the toolbar, so it cannot cover the QR when scrolling.
-      expect(
-        await page
-          .locator("[data-offline-state]")
-          .evaluate((element) => getComputedStyle(element).position),
-      ).toBe("static");
       await page.screenshot({ path: info.outputPath(`${name}.png`), fullPage: true });
     }
   });

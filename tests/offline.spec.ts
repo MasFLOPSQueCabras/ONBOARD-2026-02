@@ -1,5 +1,5 @@
 import { expect, type Page } from "@playwright/test";
-import { openDeck, EXPECTED_SLIDES } from "./support/deck";
+import { openDeck, readyOffline, EXPECTED_SLIDES } from "./support/deck";
 import { test } from "./support/release";
 
 async function cachedUrls(page: Page) {
@@ -28,11 +28,6 @@ async function attemptFailedUpdate(page: Page) {
     await registration.update();
     await failed;
   });
-}
-
-async function readyOffline(page: Page) {
-  await expect(page.locator('[data-offline-state="ready"]')).toBeVisible();
-  await page.waitForFunction(() => !!navigator.serviceWorker.controller);
 }
 
 test("a first-slide visit saves every slide, font and both poster views for reopening offline", async ({
@@ -143,7 +138,7 @@ test("interrupted caching never reports ready and retries after reconnecting", a
   release.unavailableFileSuffix = ".woff2";
   await page.goto(release.url);
   await expect(page.locator('[data-offline-state="error"]')).toBeVisible();
-  await expect(page.locator('[data-offline-state="ready"]')).toHaveCount(0);
+  expect(await page.evaluate(() => navigator.serviceWorker.controller)).toBeNull();
   await context.setOffline(true);
   delete release.unavailableFileSuffix;
   await context.setOffline(false);
@@ -172,8 +167,7 @@ test("a failed update preserves the cached release", async ({ page, context, rel
   release.version = 2;
   release.unavailableFileSuffix = "index.html";
   await attemptFailedUpdate(page);
-  await expect(page.locator('[data-offline-state="ready"]')).toBeVisible();
-  await expect(page.locator('[data-offline-state="update-ready"]')).toHaveCount(0);
+  await readyOffline(page);
   await context.setOffline(true);
   await page.reload();
   await expect(page.locator('meta[name="test-release"]')).toHaveAttribute("content", "1");
@@ -201,7 +195,7 @@ test("a prepared update activates on browser Reload, preserves position and leav
   await page.reload();
   await expect(page.locator('meta[name="test-release"]')).toHaveAttribute("content", "2");
   await expect(page.locator("#navigation")).toHaveClass(/present/);
-  await expect(page.locator('[data-offline-state="ready"]')).toBeVisible();
+  await readyOffline(page);
   await page.waitForFunction(
     async () => !(await navigator.serviceWorker.getRegistration())?.waiting,
   );

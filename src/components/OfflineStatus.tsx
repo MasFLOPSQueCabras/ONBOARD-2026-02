@@ -3,14 +3,14 @@ import { getOfflineSnapshot, subscribeOffline } from "../core/offline";
 
 const messages = {
   downloading: "Guardando para usar sin conexión…",
-  ready: "Disponible sin conexión",
   "update-ready": "Actualización lista · Recarga para actualizar",
   error: "No se pudo guardar sin conexión",
 };
 
 export function OfflineStatus({ floating = false }: { floating?: boolean }) {
   const state = useSyncExternalStore(subscribeOffline, getOfflineSnapshot);
-  if (state === "disabled" || /[?&]print-pdf(?:[=&]|$)/i.test(window.location.search)) return null;
+  if (state === "disabled" || state === "ready") return null;
+  if (/[?&]print-pdf(?:[=&]|$)/i.test(window.location.search)) return null;
   return (
     <div
       role="status"

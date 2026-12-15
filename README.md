@@ -44,7 +44,7 @@ Open `/?print-pdf` to export the deck or `/posters/?layout=landscape` for a land
 
 The opening sequence is **title → QR → navigation guide → presentation sections**. Up/down moves within a section; left/right changes sections. Slides with staged content reveal or hide those elements before advancing. Escape opens the overview; phone users can use the on-screen arrows.
 
-The first online visit to either the deck or `/posters/` automatically downloads the complete presentation, both poster layouts, images, and locally bundled fonts. Wait for **“Disponible sin conexión”** before disconnecting. There is no installation step and no need to visit every slide. Navigation, reopening, poster previews, and printing then work offline, including `?print-pdf`, `?poster`, `#poster`, and `posters/?layout=landscape`.
+The first online visit to either the deck or `/posters/` automatically downloads the complete presentation, both poster layouts, images, and locally bundled fonts. Wait for the “Guardando para usar sin conexión…” message to disappear before disconnecting. There is no installation step and no need to visit every slide. Navigation, reopening, poster previews, and printing then work offline, including `?print-pdf`, `?poster`, `#poster`, and `posters/?layout=landscape`.
 
 New releases download in the background. **“Actualización lista · Recarga para actualizar”** means the next browser Reload will activate the downloaded version while preserving the URL/slide. Open tabs are never automatically reloaded. An interrupted download cannot replace a working cached release; reconnecting retries preparation.
 

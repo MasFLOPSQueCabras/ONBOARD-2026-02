@@ -3,6 +3,11 @@ import type {} from "../../src/components/RevealDeck";
 
 export const EXPECTED_SLIDES = 103;
 
+export async function readyOffline(page: Page) {
+  await page.waitForFunction(() => navigator.serviceWorker.controller?.state === "activated");
+  await expect(page.locator("[data-offline-state]")).toHaveCount(0);
+}
+
 export async function openDeck(page: Page, url = "./") {
   await page.goto(url);
   await page.waitForFunction(() => window.RevealDeck?.isReady());
