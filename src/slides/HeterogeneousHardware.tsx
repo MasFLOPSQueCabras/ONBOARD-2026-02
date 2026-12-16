@@ -63,11 +63,11 @@ export function HeterogeneousHardware() {
         lead="Diseñadas exclusivamente para el álgebra de tensores de redes neuronales, desechando el overhead de una GPU genérica."
       >
         <SlideParagraph>
-          En lugar de leer y escribir registros por cada hilo en cada ciclo, la Matrix Multiply Unit
-          (<strong className="text-mfqc-yellow">MXU</strong>) de una TPU hace fluir los datos como
-          en una onda cardíaca (sístole): las entradas y pesos se deslizan rítmicamente entre celdas
-          acumuladoras adyacentes sin pasar por el banco de registros intermedio, minimizando el
-          movimiento de datos y maximizando la densidad de operaciones por vatio.
+          En lugar de leer y escribir registros en cada paso, la{" "}
+          <strong className="text-mfqc-yellow">Matrix Multiply Unit (MXU)</strong> de una TPU pasa
+          los valores directamente de una celda de cálculo a la siguiente, como una onda cardíaca
+          (sístole). Al reutilizarlos sin volver a la memoria intermedia, reduce el tráfico interno
+          y logra muchas más operaciones por vatio.
         </SlideParagraph>
       </SlideSection>
 

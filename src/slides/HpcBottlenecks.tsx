@@ -50,25 +50,24 @@ export function HpcBottlenecks() {
         accent="cyan"
       />
 
-      {/* 2a. SWITCHES DE ALTA RADIX */}
+      {/* 2a. SWITCHES DE ALTA DENSIDAD */}
       <SlideSection
         brand="MFQC // INTERCONEXIÓN"
         meta="TOPOLOGÍAS: FAT-TREE & DRAGONFLY+"
         title={
           <>
-            Redes a Escala: <span className="text-mfqc-yellow">Switches de Alta Radix</span>
+            Redes a Escala: <span className="text-mfqc-yellow">Switches de Alta Densidad</span>
           </>
         }
-        lead="Conectar decenas de miles de aceleradores a 800 Gb/s exige conmutadores de cientos de puertos y topologías no bloqueantes."
+        lead="Conectar miles de aceleradores a 800 Gb/s exige switches con muchos puertos para reducir los saltos entre nodos."
       >
         <SlideParagraph>
-          A escala de centro de datos, los clústeres despliegan conmutadores gigantescos de alta
-          radix (
-          <strong className="text-white">NVSwitch, InfiniBand Quantum-2, Ultra Ethernet</strong>)
-          organizados en topologías de red no bloqueantes como{" "}
-          <strong className="text-mfqc-yellow">Fat-Tree</strong> o{" "}
-          <strong className="text-mfqc-cyan">Dragonfly+</strong>. La meta es garantizar múltiples
-          caminos de comunicación sin cuellos de botella estructurales entre cualquier par de nodos.
+          En un centro de datos, estos switches (como{" "}
+          <strong className="text-white">NVIDIA NVSwitch</strong> o{" "}
+          <strong className="text-white">InfiniBand Quantum-2</strong>) se organizan en topologías
+          no bloqueantes como <strong className="text-mfqc-yellow">Fat-Tree</strong> o{" "}
+          <strong className="text-mfqc-cyan">Dragonfly+</strong>. Así existen múltiples rutas en
+          paralelo para que cualquier par de nodos se comunique a máxima velocidad sin atascarse.
         </SlideParagraph>
       </SlideSection>
 
@@ -125,14 +124,13 @@ export function HpcBottlenecks() {
             La Tiranía del Rezagado: <span className="text-mfqc-cyan">Tail Latency</span> ⏱️
           </>
         }
-        lead="Un único enlace rezagado transforma cientos de millones de dólares en silicio ocioso."
+        lead="Un solo enlace lento puede dejar esperando a un supercomputador completo."
       >
         <SlideParagraph>
-          Esto genera la tiranía de la{" "}
-          <strong className="text-white">latencia de cola (tail latency)</strong>: si un solo enlace
-          sufre fluctuación térmica (<em>jitter</em>), una retransmisión por pérdida de paquetes o
-          contención transitoria, ese único rezagado (<em>straggler</em>) detiene en seco a decenas
-          de miles de GPUs de última generación, multiplicando los tiempos de entrenamiento.
+          A esto se le llama <strong className="text-white">latencia de cola (tail latency)</strong>
+          : basta con que un enlace tenga variaciones de latencia (<em>jitter</em>), pierda un
+          paquete o sufra congestión momentánea para que ese nodo rezagado (<em>straggler</em>)
+          frene al resto de las GPUs y dispare los tiempos de entrenamiento.
         </SlideParagraph>
       </SlideSection>
 
@@ -356,12 +354,12 @@ export function HpcBottlenecks() {
         lead="En un acelerador moderno no existe una sola memoria: dominar el rendimiento exige orquestar datos a través de una pirámide vertical de latencias."
       >
         <SlideParagraph>
-          Un chip de cómputo avanzado alberga múltiples niveles de almacenamiento interno con
-          características radicalmente opuestas: registros vectoriales privados de velocidad de
-          ciclo cero, memoria compartida (<strong className="text-white">SRAM</strong>) de baja
-          latencia por Streaming Multiprocessor, y memorias apiladas{" "}
-          <strong className="text-mfqc-yellow">HBM3e</strong> con varios terabytes por segundo de
-          ancho de banda agregado.
+          Dentro de una GPU conviven tres niveles de memoria con distintas velocidades y tamaños:
+          los <strong className="text-white">registros</strong> (acceso inmediato junto a cada
+          hilo), la memoria compartida <strong className="text-white">SRAM</strong> (muy rápida y
+          cercana a cada bloque de cálculo) y la memoria{" "}
+          <strong className="text-mfqc-yellow">HBM3e</strong> (mucho más grande y con varios TB/s de
+          ancho de banda, pero más lejana).
         </SlideParagraph>
       </SlideSection>
 
@@ -416,14 +414,14 @@ export function HpcBottlenecks() {
             Evitando la Trampa: <span className="text-mfqc-cyan">El Silicio Ocioso</span>
           </>
         }
-        lead="Un supercomputador multimillonario puede terminar rindiendo a menos del 15% por sincronizaciones torpes."
+        lead="Un supercomputador multimillonario puede terminar rindiendo a una fracción de su capacidad por una mala sincronización."
       >
         <SlideParagraph>
-          Si el programador introduce sincronizaciones innecesarias (<em>barriers</em>), contención
-          en los bancos de memoria (<em>bank conflicts</em>) o falla en solapar las copias de red
-          con el cálculo local, el clúster sufre de{" "}
-          <strong className="text-white">silicio ocioso</strong>: el hardware de vanguardia queda
-          esperando datos y disipando teravatios de potencia eléctrica sin avanzar el cálculo.
+          Cuando el código agrega sincronizaciones innecesarias (<em>barriers</em>), genera
+          conflictos en la memoria (<em>bank conflicts</em>) o no superpone las transferencias de
+          datos con el cálculo, aparece el <strong className="text-white">silicio ocioso</strong>:
+          los aceleradores pasan el tiempo esperando datos y consumiendo megavatios sin avanzar el
+          trabajo.
         </SlideParagraph>
       </SlideSection>
 

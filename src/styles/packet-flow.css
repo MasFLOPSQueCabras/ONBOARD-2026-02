@@ -113,11 +113,6 @@
   margin: 0;
   color: var(--color-mfqc-gray);
 }
-.packet-flow figcaption {
-  margin-top: 8px;
-  font: 10px/1.4 var(--font-mono);
-  color: var(--color-mfqc-gray);
-}
 @container deck (min-width: 768px) {
   .packet-layout {
     grid-template-columns: 0.9fr 1.5fr;
@@ -137,9 +132,6 @@
   .packet-definitions {
     gap: 6px;
     font-size: 17px;
-  }
-  .packet-flow figcaption {
-    font-size: 13px;
   }
 }
 @media screen and (prefers-reduced-motion: no-preference) {

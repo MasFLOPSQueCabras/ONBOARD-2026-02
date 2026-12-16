@@ -6,7 +6,7 @@ function diagram(page: Page, kind: "memory" | "network") {
 }
 
 function expectDiagramFits(page: Page, kind: "memory" | "network") {
-  return expectSlideFits(diagram(page, kind), "h2,p,svg,dl,figcaption,.diagram-steps", 1);
+  return expectSlideFits(diagram(page, kind), "h2,p,svg,dl,.diagram-steps", 1);
 }
 
 test.beforeEach(({ page }) => {
@@ -98,7 +98,6 @@ test("packet PDF and ordinary printing show labeled static queues without partic
     const figure = diagram(page, kind);
     await expect(figure.locator(".packet-static .packet-queue")).toBeVisible();
     await expect(figure.locator(".packet-pulse").first()).toBeHidden();
-    await expect(figure.locator("figcaption")).toContainText("no es un benchmark");
   }
   await page.emulateMedia({ media: "print" });
   await page.evaluate(async () => {

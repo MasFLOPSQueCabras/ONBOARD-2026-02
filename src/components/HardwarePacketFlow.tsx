@@ -190,9 +190,6 @@ export function HardwarePacketFlow({ kind }: { kind: FlowKind }) {
           <dd>Tiempo de una solicitud; la cola añade espera.</dd>
         </div>
       </dl>
-      <figcaption>
-        Rutas simplificadas. Pulsos, colas y tiempos ilustrativos; no es un benchmark.
-      </figcaption>
     </figure>
   );
 }
