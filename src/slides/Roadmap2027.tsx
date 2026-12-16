@@ -79,8 +79,9 @@ export function Roadmap2027() {
             title="Consolidación Interdisciplinaria"
             accent="cyan"
           >
-            Consolidar un equipo interdisciplinario de alto rendimiento capaz de configurar clusters
-            desde el silicio y acelerar cargas reales de ciencia, clima e inteligencia artificial.
+            Consolidar un equipo interdisciplinario de alto rendimiento capaz de configurar
+            clústeres desde el silicio y acelerar cargas reales de ciencia, clima e inteligencia
+            artificial.
           </FeatureItem>
         </div>
       </SlideSection>

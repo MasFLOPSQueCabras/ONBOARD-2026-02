@@ -1,7 +1,7 @@
 import { expect, type Locator, type Page } from "@playwright/test";
 import type {} from "../../src/components/RevealDeck";
 
-export const EXPECTED_SLIDES = 103;
+export const EXPECTED_SLIDES = 102;
 
 export async function readyOffline(page: Page) {
   await page.waitForFunction(() => navigator.serviceWorker.controller?.state === "activated");

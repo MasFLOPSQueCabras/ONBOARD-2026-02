@@ -12,7 +12,7 @@ async function expectStage(page: Page, stage: "laptop" | "gpu" | "node") {
   );
 }
 function expectArchitectureFits(page: Page, selector = "section.present:not(.stack)") {
-  return expectSlideFits(page.locator(selector), "h2,h3,p,svg,figcaption,.diagram-steps", 1);
+  return expectSlideFits(page.locator(selector), "h2,h3,p,svg,.diagram-steps", 1);
 }
 
 test.beforeEach(async ({ page }) => {
@@ -185,13 +185,12 @@ test("diagram motion does not change the rasterization of the text below it", as
       }
     }, step);
     const explanation = await page.locator(".compute-explanation").boundingBox();
-    const caption = await page.locator(`${sequence} figcaption`).boundingBox();
-    if (!explanation || !caption) throw new Error("Missing diagram text");
+    if (!explanation) throw new Error("Missing diagram text");
     const clip = {
       x: Math.floor(explanation.x),
       y: Math.floor(explanation.y),
       width: Math.ceil(explanation.width),
-      height: Math.ceil(caption.y + caption.height - explanation.y),
+      height: Math.ceil(explanation.height),
     };
     const during = await page.screenshot({ clip });
     await page.evaluate(() => {

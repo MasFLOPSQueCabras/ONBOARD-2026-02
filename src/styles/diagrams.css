@@ -14,13 +14,6 @@
   margin: 0;
   min-width: 0;
 }
-.architecture-figure figcaption {
-  margin-top: 12px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  line-height: 1.5;
-  color: var(--color-mfqc-gray);
-}
 .reveal .slides .diagram-steps {
   display: flex;
   gap: 12px;
@@ -221,9 +214,6 @@
   .compute-explanation,
   .cluster-caption {
     font-size: 22px;
-  }
-  .architecture-figure figcaption {
-    font-size: 14px;
   }
   .cluster-node strong {
     font-size: 20px;

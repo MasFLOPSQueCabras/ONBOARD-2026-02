@@ -23,22 +23,53 @@ test("keyboard navigation, overview and returning from the poster", async ({ pag
   await page.waitForFunction(() => window.RevealDeck?.isReady());
   await expect(page.locator("#connect")).toHaveClass(/present/);
   await page.keyboard.press("ArrowLeft");
+  await expect(page.locator("#navigation")).toHaveClass(/present/);
+});
+
+test("returning to the title slide in overview keeps it visible", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await openDeck(page);
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".reveal")).toHaveClass(/overview/);
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("ArrowLeft");
+  await page.keyboard.press("ArrowLeft");
   await expect(page.locator("#title")).toHaveClass(/present/);
+  for (const selector of [
+    "#title .title-word-mas",
+    "#title .title-neon-flops",
+    "#title .title-word-cabras",
+    "#title .title-goat",
+  ]) {
+    await expect(page.locator(selector)).toHaveCSS("opacity", "1");
+  }
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".reveal")).not.toHaveClass(/overview/);
+  for (const selector of [
+    "#title .title-word-mas",
+    "#title .title-neon-flops",
+    "#title .title-word-cabras",
+    "#title .title-goat",
+  ]) {
+    await expect(page.locator(selector)).toHaveCSS("opacity", "1");
+  }
 });
 
 test("opening order and navigation guide match the keyboard behavior", async ({ page }) => {
   await openDeck(page);
   await expect(page.locator(".slides > section").nth(0)).toHaveAttribute("id", "title");
-  await expect(page.locator(".slides > section").nth(1)).toHaveAttribute("id", "connect");
-  await expect(page.locator(".slides > section").nth(2)).toHaveAttribute("id", "navigation");
-  await page.keyboard.press("ArrowRight");
-  await expect(page.locator("#connect svg title")).toHaveText(
-    "Código QR para ver la presentación de Más FLOPS que Cabras",
-  );
+  await expect(page.locator(".slides > section").nth(1)).toHaveAttribute("id", "navigation");
+  await expect(page.locator(".slides > section").nth(2)).toHaveAttribute("id", "connect");
   await page.keyboard.press("ArrowRight");
   await expect(page.locator("#navigation")).toHaveClass(/present/);
   await expect(page.locator("#navigation")).toContainText("↑ / ↓");
   await expect(page.locator("#navigation")).toContainText("← / →");
+  await page.keyboard.press("ArrowRight");
+  await expect(page.locator("#connect")).toHaveClass(/present/);
+  await expect(page.locator("#connect svg title")).toHaveText(
+    "Código QR para ver la presentación de Más FLOPS que Cabras",
+  );
   await page.keyboard.press("ArrowRight");
   await expect(page.locator("#what-is-hpc")).toHaveClass(/present/);
   await page.keyboard.press("ArrowDown");
@@ -63,7 +94,7 @@ for (const viewport of [
     await page.setViewportSize(viewport);
     await openDeck(page);
     await expectSlideFits(page.locator(".slides > section").first());
-    for (const selector of ["#connect", "#navigation"]) {
+    for (const selector of ["#navigation", "#connect"]) {
       await selectSlide(page.locator(selector).first());
       await expectSlideFits(page.locator(selector));
       await page.screenshot({ path: testInfo.outputPath(`${selector.slice(1)}.png`) });

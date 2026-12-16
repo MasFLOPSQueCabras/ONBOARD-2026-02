@@ -97,7 +97,7 @@ export function HpcScaleChart({ metric }: { metric: MetricType }) {
   );
 }
 
-export function HpcScaleCards({ architecture = false }: { architecture?: boolean }) {
+export function HpcScaleCards() {
   return (
     <div className="grid grid-cols-2 gap-3 @min-[768px]/deck:gap-5" data-hardware-cards>
       {HARDWARE_TIERS.map((item, index) => (
@@ -121,7 +121,7 @@ export function HpcScaleCards({ architecture = false }: { architecture?: boolean
               {item.capability.display}
             </p>
             <p className="pt-2 text-[11px]! leading-snug! text-mfqc-gray @min-[768px]/deck:text-[18px]!">
-              {architecture ? item.role : item.capability.basis}
+              {item.capability.basis}
             </p>
           </div>
           <a

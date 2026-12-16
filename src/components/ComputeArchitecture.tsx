@@ -4,9 +4,21 @@ import { DiagramSteps } from "./DiagramSteps";
 type ComputeStage = "laptop" | "gpu" | "node";
 
 const stages = [
-  { id: "laptop", name: "Portátil", description: "Un equipo para desarrollar y probar." },
-  { id: "gpu", name: "GPU", description: "Una malla de unidades ejecuta trabajo en paralelo." },
-  { id: "node", name: "Nodo", description: "CPU, memoria y GPU integradas en un servidor." },
+  {
+    id: "laptop",
+    name: "Portátil",
+    description: "Un solo equipo para desarrollar y hacer pruebas.",
+  },
+  {
+    id: "gpu",
+    name: "GPU",
+    description: "Muchas unidades ejecutando cálculos en paralelo.",
+  },
+  {
+    id: "node",
+    name: "Nodo",
+    description: "CPU, memoria y GPU integradas en un mismo servidor.",
+  },
 ] as const;
 
 function ComputeDiagram({ stage }: { stage?: ComputeStage }) {
@@ -97,10 +109,6 @@ export function ComputeTransformation() {
           </div>
         ))}
       </div>
-      <figcaption>
-        Esquema arquitectónico: las unidades dibujadas no representan cantidades reales ni
-        proporciones de rendimiento.
-      </figcaption>
     </figure>
   );
 }
@@ -132,10 +140,6 @@ export function ConnectedCluster() {
         </div>
       </div>
       <p className="cluster-caption">Nodos autónomos + red = trabajo coordinado</p>
-      <figcaption>
-        Interconexión esquemática; no representa una topología, cantidad de nodos o escala de
-        rendimiento específica.
-      </figcaption>
     </figure>
   );
 }

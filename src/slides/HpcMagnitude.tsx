@@ -18,16 +18,19 @@ export function HpcMagnitude() {
         }
         lead="Antes de escalar a un clúster, miremos las capacidades y límites del hardware portátil más avanzado."
       >
-        <SlideParagraph>
-          Los procesadores de arquitectura unificada (
-          <strong className="text-mfqc-yellow">M4 Max (MacBook Pro 2024)</strong>) integran CPU, GPU
-          y NPU en un único SoC, compartiendo una memoria unificada con ancho de banda de hasta{" "}
-          <strong className="text-white">546 GB/s (GPU de 40 núcleos)</strong> sin cuellos de
-          botella de bus PCIe. Aunque entregan una extraordinaria eficiencia por vatio para
-          desarrollo y prototipado local de modelos de IA, su rendimiento sostenido queda
-          estrictamente acotado por las restricciones térmicas del chasis delgado y la imposibilidad
-          física de escalar más allá de una sola máquina.
-        </SlideParagraph>
+        <div className="flex flex-col gap-3.5 @min-[768px]/deck:gap-6">
+          <SlideParagraph>
+            Chips como el <strong className="text-mfqc-yellow">M4 Max del MacBook Pro 2024</strong>{" "}
+            integran CPU, GPU y NPU en un mismo SoC y comparten memoria unificada de hasta{" "}
+            <strong className="text-white">546 GB/s</strong> en la configuración con GPU de 40
+            núcleos, evitando el cuello de botella del bus PCIe.
+          </SlideParagraph>
+          <SlideParagraph>
+            Ofrecen una gran eficiencia energética para desarrollar y prototipar modelos de IA en
+            local, pero su rendimiento sostenido queda limitado por la disipación térmica del chasis
+            y por no poder escalar más allá de una sola máquina.
+          </SlideParagraph>
+        </div>
       </SlideSection>
 
       {/* 2. DESKTOP ENTUSIASTA (RTX 5090) */}
@@ -52,31 +55,75 @@ export function HpcMagnitude() {
         </SlideParagraph>
       </SlideSection>
 
-      <StatementSlide
-        brand="MFQC // ESCALA HPC"
-        meta="COMPARAR CON CONTEXTO"
-        tag="PRECISIÓN, CARGA Y PARALELISMO"
-        statement={
-          <>
-            Más FLOPS no garantizan el mismo aumento de velocidad.
-            <span className="mt-1.5 block">
-              La precisión, la memoria y el paralelismo de tu problema determinan el resultado.
-            </span>
-          </>
-        }
-        detail="Un pico de operaciones tensoriales de baja precisión no equivale a un resultado medido en HPL FP64. Para calcular una aceleración, ejecuta la misma carga y compara tiempos."
-        accent="yellow"
-      />
       <SlideSection
         brand="MFQC // ESCALA HPC"
-        meta="CAPACIDADES, NO UN RANKING DE VELOCIDAD"
+        meta="COMPARAR CON CONTEXTO"
+        title={
+          <>
+            Más <span className="text-mfqc-yellow">FLOPS</span> ≠ más velocidad
+          </>
+        }
+        lead="El rendimiento real depende de tres factores de tu carga, no solo del pico teórico del chip."
+      >
+        <div className="flex w-full max-w-[1340px] flex-col gap-3 @min-[768px]/deck:gap-7">
+          <div className="grid grid-cols-1 gap-2.5 @min-[768px]/deck:grid-cols-3 @min-[768px]/deck:gap-6">
+            <article className="border-t-4 border-mfqc-yellow bg-white/[0.03] p-3 @min-[768px]/deck:p-6">
+              <span className="font-mono text-[10px] font-bold tracking-[0.12em] text-mfqc-yellow uppercase @min-[768px]/deck:text-[14px]">
+                01 // PRECISIÓN
+              </span>
+              <h3 className="mt-1! font-display! text-[15px]! font-extrabold text-white @min-[768px]/deck:mt-2! @min-[768px]/deck:text-[26px]!">
+                Tipo de cálculo
+              </h3>
+              <p className="mt-1.5! font-sans text-[12px]! leading-snug! text-mfqc-gray @min-[768px]/deck:mt-3! @min-[768px]/deck:text-[19px]! @min-[768px]/deck:leading-[1.45]!">
+                Un pico tensorial en baja precisión no equivale a un resultado medido en HPL FP64.
+              </p>
+            </article>
+
+            <article className="border-t-4 border-mfqc-cyan bg-white/[0.03] p-3 @min-[768px]/deck:p-6">
+              <span className="font-mono text-[10px] font-bold tracking-[0.12em] text-mfqc-cyan uppercase @min-[768px]/deck:text-[14px]">
+                02 // MEMORIA
+              </span>
+              <h3 className="mt-1! font-display! text-[15px]! font-extrabold text-white @min-[768px]/deck:mt-2! @min-[768px]/deck:text-[26px]!">
+                Flujo de datos
+              </h3>
+              <p className="mt-1.5! font-sans text-[12px]! leading-snug! text-mfqc-gray @min-[768px]/deck:mt-3! @min-[768px]/deck:text-[19px]! @min-[768px]/deck:leading-[1.45]!">
+                Si los datos no llegan a tiempo desde la memoria, las unidades de cálculo esperan.
+              </p>
+            </article>
+
+            <article className="border-t-4 border-mfqc-pink bg-white/[0.03] p-3 @min-[768px]/deck:p-6">
+              <span className="font-mono text-[10px] font-bold tracking-[0.12em] text-mfqc-pink uppercase @min-[768px]/deck:text-[14px]">
+                03 // PARALELISMO
+              </span>
+              <h3 className="mt-1! font-display! text-[15px]! font-extrabold text-white @min-[768px]/deck:mt-2! @min-[768px]/deck:text-[26px]!">
+                Escala de tu carga
+              </h3>
+              <p className="mt-1.5! font-sans text-[12px]! leading-snug! text-mfqc-gray @min-[768px]/deck:mt-3! @min-[768px]/deck:text-[19px]! @min-[768px]/deck:leading-[1.45]!">
+                Tu algoritmo determina cuánto trabajo puede repartirse entre núcleos y aceleradores.
+              </p>
+            </article>
+          </div>
+
+          <div className="border-l-4 border-mfqc-yellow bg-white/[0.03] px-3.5 py-2.5 @min-[768px]/deck:border-l-[6px] @min-[768px]/deck:px-6 @min-[768px]/deck:py-4">
+            <p className="font-sans text-[12px]! leading-snug! text-white/95 @min-[768px]/deck:text-[21px]! @min-[768px]/deck:leading-[1.45]!">
+              <strong className="font-mono text-[10.5px] tracking-[0.1em] text-mfqc-yellow uppercase @min-[768px]/deck:text-[15px]">
+                REGLA //{" "}
+              </strong>
+              Para calcular una aceleración real, ejecuta la misma carga y compara tiempos.
+            </p>
+          </div>
+        </div>
+      </SlideSection>
+      <SlideSection
+        brand="MFQC // ESCALA HPC"
+        meta="CAPACIDAD DE MEMORIA POR ESCALA"
         title={
           <>
             Del <span className="text-mfqc-yellow">Portátil</span> al{" "}
             <span className="text-mfqc-cyan">Rack NVL72</span>
           </>
         }
-        lead="Cuatro ejemplos de hardware. Cada cifra describe una capacidad distinta; no son resultados de una misma prueba."
+        lead="La misma métrica en cuatro escalas: cuánta memoria tiene disponible el cómputo, desde memoria unificada local hasta un rack HBM3e."
       >
         <div className="w-full max-w-[1340px]">
           <HpcScaleCards />
@@ -87,16 +134,17 @@ export function HpcMagnitude() {
       <StatementSlide
         brand="MFQC // ESCALA HPC"
         meta="EL RÍO DE DATOS"
-        tag="ANCHO DE BANDA DE MEMORIA"
+        tag="JERARQUÍA DE MEMORIA"
         statement={
           <>
-            No basta con calcular: hay que alimentar a los núcleos.
-            <span className="mt-1.5 block">
-              La memoria local, la memoria agregada y la interconexión tienen límites diferentes.
+            No basta con calcular rápido:{" "}
+            <span className="text-mfqc-cyan">hay que llevar los datos a tiempo</span>.
+            <span className="mt-2 block @min-[768px]/deck:mt-4">
+              Para lograrlo, el hardware organiza una jerarquía de memoria.
             </span>
           </>
         }
-        detail="El sistema de ocho B300 suma hasta 64 TB/s de ancho de banda HBM. NVLink comunica las GPU por otro camino: no convierte esa suma en un único bus de memoria."
+        detail="No toda la memoria está a la misma distancia ni tiene la misma velocidad: entre más cerca está del procesador, más rápida es, pero menos datos puede guardar."
         accent="cyan"
       />
 
@@ -151,23 +199,6 @@ export function HpcMagnitude() {
         </div>
       </SlideSection>
 
-      {/* 6. COMPARATIVA Y RESUMEN ARQUITECTÓNICO */}
-      <SlideSection
-        brand="MFQC // ESCALA HPC"
-        meta="LOS CUATRO PELDAÑOS DE HARDWARE"
-        title={
-          <>
-            Los Cuatro Peldaños: <span className="text-mfqc-yellow">Del Portátil</span> al{" "}
-            <span className="text-mfqc-cyan">Rack NVL72</span>
-          </>
-        }
-        lead="Cada orden de magnitud resuelve un reto arquitectónico distinto: desde el prototipado local hasta la simulación a escala planetaria."
-      >
-        <div className="w-full max-w-[1340px]">
-          <HpcScaleCards architecture />
-        </div>
-      </SlideSection>
-
       <VeraRubinDsx />
 
       {/* 7a. ANATOMÍA DE UN NODO HPC: DENSIDAD DE SILICIO */}
@@ -183,7 +214,7 @@ export function HpcMagnitude() {
       >
         <SlideParagraph>
           Cada nodo de cómputo en un clúster alberga procesadores de servidor multi-socket (
-          <strong className="text-white">AMD EPYC o Intel Xeon</strong> con hasta 128 núcleos por
+          <strong className="text-white">AMD EPYC o Intel Xeon</strong> con hasta 256 núcleos por
           socket) acoplados a{" "}
           <strong className="text-mfqc-yellow">4 u 8 aceleradores de alta gama</strong> (NVIDIA
           B300) con 288 GB de memoria <strong className="text-white">HBM3e</strong> cada uno.
@@ -242,11 +273,11 @@ export function HpcMagnitude() {
             <span className="text-mfqc-yellow">DPUs &amp; Almacenamiento</span>
           </>
         }
-        lead="Descarga total del sistema operativo para mantener la red operando al microsegundo."
+        lead="Liberar al sistema operativo de estas tareas para mantener la red operando al microsegundo."
       >
         <SlideParagraph>
           Junto a ellas, las <strong className="text-white">DPUs (Data Processing Units)</strong>{" "}
-          descargan la gestión del almacenamiento masivo paralelo (sistemas de archivos distribuidos
+          asumen la gestión del almacenamiento masivo paralelo (sistemas de archivos distribuidos
           como Lustre o GPFS) y la seguridad, logrando que el clúster opere como una entidad
           unificada con latencias de extremo a extremo de apenas un microsegundo.
         </SlideParagraph>
@@ -304,10 +335,10 @@ export function HpcMagnitude() {
         lead="Entrenar modelos de billones de parámetros exige exprimir al máximo la densidad de cómputo por ciclo."
       >
         <SlideParagraph>
-          El pre-entrenamiento de LLMs y modelos multimodales se basa en multiplicación masiva de
-          matrices densas (GEMM). Para maximizar los TFLOPS por vatio y duplicar el rendimiento
-          efectivo del silicio, la industria ha migrado de FP32 y FP16 a formatos de punto flotante
-          microscópicos: <strong className="text-mfqc-yellow">BF16, FP8 y FP4</strong>, duplicando o
+          El preentrenamiento de LLMs y modelos multimodales se basa en multiplicación masiva de
+          matrices densas (GEMM). Para maximizar los TFLOPS por vatio y el rendimiento efectivo del
+          silicio, la industria ha migrado de FP32 y FP16 a formatos de punto flotante de baja
+          precisión (<strong className="text-mfqc-yellow">BF16, FP8 y FP4</strong>), duplicando o
           cuadruplicando la capacidad de cálculo por ciclo de reloj.
         </SlideParagraph>
       </SlideSection>

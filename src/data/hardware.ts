@@ -13,7 +13,6 @@ export interface HardwareTier {
   id: string;
   name: string;
   shortName: string;
-  role: string;
   color: string;
   capability: HardwareFact;
   bandwidth?: HardwareMetric;
@@ -34,11 +33,10 @@ export const HARDWARE_TIERS: readonly HardwareTier[] = [
     id: "laptop",
     name: "MacBook Pro M4 Max (2024)",
     shortName: "M4 Max",
-    role: "Prototipado local con memoria unificada; configuración de GPU de 40 núcleos.",
     color: "var(--color-mfqc-yellow)",
     capability: {
-      display: "40 núcleos GPU",
-      basis: "Configuración de hardware; no es un benchmark de FLOPS.",
+      display: "Hasta 128 GB unificada",
+      basis: "Memoria compartida CPU/GPU (48, 64 o 128 GB); no es VRAM dedicada.",
       sourceUrl: apple,
       referenceDate: checked,
     },
@@ -54,11 +52,10 @@ export const HARDWARE_TIERS: readonly HardwareTier[] = [
     id: "desktop",
     name: "GeForce RTX 5090",
     shortName: "RTX 5090",
-    role: "Una GPU para render y modelos que caben en su memoria local.",
     color: "var(--color-mfqc-cyan)",
     capability: {
       display: "32 GB GDDR7",
-      basis: "Capacidad de memoria de una GPU; no mide velocidad de cómputo.",
+      basis: "VRAM dedicada de 1 GPU; acota el tamaño de modelos en una sola tarjeta.",
       sourceUrl: nvidia,
       referenceDate: checked,
     },
@@ -81,11 +78,10 @@ export const HARDWARE_TIERS: readonly HardwareTier[] = [
     id: "hpc-node",
     name: "DGX B300 · 8 GPU",
     shortName: "8× B300",
-    role: "Modelo distribuido entre ocho aceleradores conectados mediante NVLink.",
     color: "var(--color-mfqc-pink)",
     capability: {
       display: "2,304 GB HBM3e",
-      basis: "Memoria agregada: 8 × 288 GB, distribuida entre las GPU.",
+      basis: "Memoria HBM3e agregada en 1 nodo: 8 × 288 GB conectadas por NVLink.",
       sourceUrl: hgx,
       referenceDate: checked,
     },
@@ -108,11 +104,10 @@ export const HARDWARE_TIERS: readonly HardwareTier[] = [
     id: "rack",
     name: "GB300 NVL72",
     shortName: "GB300 NVL72",
-    role: "72 GPU Blackwell Ultra y 36 CPU Grace en un dominio NVLink de rack completo.",
     color: "var(--color-mfqc-purple)",
     capability: {
-      display: "72 GPU · 20 TB HBM",
-      basis: "Memoria GPU agregada del rack; NVLink conecta las GPU a 130 TB/s agregados.",
+      display: "20 TB HBM3e",
+      basis: "Memoria HBM3e agregada de 72 GPU en un dominio NVLink de rack (130 TB/s).",
       sourceUrl: nvl,
       referenceDate: checked,
     },

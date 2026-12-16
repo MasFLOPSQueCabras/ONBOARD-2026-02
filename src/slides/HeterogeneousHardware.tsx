@@ -239,13 +239,13 @@ export function HeterogeneousHardware() {
             El Tercer Pilar: <span className="text-mfqc-yellow">Data Processing Units (DPUs)</span>
           </>
         }
-        lead="La DPU convierte a la tarjeta de red en un computador autónomo que descarga por completo al procesador principal."
+        lead="La DPU convierte a la tarjeta de red en un computador autónomo que libera por completo al procesador principal."
       >
         <SlideParagraph>
           Junto a la CPU y la GPU, la <strong className="text-mfqc-yellow">DPU</strong> (NVIDIA
           BlueField, AMD Pensando Elba) se erige como el tercer componente central del centro de
           datos: integra una docena de núcleos ARM de 64 bits, aceleradores criptográficos y
-          controladores PCIe para descargar por completo la pila de red, el almacenamiento paralelo
+          controladores PCIe para asumir por completo la pila de red, el almacenamiento paralelo
           distribuido (<strong className="text-white">Lustre / NVMe-oF</strong>) y la seguridad,
           liberando el 100% de la CPU para cómputo de usuario.
         </SlideParagraph>

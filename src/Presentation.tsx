@@ -49,8 +49,8 @@ export function Presentation() {
     <DeckViewportContext value={viewport}>
       <Deck config={deckConfig} initialSlide={returnSlide}>
         <Title />
-        <Connect onOpenPoster={openPoster} />
         <NavigationGuide />
+        <Connect onOpenPoster={openPoster} />
         <WhatIsHPC />
         <HpcMagnitude />
         <UarchAndBenchmarks />

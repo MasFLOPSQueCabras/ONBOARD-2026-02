@@ -142,14 +142,14 @@ export function HpcBottlenecks() {
         meta="LITOGRAFÍA: EUV HIGH-NA & TRANSISTORES GAA"
         title={
           <>
-            Límite Atómico: <span className="text-mfqc-yellow">Nodos Angstrom</span> &amp;{" "}
+            Límite Atómico: <span className="text-mfqc-yellow">Nodos Ángstrom</span> &amp;{" "}
             <span className="text-mfqc-cyan">Transistores GAA</span>
           </>
         }
         lead="Al aproximarse a las dimensiones de un átomo de silicio, la litografía tradicional colisiona frontalmente contra la mecánica cuántica."
       >
         <SlideParagraph>
-          En la era de los nodos sub-2 nm y la escala Angstrom (
+          En la era de los nodos sub-2 nm y la escala ángstrom (
           <strong className="text-white">2 nm, A16, 14A</strong>), la fabricación de chips exige
           escáneres ópticos de radiación ultravioleta extrema{" "}
           <strong className="text-mfqc-yellow">EUV High-NA (0.55 NA)</strong>. A estas escalas, los

@@ -21,12 +21,12 @@ export function WhatIsHPC() {
             ¿Qué es un clúster <span className="text-mfqc-yellow">HPC</span>?
           </>
         }
-        lead="Múltiples servidores interconectados que operan como un solo supercomputador para resolver problemas masivos."
+        lead="Varios servidores interconectados que trabajan como un solo supercomputador para resolver problemas a gran escala."
       >
         <div className="architecture-layout">
-          <FeatureItem tag="01 / CÓMPUTO" title="Nodos Densos">
-            Servidores con múltiples CPUs multinúcleo de arquitectura servidor y aceleradores GPU
-            trabajando de forma coordinada en paralelo.
+          <FeatureItem tag="01 / CÓMPUTO" title="Nodos de Cómputo">
+            Servidores que combinan varias CPUs de alto rendimiento y aceleradores GPU para ejecutar
+            cálculos en paralelo.
           </FeatureItem>
           <ComputeTransformation />
         </div>

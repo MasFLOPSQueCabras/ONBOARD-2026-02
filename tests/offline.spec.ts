@@ -158,7 +158,7 @@ test("unavailable service worker storage leaves the presentation usable", async 
   await expect(page.locator('[data-offline-state="error"]')).toBeVisible();
   await page.waitForFunction(() => window.RevealDeck?.isReady());
   await page.keyboard.press("ArrowRight");
-  await expect(page.locator("#connect")).toHaveClass(/present/);
+  await expect(page.locator("#navigation")).toHaveClass(/present/);
 });
 
 test("a failed update preserves the cached release", async ({ page, context, release }) => {

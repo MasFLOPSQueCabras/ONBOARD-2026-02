@@ -25,7 +25,7 @@ export function attachDeckMotion(deck: RevealApi, root: HTMLElement) {
       document.documentElement.toggleAttribute("data-ordinary-print", printing);
       document.documentElement.classList.toggle("print-pdf", printing || hadPrintClass);
     }
-    const current = deck.isReady() ? deck.getCurrentSlide() : null;
+    const current = deck.isReady() && !deck.isOverview() ? deck.getCurrentSlide() : null;
     if (active !== current) {
       clearGlitch();
       active?.removeAttribute("data-motion-active");

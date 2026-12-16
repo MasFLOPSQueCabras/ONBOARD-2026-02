@@ -117,7 +117,7 @@ export function NextStepsMojo() {
             MFQC dictará en la universidad{" "}
             <span className="text-mfqc-yellow">lectures abiertas de Mojo 🔥</span>:
             <span className="mt-1.5 block">
-              cómputo heterogéneo antes de que llegue a los pensums estándar.
+              cómputo heterogéneo antes de que llegue a los pénsums estándar.
             </span>
           </>
         }

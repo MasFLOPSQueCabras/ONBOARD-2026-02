@@ -25,7 +25,7 @@ export function PosterApp() {
       <header className="sticky top-0 z-50 flex flex-wrap items-center justify-between gap-3 border-b border-white/20 bg-mfqc-black/90 px-4 py-3 backdrop-blur-md print:hidden sm:px-8">
         <div className="flex items-center gap-2 sm:gap-3">
           <span className="bg-mfqc-yellow px-2 py-0.5 font-mono text-xs font-extrabold text-mfqc-black uppercase shadow-[2px_2px_0px_#00f5d4]">
-            MFQC // POSTER
+            MFQC // PÓSTER
           </span>
           <span className="font-mono text-xs text-mfqc-gray">Formato Imprimible</span>
         </div>
