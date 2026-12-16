@@ -15,11 +15,11 @@ export function Skillset() {
             Infra-DevOps: <span className="text-mfqc-yellow">Sysadmin &amp; BMC</span>
           </>
         }
-        lead="Administración de sistemas bare-metal y control fuera de banda desde el hardware hasta el sistema operativo."
+        lead="Administración de servidores bare-metal y control remoto del hardware hasta el sistema operativo."
       >
         <div className="max-w-[1100px]">
-          <FeatureItem tag="01 / BAREMETAL & LINUX" title="Sysadmin & Control por BMC">
-            Aprovisionamiento desde cero, gestión fuera de banda (IPMI /{" "}
+          <FeatureItem tag="01 / BARE-METAL & LINUX" title="Sysadmin & Control por BMC">
+            Instalación de nodos desde cero, control remoto del hardware (IPMI /{" "}
             <strong className="text-white">BMC</strong>), almacenamiento distribuido (NFS, Lustre) y
             ajuste del kernel Linux para exprimir cada ciclo.
           </FeatureItem>

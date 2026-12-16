@@ -62,11 +62,10 @@ export function CarlaSCC2026() {
         lead="Operar servidores reales requiere entender la máquina mucho antes de que el kernel de Linux arranque."
       >
         <div className="max-w-[1100px]">
-          <FeatureItem tag="01 / BAREMETAL & INFRA" title="Control Fuera de Banda (BMC)">
-            Administración remota a bajo nivel mediante{" "}
-            <strong className="text-white">BMC / IPMI</strong>, aprovisionamiento de nodos desde
-            cero y resolución de fallos críticos de hardware y red en tiempo real durante la
-            competencia.
+          <FeatureItem tag="01 / BARE-METAL & INFRA" title="Control Remoto del Hardware (BMC)">
+            Encender, configurar e instalar servidores desde cero de forma remota con{" "}
+            <strong className="text-white">BMC / IPMI</strong>, y diagnosticar fallos de hardware o
+            red en vivo durante la competencia.
           </FeatureItem>
         </div>
       </SlideSection>

@@ -90,8 +90,6 @@ export function SystolicArray() {
         <p className="systolic-equation">Cᵢⱼ ← Cᵢⱼ + Aᵢₖ × Bₖⱼ</p>
       </div>
       <figcaption>
-        Esquema didáctico, no una réplica de la MXU. Tamaño y tiempos ilustrativos; no es un
-        benchmark.{" "}
         <a
           href="https://docs.cloud.google.com/tpu/docs/system-architecture-tpu-vm"
           target="_blank"

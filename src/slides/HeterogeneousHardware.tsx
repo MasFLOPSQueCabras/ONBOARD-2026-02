@@ -75,9 +75,10 @@ export function HeterogeneousHardware() {
         brand="MFQC // ARQUITECTURA ASIC"
         meta="MXU: FLUJO SISTÓLICO"
         className="systolic-slide"
+        bodyClassName="systolic-body"
         title={
           <>
-            Dentro de la MXU: <span className="text-mfqc-yellow">una onda de cálculo</span>
+            MXU: <span className="text-mfqc-yellow">Una Onda de Cálculo</span>
           </>
         }
       >
@@ -96,12 +97,11 @@ export function HeterogeneousHardware() {
         lead="Reconfigurar la topología física de un supercomputador en tiempo real usando haces de luz."
       >
         <SlideParagraph>
-          A escala de clúster, miles de TPUs (v4, v5p) se interconectan en{" "}
-          <strong className="text-mfqc-cyan">toros tridimensionales directos</strong> mediante
-          conmutación óptica (<strong className="text-white">Optical Circuit Switches - OCS</strong>
-          ) con espejos micrométricos MEMS que redirigen haces de luz en tiempo real, permitiendo
-          reconfigurar la topología física del supercomputador según el grafo específico del modelo
-          entrenado.
+          En un clúster de miles de TPUs (v4, v5p), los chips se enlazan en{" "}
+          <strong className="text-mfqc-cyan">mallas 3D en forma de toro</strong> mediante{" "}
+          <strong className="text-white">Optical Circuit Switches (OCS)</strong> con espejos
+          microscópicos. Al redirigir la luz entre racks, el clúster adapta su red a la forma de
+          cada modelo y rodea nodos con fallos sin detener el entrenamiento.
         </SlideParagraph>
       </SlideSection>
 
@@ -176,8 +176,8 @@ export function HeterogeneousHardware() {
         tag="LATENCIA EXTREMA: ~1 MICROSEGUNDO"
         statement={
           <>
-            Mover tensores entre GPUs remotas a{" "}
-            <span className="text-mfqc-cyan">~1 microsegundo de latencia</span>:
+            Mover tensores entre GPUs remotas en{" "}
+            <span className="text-mfqc-cyan">cerca de 1 microsegundo</span>:
             <span className="mt-1.5 block">
               sin despertar a la CPU ni tocar la RAM del sistema.
             </span>

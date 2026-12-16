@@ -1,6 +1,9 @@
 .systolic-array {
+  display: grid;
+  gap: 10px;
   margin: 0 auto;
   min-width: 0;
+  width: 100%;
   max-width: 900px;
 }
 .systolic-array .diagram-steps {
@@ -94,19 +97,59 @@
   stroke: var(--color-mfqc-yellow);
 }
 @container deck (min-width: 768px) {
-  .systolic-summary {
-    grid-template-columns: minmax(0, 1fr) auto;
+  .systolic-body {
     gap: 28px;
   }
+  .systolic-array {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    grid-template-areas:
+      "scene steps"
+      "scene summary"
+      "scene caption";
+    column-gap: 48px;
+    row-gap: 20px;
+    align-items: center;
+    align-content: center;
+    max-width: none;
+    margin: 0;
+  }
+  .systolic-scene {
+    grid-area: scene;
+    max-width: none;
+    margin: 0;
+  }
+  .systolic-array .diagram-steps {
+    grid-area: steps;
+    justify-content: flex-start;
+  }
+  .systolic-summary {
+    grid-area: summary;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+    padding: 20px 0;
+  }
   .systolic-copy {
-    font-size: 19px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 22px;
+    line-height: 1.5;
     min-height: 0;
   }
   .systolic-equation {
-    font-size: 22px;
+    order: -1;
+    font-size: 26px;
+    padding: 10px 16px;
+    border-left: 4px solid var(--color-mfqc-yellow);
+    background: rgba(255, 255, 255, 0.03);
   }
   .systolic-array figcaption {
-    font-size: 12px;
+    grid-area: caption;
+    margin-top: 0;
+    font-size: 13px;
   }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
@@ -130,10 +173,13 @@
   }
 }
 html.reveal-print .systolic-scene {
-  max-width: 540px;
   margin-block: 0;
   contain: none;
   isolation: auto;
+}
+html.reveal-print .systolic-copy {
+  font-size: 17px;
+  line-height: 1.4;
 }
 html.reveal-print .systolic-array .systolic-copy p {
   display: block;
@@ -149,10 +195,13 @@ html.reveal-print .systolic-cell rect {
 }
 @media print {
   .systolic-scene {
-    max-width: 540px;
     margin-block: 0;
     contain: none;
     isolation: auto;
+  }
+  .systolic-copy {
+    font-size: 17px;
+    line-height: 1.4;
   }
   .systolic-array .systolic-copy p {
     display: block !important;
