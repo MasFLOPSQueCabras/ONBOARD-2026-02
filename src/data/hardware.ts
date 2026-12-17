@@ -168,3 +168,61 @@ export const DSX_POD_FACTS: readonly HardwareFact[] = [
     referenceDate: "2026-10-21",
   },
 ];
+
+interface DsxPodSpec {
+  label: string;
+  value: string;
+  detail: string;
+  accent: "yellow" | "cyan" | "pink";
+}
+
+export const DSX_POD_SPECS: readonly DsxPodSpec[] = [
+  {
+    label: "GPUs",
+    value: "504",
+    detail: "7 racks × 72 GPU Rubin",
+    accent: "yellow",
+  },
+  {
+    label: "CPUs",
+    value: "252",
+    detail: "7 racks × 36 CPU Vera",
+    accent: "cyan",
+  },
+  {
+    label: "FLOPS (IA)",
+    value: "25.2 EFLOPS",
+    detail: "NVFP4 · 3.6 EFLOPS/rack",
+    accent: "yellow",
+  },
+  {
+    label: "CONSUMO",
+    value: "~1.2 MW",
+    detail: "800 VDC · líquido 45 °C",
+    accent: "pink",
+  },
+  {
+    label: "MEMORIA",
+    value: "145 TB",
+    detail: "HBM4 GPU · 7 × 20.7 TB",
+    accent: "cyan",
+  },
+  {
+    label: "BW POR RACK",
+    value: "1,400 TB/s",
+    detail: "HBM4 · 216 TB/s NVLink 6",
+    accent: "yellow",
+  },
+  {
+    label: "BW AGREGADO",
+    value: "9.8 PB/s",
+    detail: "HBM4 ×7 · 1.5 PB/s NVLink",
+    accent: "cyan",
+  },
+  {
+    label: "PRECIO (EST.)",
+    value: "~$35M–$50M",
+    detail: "Estimación USD · 7 racks + infra",
+    accent: "pink",
+  },
+];

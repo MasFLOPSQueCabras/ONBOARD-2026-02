@@ -102,6 +102,7 @@ for (const viewport of [
     for (const selector of [
       "[data-hardware-cards]",
       "[data-rubin-dsx]",
+      "[data-dsx-pod-specs]",
       '[data-chart="bandwidth"]',
       '[data-chart="power"]',
     ]) {
@@ -192,6 +193,7 @@ test("PDF has populated slides, desktop chart labels and contained content", asy
   for (const selector of [
     "[data-hardware-cards]",
     "[data-rubin-dsx]",
+    "[data-dsx-pod-specs]",
     '[data-chart="bandwidth"]',
     '[data-chart="power"]',
   ]) {

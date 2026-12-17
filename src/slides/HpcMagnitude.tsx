@@ -1,4 +1,4 @@
-import { VeraRubinDsx } from "./VeraRubinDsx";
+import { DsxPodSpecs, VeraRubinDsx } from "./VeraRubinDsx";
 import { Slide } from "../components/RevealDeck";
 import { SlideSection } from "../components/SlideSection";
 import { SlidePoints } from "../components/SlidePoints";
@@ -248,6 +248,7 @@ export function HpcMagnitude() {
 
       {/* 8. DEL NODO AL RACK Y AI FACTORY (VERA RUBIN + DSX POD) */}
       <VeraRubinDsx />
+      <DsxPodSpecs />
 
       {/* 9a. ESCALA DE RED DEL CLÚSTER */}
       <SlideSection
