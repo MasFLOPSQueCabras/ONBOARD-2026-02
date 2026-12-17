@@ -159,13 +159,21 @@ html:not(.reveal-print) .reveal .slides > section > section {
   outline-offset: 4px !important;
 }
 
-.reveal h1,
-.reveal h2 {
+.reveal h1 {
   font-family: var(--font-display) !important;
   color: var(--color-mfqc-white) !important;
   text-transform: none !important;
   font-weight: 800 !important;
   letter-spacing: -0.03em !important;
+  margin: 0 !important;
+}
+
+.reveal h2 {
+  font-family: var(--font-sans) !important;
+  color: var(--color-mfqc-white) !important;
+  text-transform: none !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em !important;
   margin: 0 !important;
 }
 

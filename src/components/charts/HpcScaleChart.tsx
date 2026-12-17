@@ -106,7 +106,7 @@ export function HpcScaleCards() {
           className="min-w-0 border-2 border-white/15 bg-white/[0.025] p-3 @min-[768px]/deck:p-5"
           style={{ borderTopColor: item.color, borderTopWidth: 4 }}
         >
-          <h3 className="font-display text-[14px]! leading-tight! @min-[768px]/deck:text-[24px]!">
+          <h3 className="font-sans text-[14px]! leading-tight! font-bold @min-[768px]/deck:text-[24px]!">
             {item.name}
           </h3>
           <div

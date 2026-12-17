@@ -25,17 +25,17 @@ export function SlideSection({
         <SlideHeader brand={brand} meta={meta} />
 
         <div
-          className={`flex flex-1 flex-col justify-center gap-3.5 @min-[768px]/deck:gap-12 ${bodyClassName}`}
+          className={`flex flex-1 flex-col justify-center gap-3.5 @min-[768px]/deck:gap-9 ${bodyClassName}`}
         >
           {(title || lead) && (
             <div>
               {title && (
-                <h2 className="inky-title font-display text-[26px]! leading-[1.12]! font-extrabold text-white @min-[768px]/deck:text-[64px]! @min-[768px]/deck:leading-[1.06]!">
+                <h2 className="inky-title font-sans text-[26px]! leading-[1.12]! font-bold tracking-[-0.025em] text-white @min-[768px]/deck:text-[64px]! @min-[768px]/deck:leading-[1.06]!">
                   {title}
                 </h2>
               )}
               {lead && (
-                <p className="inky-lead mt-2! max-w-[1120px] font-sans text-[13.5px]! leading-[1.42]! text-mfqc-gray @min-[768px]/deck:mt-4.5! @min-[768px]/deck:text-[24px]! @min-[768px]/deck:leading-[1.5]!">
+                <p className="inky-lead mt-2! max-w-[1300px] font-sans text-[13.5px]! leading-[1.42]! text-mfqc-gray @min-[768px]/deck:mt-4! @min-[768px]/deck:text-[24px]! @min-[768px]/deck:leading-[1.48]!">
                   {lead}
                 </p>
               )}
@@ -46,13 +46,5 @@ export function SlideSection({
         </div>
       </div>
     </section>
-  );
-}
-
-export function SlideParagraph({ children }: { children: ReactNode }) {
-  return (
-    <p className="max-w-[1240px] font-sans text-[14px] leading-[1.55] text-white/90 @min-[768px]/deck:text-[25px] @min-[768px]/deck:leading-[1.6]">
-      {children}
-    </p>
   );
 }

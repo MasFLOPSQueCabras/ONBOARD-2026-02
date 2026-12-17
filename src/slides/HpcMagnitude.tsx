@@ -1,6 +1,7 @@
 import { VeraRubinDsx } from "./VeraRubinDsx";
 import { Slide } from "../components/RevealDeck";
-import { SlideParagraph, SlideSection } from "../components/SlideSection";
+import { SlideSection } from "../components/SlideSection";
+import { SlidePoints } from "../components/SlidePoints";
 import { StatementSlide } from "../components/StatementSlide";
 import { HpcScaleChart, HpcScaleCards } from "../components/charts/HpcScaleChart";
 
@@ -10,443 +11,544 @@ export function HpcMagnitude() {
       {/* 1. PORTÁTIL ULTRACOMPACTO */}
       <SlideSection
         brand="MFQC // ESCALA HPC"
-        meta="CÓMPUTO PERSONAL: PORTÁTIL ULTRACOMPACTO"
+        meta="ESCALA 01: PORTÁTIL"
         title={
           <>
-            Cómputo Personal: <span className="text-mfqc-yellow">Portátil Ultracompacto</span>
+            Portátil: <span className="text-mfqc-yellow">Apple M4 Max</span>
           </>
         }
-        lead="Antes de escalar a un clúster, miremos las capacidades y límites del hardware portátil más avanzado."
+        lead="Punto de partida: gran eficiencia en un solo chip, pero acotado a una máquina."
       >
-        <div className="flex flex-col gap-3.5 @min-[768px]/deck:gap-6">
-          <SlideParagraph>
-            Chips como el <strong className="text-mfqc-yellow">M4 Max del MacBook Pro 2024</strong>{" "}
-            integran CPU, GPU y NPU en un mismo SoC y comparten memoria unificada de hasta{" "}
-            <strong className="text-white">546 GB/s</strong> en la configuración con GPU de 40
-            núcleos, evitando el cuello de botella del bus PCIe.
-          </SlideParagraph>
-          <SlideParagraph>
-            Ofrecen una gran eficiencia energética para desarrollar y prototipar modelos de IA en
-            local, pero su rendimiento sostenido queda limitado por la disipación térmica del chasis
-            y por no poder escalar más allá de una sola máquina.
-          </SlideParagraph>
-        </div>
+        <SlidePoints
+          items={[
+            {
+              tag: "546 GB/s // MEMORIA UNIFICADA",
+              title: "CPU, GPU y NPU en un SoC",
+              body: "Comparten memoria sin pasar por PCIe (en la configuración con GPU de 40 núcleos).",
+              accent: "yellow",
+            },
+            {
+              tag: "LÍMITE FÍSICO",
+              title: "Térmica y escala de un chasis",
+              body: "Ideal para desarrollar y prototipar IA local, pero no escala más allá de un equipo.",
+              accent: "cyan",
+            },
+          ]}
+        />
       </SlideSection>
 
       {/* 2. DESKTOP ENTUSIASTA (RTX 5090) */}
       <SlideSection
         brand="MFQC // ESCALA HPC"
-        meta="CÓMPUTO PERSONAL: DESKTOP ENTUSIASTA"
+        meta="ESCALA 02: DESKTOP"
         title={
           <>
-            Cómputo Personal: <span className="text-mfqc-cyan">Desktop &amp; RTX 5090</span>
+            Desktop: <span className="text-mfqc-cyan">NVIDIA RTX 5090</span>
           </>
         }
-        lead="El techo del hardware de escritorio para entusiastas: potencia bruta masiva concentrada en un único chasis."
+        lead="El techo del hardware personal: mucha potencia concentrada en una sola tarjeta."
       >
-        <SlideParagraph>
-          Una estación de trabajo tope de gama equipada con una GPU{" "}
-          <strong className="text-mfqc-cyan">NVIDIA RTX 5090</strong> (con una potencia TGP
-          especificada de 575 W y 1.792 TB/s de ancho de banda sobre memoria GDDR7) dispone de 32 GB
-          de memoria local para cómputo y render. No obstante, por más potente que sea la tarjeta,
-          sigue confinada a los límites de una sola placa madre, enlaces de bus PCIe punto a punto y
-          redes domésticas, incapaz de abordar cargas de simulación o IA que requieran paralelismo
-          masivo distribuido.
-        </SlideParagraph>
+        <SlidePoints
+          items={[
+            {
+              tag: "1.792 TB/s // GDDR7",
+              title: "32 GB VRAM · 575 W TGP",
+              body: "Gran ancho de banda y cómputo local para entrenamiento ligero, simulación y render.",
+              accent: "cyan",
+            },
+            {
+              tag: "LÍMITE DE ESCALA",
+              title: "Un chasis y bus PCIe",
+              body: "Sin interconexión de centro de datos, queda corta para cargas masivas distribuidas.",
+              accent: "yellow",
+            },
+          ]}
+        />
       </SlideSection>
 
+      {/* 3. REGLAS PARA COMPARAR */}
       <SlideSection
         brand="MFQC // ESCALA HPC"
-        meta="COMPARAR CON CONTEXTO"
+        meta="CÓMO LEER LAS MÉTRICAS"
         title={
           <>
             Más <span className="text-mfqc-yellow">FLOPS</span> ≠ más velocidad
           </>
         }
-        lead="El rendimiento real depende de tres factores de tu carga, no solo del pico teórico del chip."
+        lead="Antes de comparar un portátil con un rack de 72 GPUs, tres factores que definen el rendimiento real."
       >
-        <div className="flex w-full max-w-[1340px] flex-col gap-3 @min-[768px]/deck:gap-7">
-          <div className="grid grid-cols-1 gap-2.5 @min-[768px]/deck:grid-cols-3 @min-[768px]/deck:gap-6">
-            <article className="border-t-4 border-mfqc-yellow bg-white/[0.03] p-3 @min-[768px]/deck:p-6">
-              <span className="font-mono text-[10px] font-bold tracking-[0.12em] text-mfqc-yellow uppercase @min-[768px]/deck:text-[14px]">
-                01 // PRECISIÓN
-              </span>
-              <h3 className="mt-1! font-display! text-[15px]! font-extrabold text-white @min-[768px]/deck:mt-2! @min-[768px]/deck:text-[26px]!">
-                Tipo de cálculo
-              </h3>
-              <p className="mt-1.5! font-sans text-[12px]! leading-snug! text-mfqc-gray @min-[768px]/deck:mt-3! @min-[768px]/deck:text-[19px]! @min-[768px]/deck:leading-[1.45]!">
-                Un pico tensorial en baja precisión no equivale a un resultado medido en HPL FP64.
-              </p>
-            </article>
-
-            <article className="border-t-4 border-mfqc-cyan bg-white/[0.03] p-3 @min-[768px]/deck:p-6">
-              <span className="font-mono text-[10px] font-bold tracking-[0.12em] text-mfqc-cyan uppercase @min-[768px]/deck:text-[14px]">
-                02 // MEMORIA
-              </span>
-              <h3 className="mt-1! font-display! text-[15px]! font-extrabold text-white @min-[768px]/deck:mt-2! @min-[768px]/deck:text-[26px]!">
-                Flujo de datos
-              </h3>
-              <p className="mt-1.5! font-sans text-[12px]! leading-snug! text-mfqc-gray @min-[768px]/deck:mt-3! @min-[768px]/deck:text-[19px]! @min-[768px]/deck:leading-[1.45]!">
-                Si los datos no llegan a tiempo desde la memoria, las unidades de cálculo esperan.
-              </p>
-            </article>
-
-            <article className="border-t-4 border-mfqc-pink bg-white/[0.03] p-3 @min-[768px]/deck:p-6">
-              <span className="font-mono text-[10px] font-bold tracking-[0.12em] text-mfqc-pink uppercase @min-[768px]/deck:text-[14px]">
-                03 // PARALELISMO
-              </span>
-              <h3 className="mt-1! font-display! text-[15px]! font-extrabold text-white @min-[768px]/deck:mt-2! @min-[768px]/deck:text-[26px]!">
-                Escala de tu carga
-              </h3>
-              <p className="mt-1.5! font-sans text-[12px]! leading-snug! text-mfqc-gray @min-[768px]/deck:mt-3! @min-[768px]/deck:text-[19px]! @min-[768px]/deck:leading-[1.45]!">
-                Tu algoritmo determina cuánto trabajo puede repartirse entre núcleos y aceleradores.
-              </p>
-            </article>
-          </div>
-
-          <div className="border-l-4 border-mfqc-yellow bg-white/[0.03] px-3.5 py-2.5 @min-[768px]/deck:border-l-[6px] @min-[768px]/deck:px-6 @min-[768px]/deck:py-4">
-            <p className="font-sans text-[12px]! leading-snug! text-white/95 @min-[768px]/deck:text-[21px]! @min-[768px]/deck:leading-[1.45]!">
-              <strong className="font-mono text-[10.5px] tracking-[0.1em] text-mfqc-yellow uppercase @min-[768px]/deck:text-[15px]">
-                REGLA //{" "}
-              </strong>
-              Para calcular una aceleración real, ejecuta la misma carga y compara tiempos.
-            </p>
-          </div>
-        </div>
+        <SlidePoints
+          items={[
+            {
+              tag: "01 // PRECISIÓN",
+              title: "Tipo de cálculo",
+              body: "Un pico tensorial en baja precisión no equivale a un resultado medido en HPL FP64.",
+              accent: "yellow",
+            },
+            {
+              tag: "02 // MEMORIA",
+              title: "Flujo de datos",
+              body: "Si los datos no llegan a tiempo desde la memoria, las unidades de cálculo esperan.",
+              accent: "cyan",
+            },
+            {
+              tag: "03 // PARALELISMO",
+              title: "Escala de tu carga",
+              body: "Tu algoritmo decide cuánto trabajo puede repartirse entre núcleos y aceleradores.",
+              accent: "pink",
+            },
+          ]}
+          takeaway={{
+            label: "REGLA",
+            text: "Para medir una aceleración real, ejecuta la misma carga y compara tiempos.",
+            accent: "yellow",
+          }}
+        />
       </SlideSection>
+
+      {/* 4. CAPACIDAD DE MEMORIA POR ESCALA */}
       <SlideSection
         brand="MFQC // ESCALA HPC"
-        meta="CAPACIDAD DE MEMORIA POR ESCALA"
+        meta="CAPACIDAD DE MEMORIA"
         title={
           <>
             Del <span className="text-mfqc-yellow">Portátil</span> al{" "}
             <span className="text-mfqc-cyan">Rack NVL72</span>
           </>
         }
-        lead="La misma métrica en cuatro escalas: cuánta memoria tiene disponible el cómputo, desde memoria unificada local hasta un rack HBM3e."
+        lead="La misma métrica en cuatro escalas: cuánta memoria tiene disponible el cómputo."
       >
-        <div className="w-full max-w-[1340px]">
+        <div className="w-full max-w-[1380px]">
           <HpcScaleCards />
         </div>
       </SlideSection>
 
-      {/* 4a. STATEMENT: ANCHO DE BANDA */}
+      {/* 5a. STATEMENT: ANCHO DE BANDA */}
       <StatementSlide
         brand="MFQC // ESCALA HPC"
-        meta="EL RÍO DE DATOS"
-        tag="JERARQUÍA DE MEMORIA"
+        meta="FLUJO DE DATOS A ESCALA"
+        tag="ANCHO DE BANDA DE MEMORIA"
         statement={
           <>
             No basta con calcular rápido:{" "}
-            <span className="text-mfqc-cyan">hay que llevar los datos a tiempo</span>.
-            <span className="mt-2 block @min-[768px]/deck:mt-4">
-              Para lograrlo, el hardware organiza una jerarquía de memoria.
-            </span>
+            <span className="text-mfqc-cyan">hay que entregar los datos al mismo ritmo</span>.
           </>
         }
-        detail="No toda la memoria está a la misma distancia ni tiene la misma velocidad: entre más cerca está del procesador, más rápida es, pero menos datos puede guardar."
+        detail="Pasar de un portátil a un rack de 72 GPUs multiplica por más de 1,000× el ancho de banda agregado disponible para alimentar el cálculo."
         accent="cyan"
       />
 
-      {/* 4b. GRÁFICA: ANCHO DE BANDA */}
+      {/* 5b. GRÁFICA: ANCHO DE BANDA */}
       <SlideSection
         brand="MFQC // ESCALA HPC"
         meta="MEMORIA LOCAL Y AGREGADA (GB/s)"
         title={
           <>
-            El Río de Datos: <span className="text-mfqc-cyan">Memoria</span>, Buses y{" "}
-            <span className="text-mfqc-yellow">Tejido</span>
+            Ancho de Banda: <span className="text-mfqc-cyan">Portátil</span> a{" "}
+            <span className="text-mfqc-yellow">Rack</span>
           </>
         }
-        lead="Especificaciones de memoria del M4 Max, una RTX 5090 y sistemas B300 de 8 y 72 GPU. No representan el ancho de banda de la red."
+        lead="Memoria de M4 Max, RTX 5090 y sistemas B300 de 8 y 72 GPU (no incluye red externa)."
       >
-        <div className="w-full max-w-[1340px]">
+        <div className="w-full max-w-[1380px]">
           <HpcScaleChart metric="bandwidth" />
         </div>
       </SlideSection>
 
-      {/* 5a. STATEMENT: FACTURA TÉRMICA */}
+      {/* 6a. STATEMENT: FACTURA TÉRMICA */}
       <StatementSlide
         brand="MFQC // ESCALA HPC"
         meta="LA FACTURA TÉRMICA"
-        tag="POTENCIA ELÉCTRICA: EL PEAJE FÍSICO"
+        tag="PRESUPUESTO ELÉCTRICO"
         statement={
           <>
-            La escala de hardware cambia el presupuesto eléctrico.
-            <span className="mt-1.5 block">
-              Una tarjeta, un servidor y un centro de datos requieren mediciones distintas.
-            </span>
+            Escalar hardware transforma el{" "}
+            <span className="text-mfqc-yellow">presupuesto eléctrico</span>: una tarjeta y un
+            servidor no se miden igual.
           </>
         }
-        detail="La RTX 5090 especifica 575 W de TGP; el DGX B300, 14.5 kW especificados para el sistema. El consumo real depende de la carga y no incluye necesariamente la refrigeración del edificio."
+        detail="La RTX 5090 especifica 575 W de TGP; un DGX B300 alcanza 14.5 kW de sistema completo, sin contar la refrigeración del edificio."
         accent="yellow"
       />
 
-      {/* 5b. GRÁFICA: CONSUMO ENERGÉTICO */}
+      {/* 6b. GRÁFICA: CONSUMO ENERGÉTICO */}
       <SlideSection
         brand="MFQC // ESCALA HPC"
         meta="POTENCIA ESPECIFICADA (WATTS)"
         title={
           <>
-            La Factura Térmica: De <span className="text-mfqc-yellow">una GPU</span> a un{" "}
+            Potencia: De <span className="text-mfqc-yellow">una GPU</span> a un{" "}
             <span className="text-mfqc-cyan">Servidor</span>
           </>
         }
-        lead="Dos especificaciones con distinto alcance: potencia de una tarjeta y máximo de un servidor completo."
+        lead="Dos especificaciones de alcance distinto: una tarjeta individual frente a un nodo completo."
       >
-        <div className="w-full max-w-[1340px]">
+        <div className="w-full max-w-[1380px]">
           <HpcScaleChart metric="power" />
         </div>
       </SlideSection>
 
-      <VeraRubinDsx />
-
       {/* 7a. ANATOMÍA DE UN NODO HPC: DENSIDAD DE SILICIO */}
       <SlideSection
         brand="MFQC // ESCALA HPC"
-        meta="ANATOMÍA DE UN NODO: DENSIDAD DE SILICIO"
+        meta="ESCALA 03: NODO HPC"
         title={
           <>
-            Salto Cuántico: <span className="text-mfqc-yellow">Densidad de Silicio</span>
+            Anatomía de un <span className="text-mfqc-yellow">Nodo HPC</span>
           </>
         }
-        lead="Un nodo de supercómputo no se parece a un PC: es una bestia de múltiples CPUs de servidor y aceleradores densos con memoria HBM3e."
+        lead="Así se construye un servidor de supercómputo por dentro."
       >
-        <SlideParagraph>
-          Cada nodo de cómputo en un clúster alberga procesadores de servidor multi-socket (
-          <strong className="text-white">AMD EPYC o Intel Xeon</strong> con hasta 256 núcleos por
-          socket) acoplados a{" "}
-          <strong className="text-mfqc-yellow">4 u 8 aceleradores de alta gama</strong> (NVIDIA
-          B300) con 288 GB de memoria <strong className="text-white">HBM3e</strong> cada uno.
-        </SlideParagraph>
+        <SlidePoints
+          items={[
+            {
+              tag: "CPUs MULTI-SOCKET",
+              title: "AMD EPYC / Intel Xeon",
+              body: "Hasta 256 núcleos por socket dedicados a control, I/O y tareas secuenciales críticas.",
+              accent: "yellow",
+            },
+            {
+              tag: "ACELERADORES DENSOS",
+              title: "4 u 8 GPUs B300",
+              body: "Cada acelerador integra 288 GB de memoria HBM3e acoplada a altísimo ancho de banda.",
+              accent: "cyan",
+            },
+          ]}
+        />
       </SlideSection>
 
       {/* 7b. ANATOMÍA DE UN NODO HPC: MALLA NVLINK */}
       <SlideSection
         brand="MFQC // ESCALA HPC"
-        meta="ANATOMÍA DE UN NODO: MALLA NVLINK"
+        meta="ESCALA 03: INTERCONEXIÓN INTERNA"
         title={
           <>
-            Salto Cuántico: <span className="text-mfqc-cyan">La Malla NVLink</span>
+            Malla Interna: <span className="text-mfqc-cyan">NVLink</span>
           </>
         }
-        lead="Eliminar el cuello de botella del bus PCIe: terabytes por segundo fluyendo directamente entre GPUs."
+        lead="Dentro del nodo, las GPUs se saltan PCIe para compartir memoria a terabytes por segundo."
       >
-        <SlideParagraph>
-          Dentro del chasis, estos chips no se comunican por el bus PCIe tradicional: utilizan
-          enlaces propietarios dedicados (
-          <strong className="text-mfqc-cyan">NVLink a 900–1,800 GB/s</strong> o Infinity Fabric)
-          creando un espacio de memoria unificado a terabytes por segundo donde todas las GPUs
-          comparten tensores como si fuesen un único acelerador masivo.
-        </SlideParagraph>
+        <SlidePoints
+          items={[
+            {
+              tag: "900–1,800 GB/s",
+              title: "Enlaces dedicados",
+              body: "NVLink e Infinity Fabric conectan las GPUs entre sí con mucho más ancho de banda que PCIe.",
+              accent: "cyan",
+            },
+            {
+              tag: "MEMORIA UNIFICADA",
+              title: "Como un solo acelerador",
+              body: "Permite repartir modelos gigantes entre varias GPUs compartiendo tensores con mínima latencia.",
+              accent: "yellow",
+            },
+          ]}
+        />
       </SlideSection>
 
-      {/* 8a. MALLA DE RED RDMA: KERNEL BYPASS */}
+      {/* 8. DEL NODO AL RACK Y AI FACTORY (VERA RUBIN + DSX POD) */}
+      <VeraRubinDsx />
+
+      {/* 9a. ESCALA DE RED DEL CLÚSTER */}
       <SlideSection
         brand="MFQC // ESCALA HPC"
-        meta="RED RDMA: INTERCONEXIÓN DEL CLÚSTER"
+        meta="ESCALA 05: RED DEL CLÚSTER"
         title={
           <>
-            El Tejido del Clúster: <span className="text-mfqc-cyan">Malla RDMA</span>
+            Escala de <span className="text-mfqc-cyan">Red Inter-Nodo</span>
           </>
         }
-        lead="Miles de nodos individuales solo se convierten en un supercomputador gracias a un tejido de red de bajísima latencia y altísimo ancho de banda."
+        lead="Miles de nodos actúan como una máquina gracias a enlaces paralelos por servidor."
       >
-        <SlideParagraph>
-          Para conectar miles de servidores entre sí, cada nodo equipa múltiples tarjetas de red de
-          400 a 800 Gb/s (<strong className="text-white">NVIDIA Mellanox ConnectX</strong> o{" "}
-          <strong className="text-mfqc-cyan">AMD Pensando</strong>). Los datos viajan a través de
-          protocolos{" "}
-          <strong className="text-mfqc-yellow">RDMA (Remote Direct Memory Access)</strong>,
-          escribiendo directamente en la RAM o VRAM de máquinas remotas sin despertar a la CPU ni
-          pasar por el stack de red de Linux.
-        </SlideParagraph>
+        <SlidePoints
+          items={[
+            {
+              tag: "400–800 Gb/s POR PUERTO",
+              title: "Múltiples enlaces por nodo",
+              body: "Cada servidor monta varias interfaces de red para sostener el tráfico colectivo sin saturarse.",
+              accent: "cyan",
+            },
+            {
+              tag: "~1 MICROSEGUNDO",
+              title: "Latencia entre servidores",
+              body: "Transferencias RDMA directo entre memorias remotas (veremos cómo funcionan en detalle más adelante).",
+              accent: "yellow",
+            },
+          ]}
+        />
       </SlideSection>
 
-      {/* 8b. MALLA DE RED RDMA: DPUS Y ALMACENAMIENTO */}
+      {/* 9b. ALMACENAMIENTO Y OFFLOAD A ESCALA */}
       <SlideSection
         brand="MFQC // ESCALA HPC"
-        meta="RED RDMA: DPUS & STORAGE PARALELO"
+        meta="ESCALA 05: DATOS Y SERVICIOS"
         title={
           <>
-            El Tejido del Clúster:{" "}
-            <span className="text-mfqc-yellow">DPUs &amp; Almacenamiento</span>
+            Datos y Control a <span className="text-mfqc-yellow">Gran Escala</span>
           </>
         }
-        lead="Liberar al sistema operativo de estas tareas para mantener la red operando al microsegundo."
+        lead="Alimentar miles de GPUs requiere separar el cómputo de la gestión de red y discos."
       >
-        <SlideParagraph>
-          Junto a ellas, las <strong className="text-white">DPUs (Data Processing Units)</strong>{" "}
-          asumen la gestión del almacenamiento masivo paralelo (sistemas de archivos distribuidos
-          como Lustre o GPFS) y la seguridad, logrando que el clúster opere como una entidad
-          unificada con latencias de extremo a extremo de apenas un microsegundo.
-        </SlideParagraph>
+        <SlidePoints
+          items={[
+            {
+              tag: "STORAGE PARALELO",
+              title: "Lustre y GPFS",
+              body: "Sostienen checkpoints y datasets masivos en paralelo desde todos los racks del clúster.",
+              accent: "yellow",
+            },
+            {
+              tag: "OFFLOAD DEDICADO",
+              title: "CPUs libres para calcular",
+              body: "Hardware dedicado (DPUs) absorbe almacenamiento y seguridad para no introducir ruido en la red.",
+              accent: "cyan",
+            },
+          ]}
+        />
       </SlideSection>
 
-      {/* 9a. TOP500 & LA BARRERA EXASCALE */}
+      {/* 10a. TOP500 & LA BARRERA EXASCALE */}
       <SlideSection
         brand="MFQC // TOP500"
-        meta="LA CIMA MUNDIAL: TOP500"
+        meta="ESCALA 06: EXASCALE"
         title={
           <>
-            La Magnitud del <span className="text-mfqc-yellow">TOP500</span>: Era{" "}
-            <span className="text-mfqc-cyan">Exascale</span>
+            TOP500 y la Era <span className="text-mfqc-cyan">Exascale</span>
           </>
         }
-        lead="En el ranking mundial TOP500, miles de estos nodos se unen para superar el ExaFLOP (10¹⁸ operaciones FP64 por segundo en HPL)."
+        lead="Superar el ExaFLOP significa más de 10¹⁸ operaciones FP64 por segundo en HPL."
       >
-        <SlideParagraph>
-          Sistemas como <strong className="text-white">El Capitan</strong> (Lawrence Livermore) y{" "}
-          <strong className="text-mfqc-yellow">Frontier</strong> (Oak Ridge) concentran cerca de 10
-          millones de núcleos coordinados en topologías de red que consumen megavatios de energía
-          pura, capaces de ejecutar en un segundo lo que a la humanidad completa le tomaría más de 4
-          años calculando sin descanso.
-        </SlideParagraph>
+        <SlidePoints
+          items={[
+            {
+              tag: "LÍDERES MUNDIALES",
+              title: "El Capitan y Frontier",
+              body: "Integran cerca de 10 millones de núcleos coordinados bajo presupuestos de decenas de megavatios.",
+              accent: "yellow",
+            },
+            {
+              tag: "PERSPECTIVA HUMANA",
+              title: "1 segundo vs 4+ años",
+              body: "Ejecutan en un segundo el cálculo que tomaría más de 4 años a toda la humanidad sin descanso.",
+              accent: "cyan",
+            },
+          ]}
+        />
       </SlideSection>
 
-      {/* 9b. TOP500: CIENCIA DE FRONTERA */}
+      {/* 10b. TOP500: CIENCIA DE FRONTERA */}
       <SlideSection
         brand="MFQC // TOP500"
-        meta="LA CIMA MUNDIAL: CIENCIA DE FRONTERA"
+        meta="IMPACTO EN CIENCIA E IA"
         title={
           <>
-            Supercomputación: <span className="text-mfqc-cyan">Ciencia de Frontera</span>
+            Ciencia de <span className="text-mfqc-cyan">Frontera</span>
           </>
         }
-        lead="La potencia exascale no es un número abstracto: permite simular fenómenos imposibles de reproducir experimentalmente."
+        lead="Toda esta escala existe para simular fenómenos imposibles de probar en un laboratorio."
       >
-        <SlideParagraph>
-          Estas máquinas abordan la simulación de reactores de fusión nuclear, plegamiento masivo de
-          proteínas para diseño de fármacos, evolución cosmológica del universo y el entrenamiento
-          de los modelos fundacionales de inteligencia artificial más ambiciosos del mundo.
-        </SlideParagraph>
+        <SlidePoints
+          items={[
+            {
+              tag: "01 // ENERGÍA Y CLIMA",
+              title: "Fusión y planeta",
+              body: "Simulación de plasma en reactores de fusión y modelos climáticos de alta resolución.",
+              accent: "yellow",
+            },
+            {
+              tag: "02 // SALUD Y COSMOS",
+              title: "Fármacos y universo",
+              body: "Plegamiento molecular para diseño de medicamentos y evolución cosmológica a gran escala.",
+              accent: "cyan",
+            },
+            {
+              tag: "03 // INTELIGENCIA ARTIFICIAL",
+              title: "Modelos fundacionales",
+              body: "Entrenamiento de modelos multimodales y científicos de billones de parámetros.",
+              accent: "pink",
+            },
+          ]}
+        />
       </SlideSection>
 
-      {/* 10a. PRE-ENTRENAMIENTO MASIVO */}
+      {/* 11a. PRE-ENTRENAMIENTO MASIVO */}
       <SlideSection
         brand="MFQC // WORKLOADS: IA"
-        meta="IA: PRE-ENTRENAMIENTO MASIVO"
+        meta="PREENTRENAMIENTO"
         title={
           <>
-            Demandas de IA: <span className="text-mfqc-yellow">Pre-Entrenamiento</span> &amp;{" "}
-            <span className="text-mfqc-cyan">Tensores FP8/FP4</span>
+            Preentrenamiento: <span className="text-mfqc-yellow">BF16, FP8 y FP4</span>
           </>
         }
-        lead="Entrenar modelos de billones de parámetros exige exprimir al máximo la densidad de cómputo por ciclo."
+        lead="Entrenar LLMs es multiplicación masiva de matrices densas (GEMM) al límite del chip."
       >
-        <SlideParagraph>
-          El preentrenamiento de LLMs y modelos multimodales se basa en multiplicación masiva de
-          matrices densas (GEMM). Para maximizar los TFLOPS por vatio y el rendimiento efectivo del
-          silicio, la industria ha migrado de FP32 y FP16 a formatos de punto flotante de baja
-          precisión (<strong className="text-mfqc-yellow">BF16, FP8 y FP4</strong>), duplicando o
-          cuadruplicando la capacidad de cálculo por ciclo de reloj.
-        </SlideParagraph>
+        <SlidePoints
+          items={[
+            {
+              tag: "BAJA PRECISIÓN",
+              title: "De FP32 a FP8 y FP4",
+              body: "Reducir bits por peso duplica o cuadruplica las operaciones posibles por ciclo de reloj.",
+              accent: "yellow",
+            },
+            {
+              tag: "EFICIENCIA",
+              title: "Más TFLOPS por vatio",
+              body: "Menos bits significa menos tráfico de memoria y mayor rendimiento útil por servidor.",
+              accent: "cyan",
+            },
+          ]}
+        />
       </SlideSection>
 
-      {/* 10b. 3D PARALLELISM & ALLREDUCE */}
+      {/* 11b. 3D PARALLELISM & ALLREDUCE */}
       <SlideSection
         brand="MFQC // WORKLOADS: IA"
-        meta="IA: PARALELISMO 3D Y ALLREDUCE"
+        meta="ENTRENAMIENTO DISTRIBUIDO"
         title={
           <>
-            Demandas de IA: <span className="text-mfqc-cyan">3D Parallelism</span> &amp;{" "}
-            <span className="text-mfqc-yellow">AllReduce</span>
+            Paralelismo 3D y <span className="text-mfqc-cyan">AllReduce</span>
           </>
         }
-        lead="Coordinar miles de aceleradores para que aprendan al unísono como un solo cerebro."
+        lead="Un modelo de frontera no cabe en un chip: miles de GPUs aprenden coordinadas."
       >
-        <SlideParagraph>
-          El reto no termina en el chip: entrenar a escala requiere paralelismo de datos, de
-          tensores y de pipeline (3D Parallelism), forzando a miles de aceleradores a ejecutar
-          sincronizaciones colectivas <strong className="text-mfqc-cyan">AllReduce</strong>{" "}
-          continuas a través de toda la red del clúster cada pocos milisegundos para intercambiar
-          gradientes de billones de pesos.
-        </SlideParagraph>
+        <SlidePoints
+          items={[
+            {
+              tag: "3D PARALLELISM",
+              title: "Datos, tensores y pipeline",
+              body: "Divide lotes, capas y matrices entre miles de aceleradores para entrenar en paralelo.",
+              accent: "cyan",
+            },
+            {
+              tag: "SINCRONIZACIÓN",
+              title: "Colectivas AllReduce",
+              body: "Intercambian gradientes por toda la red del clúster cada pocos milisegundos.",
+              accent: "yellow",
+            },
+          ]}
+        />
       </SlideSection>
 
-      {/* 11a. INFERENCIA & DICTADURA DEL ANCHO DE BANDA */}
+      {/* 12a. INFERENCIA & DICTADURA DEL ANCHO DE BANDA */}
       <SlideSection
         brand="MFQC // WORKLOADS: IA"
-        meta="IA: INFERENCIA & ANCHO DE BANDA"
+        meta="INFERENCIA"
         title={
           <>
-            Demandas de IA: <span className="text-mfqc-cyan">Inferencia</span> Token a Token
+            Inferencia: <span className="text-mfqc-cyan">Memoria al Límite</span>
           </>
         }
-        lead="Generar respuestas token por token invierte completamente las restricciones: de cálculo intensivo pasamos a la dictadura del ancho de banda."
+        lead="Generar texto token a token invierte el cuello de botella: de cómputo a ancho de banda."
       >
-        <SlideParagraph>
-          En la fase de inferencia y modelos de razonamiento, la generación autoregresiva de texto
-          ocurre token a token. Este proceso es estrictamente{" "}
-          <strong className="text-white">memory-bound</strong>: por cada nuevo token generado, todos
-          los pesos del modelo y el historial completo de claves y valores (
-          <strong className="text-mfqc-yellow">KV-cache</strong>) deben leerse íntegramente desde la
-          memoria a los registros.
-        </SlideParagraph>
+        <SlidePoints
+          items={[
+            {
+              tag: "MEMORY-BOUND",
+              title: "Un token a la vez",
+              body: "Por cada token generado, el acelerador debe leer de memoria todos los pesos activos.",
+              accent: "cyan",
+            },
+            {
+              tag: "CONTEXTO ACTIVO",
+              title: "Lectura del KV-Cache",
+              body: "Además de los pesos, carga el historial de claves y valores en cada paso autoregresivo.",
+              accent: "yellow",
+            },
+          ]}
+        />
       </SlideSection>
 
-      {/* 11b. EL MURO DEL KV-CACHE */}
+      {/* 12b. EL MURO DEL KV-CACHE */}
       <SlideSection
         brand="MFQC // WORKLOADS: IA"
-        meta="IA: EL MURO DEL KV-CACHE"
+        meta="INFERENCIA A ESCALA"
         title={
           <>
-            Inferencia a Escala: <span className="text-mfqc-yellow">El Muro del KV-Cache</span>
+            El Muro del <span className="text-mfqc-yellow">KV-Cache</span>
           </>
         }
-        lead="Millones de tokens de contexto activo exigen optimizaciones algorítmicas extremas en VRAM."
+        lead="Contextos de millones de tokens y miles de usuarios desbordan fácilmente la HBM."
       >
-        <SlideParagraph>
-          Con ventanas de contexto de millones de tokens y miles de usuarios concurrentes, el
-          KV-cache desborda fácilmente los cientos de gigabytes de memoria HBM, obligando a emplear
-          algoritmos como <strong className="text-mfqc-cyan">PagedAttention (vLLM)</strong>,
-          cuantización dinámica de caché a FP8 e inferencia especulativa (
-          <em>Speculative Decoding</em>) para mantener los aceleradores trabajando a máxima
-          capacidad.
-        </SlideParagraph>
+        <SlidePoints
+          items={[
+            {
+              tag: "01 // GESTIÓN DE VRAM",
+              title: "PagedAttention (vLLM)",
+              body: "Asigna memoria en bloques paginados para eliminar fragmentación y atender más usuarios.",
+              accent: "yellow",
+            },
+            {
+              tag: "02 // COMPRESIÓN",
+              title: "KV-Cache en FP8",
+              body: "Cuantiza el historial dinámicamente para recortar espacio y tráfico de memoria.",
+              accent: "cyan",
+            },
+            {
+              tag: "03 // LATENCIA",
+              title: "Speculative Decoding",
+              body: "Propone varios tokens en paralelo y los valida en una sola pasada por el modelo grande.",
+              accent: "pink",
+            },
+          ]}
+        />
       </SlideSection>
 
-      {/* 12a. CÓMPUTO CIENTÍFICO: RIGOR FP64 */}
+      {/* 13a. CÓMPUTO CIENTÍFICO: RIGOR FP64 */}
       <SlideSection
         brand="MFQC // WORKLOADS: CIENCIA"
-        meta="CIENCIA: EL RIGOR DE FP64"
+        meta="PRECISIÓN NUMÉRICA"
         title={
           <>
-            Demandas Científicas: <span className="text-mfqc-cyan">Rigor FP64</span>
+            Ciencia: <span className="text-mfqc-cyan">Rigor en FP64</span>
           </>
         }
-        lead="Los grandes problemas de la física exigen precisión matemática estricta sin tolerar errores de redondeo."
+        lead="A diferencia de la IA, la simulación física no perdona errores de redondeo."
       >
-        <SlideParagraph>
-          Simular el confinamiento magnético de plasma en reactores de fusión nuclear, la dinámica
-          molecular de fármacos o la circulación climática planetaria exige{" "}
-          <strong className="text-mfqc-yellow">doble precisión estricta (FP64 de 64 bits)</strong>.
-          A diferencia de la IA, donde los errores de cuantización se diluyen, en física un error de
-          redondeo infinitesimal acumulado tras millones de pasos de integración temporal produce
-          catastróficas divergencias en las ecuaciones diferenciales.
-        </SlideParagraph>
+        <SlidePoints
+          items={[
+            {
+              tag: "64 BITS ESTRICTOS",
+              title: "Doble precisión obligatoria",
+              body: "Esencial en fusión nuclear, dinámica molecular y modelos climáticos globales.",
+              accent: "cyan",
+            },
+            {
+              tag: "ESTABILIDAD NUMÉRICA",
+              title: "Millones de pasos temporales",
+              body: "Un error mínimo acumulado en ecuaciones diferenciales hace divergir toda la simulación.",
+              accent: "yellow",
+            },
+          ]}
+        />
       </SlideSection>
 
-      {/* 12b. CÓMPUTO CIENTÍFICO: ÁLGEBRA DISPERSA & AI FOR SCIENCE */}
+      {/* 13b. CÓMPUTO CIENTÍFICO: ÁLGEBRA DISPERSA & AI FOR SCIENCE */}
       <SlideSection
         brand="MFQC // WORKLOADS: CIENCIA"
-        meta="CIENCIA: ÁLGEBRA DISPERSA & AI FOR SCIENCE"
+        meta="FRONTERA COMPUTACIONAL"
         title={
           <>
-            Frontera Científica: <span className="text-mfqc-yellow">Álgebra Dispersa</span> &amp;{" "}
-            <span className="text-mfqc-cyan">AI for Science</span>
+            Álgebra Dispersa y <span className="text-mfqc-cyan">AI for Science</span>
           </>
         }
-        lead="Mallas no estructuradas, transformadas FFT y redes neuronales colaborando como sub-solvers físicos."
+        lead="Mallas irregulares y redes neuronales que aceleran simuladores físicos clásicos."
       >
-        <SlideParagraph>
-          Estos modelos resuelven mallas espaciales irregulares con{" "}
-          <strong className="text-white">matrices dispersas (SpMV)</strong> y transformadas de
-          Fourier tridimensionales (FFTs 3D) caracterizadas por accesos no contiguos a memoria. La
-          frontera moderna es <strong className="text-mfqc-cyan">AI for Science</strong>: redes
-          neuronales integradas como sub-solvers acelerados dentro de simuladores físicos
-          tradicionales para multiplicar la velocidad de descubrimiento.
-        </SlideParagraph>
+        <SlidePoints
+          items={[
+            {
+              tag: "ACCESO IRREGULAR",
+              title: "SpMV y FFTs 3D",
+              body: "Matrices dispersas y transformadas 3D generan lecturas no contiguas difíciles para la caché.",
+              accent: "yellow",
+            },
+            {
+              tag: "HÍBRIDO FÍSICA + IA",
+              title: "Sub-solvers neuronales",
+              body: "Modelos de IA integrados dentro de simuladores clásicos multiplican la velocidad de descubrimiento.",
+              accent: "cyan",
+            },
+          ]}
+        />
       </SlideSection>
     </Slide>
   );

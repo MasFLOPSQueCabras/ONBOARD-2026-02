@@ -1,6 +1,7 @@
 import { Slide } from "../components/RevealDeck";
 import { SlideSection } from "../components/SlideSection";
 import { FeatureItem } from "../components/FeatureItem";
+import { SlidePoints } from "../components/SlidePoints";
 import { ComputeTransformation, ConnectedCluster } from "../components/ComputeArchitecture";
 
 export function WhatIsHPC() {
@@ -15,18 +16,18 @@ export function WhatIsHPC() {
         className="architecture-slide"
         bodyClassName="architecture-body"
         brand="MFQC // HPC"
-        meta="ARQUITECTURA DE CLÚSTER"
+        meta="CAPA 01: CÓMPUTO"
         title={
           <>
             ¿Qué es un clúster <span className="text-mfqc-yellow">HPC</span>?
           </>
         }
-        lead="Varios servidores interconectados que trabajan como un solo supercomputador para resolver problemas a gran escala."
+        lead="Varios servidores coordinados que actúan como un solo supercomputador."
       >
         <div className="architecture-layout">
           <FeatureItem tag="01 / CÓMPUTO" title="Nodos de Cómputo">
-            Servidores que combinan varias CPUs de alto rendimiento y aceleradores GPU para ejecutar
-            cálculos en paralelo.
+            Cada servidor reúne CPUs de alto rendimiento, RAM y aceleradores GPU para ejecutar miles
+            de cálculos en paralelo.
           </FeatureItem>
           <ComputeTransformation />
         </div>
@@ -40,19 +41,19 @@ export function WhatIsHPC() {
         data-auto-animate-unmatched="false"
         className="architecture-slide"
         bodyClassName="architecture-body"
-        brand="MFQC // RED"
-        meta="INTERCONEXIÓN DE BAJA LATENCIA"
+        brand="MFQC // HPC"
+        meta="CAPA 02: INTERCONEXIÓN"
         title={
           <>
-            El Tejido del Clúster: <span className="text-mfqc-cyan">Interconexión</span>
+            Red de <span className="text-mfqc-cyan">Baja Latencia</span>
           </>
         }
-        lead="Sin una red ultrarrápida, los servidores individuales son incapaces de colaborar como un solo sistema."
+        lead="Sin una red dedicada, los servidores solo son máquinas aisladas."
       >
         <div className="architecture-layout">
           <FeatureItem tag="02 / RED" title="InfiniBand & RDMA" accent="cyan">
-            Redes de ultra baja latencia (a nivel de microsegundos) y cientos de gigabits por
-            segundo para mover tensores y mensajes sin despertar a la CPU.
+            Enlaces de cientos de Gb/s y latencia de microsegundos para mover datos directo entre
+            nodos sin frenar el cálculo.
           </FeatureItem>
           <ConnectedCluster />
         </div>
@@ -60,40 +61,60 @@ export function WhatIsHPC() {
 
       {/* 3. ALMACENAMIENTO PARALELO */}
       <SlideSection
-        brand="MFQC // STORAGE"
-        meta="SISTEMAS DE ARCHIVOS DISTRIBUIDOS"
+        brand="MFQC // HPC"
+        meta="CAPA 03: ALMACENAMIENTO"
         title={
           <>
-            Datos Masivos: <span className="text-mfqc-yellow">Almacenamiento Paralelo</span>
+            Almacenamiento <span className="text-mfqc-yellow">Paralelo</span>
           </>
         }
-        lead="Un supercomputador requiere que miles de núcleos lean y escriban terabytes por segundo simultáneamente."
+        lead="Miles de núcleos necesitan leer y escribir datasets masivos al mismo tiempo."
       >
-        <div className="max-w-[1100px]">
-          <FeatureItem tag="03 / STORAGE" title="Sistemas Lustre, BeeGFS & NFS">
-            Sistemas de archivos distribuidos y paralelos accesibles concurrentemente por todos los
-            nodos con ancho de banda agregado extremo.
-          </FeatureItem>
-        </div>
+        <SlidePoints
+          items={[
+            {
+              tag: "01 // SISTEMAS DISTRIBUIDOS",
+              title: "Lustre, BeeGFS y NFS",
+              body: "Exponen un espacio de archivos compartido accesible desde todos los nodos a la vez.",
+              accent: "yellow",
+            },
+            {
+              tag: "02 // ANCHO DE BANDA AGREGADO",
+              title: "Terabytes por segundo",
+              body: "Reparten bloques entre decenas de servidores de disco para evitar cuellos de botella en I/O.",
+              accent: "cyan",
+            },
+          ]}
+        />
       </SlideSection>
 
       {/* 4. PLANIFICADOR & ORQUESTACIÓN */}
       <SlideSection
-        brand="MFQC // ORQUESTACIÓN"
-        meta="EL PLANIFICADOR CENTRAL"
+        brand="MFQC // HPC"
+        meta="CAPA 04: ORQUESTACIÓN"
         title={
           <>
-            El Cerebro del Clúster: <span className="text-mfqc-cyan">Slurm</span>
+            El Planificador: <span className="text-mfqc-cyan">Slurm</span>
           </>
         }
-        lead="Orquestar quién corre qué, en qué nodos y con qué recursos exige un planificador riguroso."
+        lead="Decide quién ejecuta qué, en qué nodos y con qué recursos."
       >
-        <div className="max-w-[1100px]">
-          <FeatureItem tag="04 / SCHEDULER" title="Colas y Asignación de Recursos" accent="cyan">
-            El sistema de colas (Slurm Workload Manager) que prioriza trabajos, balancea la carga
-            térmica y garantiza que cada usuario obtenga los núcleos y GPUs asignados.
-          </FeatureItem>
-        </div>
+        <SlidePoints
+          items={[
+            {
+              tag: "01 // COLAS DE TRABAJO",
+              title: "Prioridad y aislamiento",
+              body: "Ordena trabajos por cola, tiempo límite y recursos solicitados sin que los usuarios se pisen.",
+              accent: "cyan",
+            },
+            {
+              tag: "02 // ASIGNACIÓN EXACTA",
+              title: "Núcleos, RAM y GPUs",
+              body: "Reserva topologías completas de nodos y balancea carga térmica y energética en el clúster.",
+              accent: "yellow",
+            },
+          ]}
+        />
       </SlideSection>
 
       {/* 5. SCC: LÍMITE ENERGÉTICO */}
@@ -102,17 +123,27 @@ export function WhatIsHPC() {
         meta="STUDENT CLUSTER COMPETITION"
         title={
           <>
-            ¿Qué es <span className="text-mfqc-yellow">SCC</span>? El Desafío
+            El Desafío: <span className="text-mfqc-yellow">SCC</span>
           </>
         }
-        lead="Student Cluster Competition: Diseñar, levantar y exprimir un supercomputador real bajo un estricto presupuesto físico."
+        lead="Construir y operar esas 4 capas desde cero bajo un presupuesto eléctrico real."
       >
-        <div className="max-w-[1100px]">
-          <FeatureItem tag="3000 W / LÍMITE" title="Hardware & Energía">
-            Configurar desde cero Linux, redes, compiladores y librerías numéricas sin exceder el
-            techo de 3,000 Watts medido segundo a segundo por medidores de potencia.
-          </FeatureItem>
-        </div>
+        <SlidePoints
+          items={[
+            {
+              tag: "01 // STACK COMPLETO",
+              title: "Desde el metal hasta el código",
+              body: "Instalar Linux, red, almacenamiento, compiladores y librerías numéricas en servidores reales.",
+              accent: "yellow",
+            },
+            {
+              tag: "02 // TECHO FÍSICO",
+              title: "Máximo 3,000 Watts",
+              body: "Medidores en vivo vigilan el consumo segundo a segundo: pasarse implica penalización inmediata.",
+              accent: "cyan",
+            },
+          ]}
+        />
       </SlideSection>
 
       {/* 6. SCC: LA CARRERA */}
@@ -121,18 +152,27 @@ export function WhatIsHPC() {
         meta="48 HORAS NON-STOP"
         title={
           <>
-            SCC: <span className="text-mfqc-cyan">Benchmarks &amp; Ciencia Real</span>
+            48 Horas de <span className="text-mfqc-cyan">Benchmarks y Ciencia</span>
           </>
         }
-        lead="Una carrera contra reloj donde cada segundo de cálculo decide el podio internacional."
+        lead="Una maratón internacional donde cada watt y cada segundo cuentan."
       >
-        <div className="max-w-[1100px]">
-          <FeatureItem tag="48 HRS / CARRERA" title="Benchmarks & Aplicaciones" accent="cyan">
-            Romper récords de FLOPS en <strong className="text-mfqc-yellow">HPL y HPCG</strong>, y
-            acelerar aplicaciones científicas reales (clima, dinámica molecular, astrofísica e IA)
-            en tiempo récord.
-          </FeatureItem>
-        </div>
+        <SlidePoints
+          items={[
+            {
+              tag: "01 // BENCHMARKS ESTÁNDAR",
+              title: "HPL y HPCG",
+              body: "Exprimir el máximo rendimiento sostenido en cálculo denso y acceso a memoria dentro de 3,000 W.",
+              accent: "yellow",
+            },
+            {
+              tag: "02 // CIENCIA REAL",
+              title: "Aplicaciones de frontera",
+              body: "Acelerar simulaciones de clima, dinámica molecular, astrofísica e IA contra equipos de todo el mundo.",
+              accent: "cyan",
+            },
+          ]}
+        />
       </SlideSection>
     </Slide>
   );

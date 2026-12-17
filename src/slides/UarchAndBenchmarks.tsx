@@ -1,7 +1,7 @@
 import { Slide } from "../components/RevealDeck";
 import { SlideSection } from "../components/SlideSection";
+import { SlidePoints } from "../components/SlidePoints";
 import { StatementSlide } from "../components/StatementSlide";
-import { FeatureItem } from "../components/FeatureItem";
 import { MemoryLatencyChart } from "../components/charts/MemoryLatencyChart";
 
 export function UarchAndBenchmarks() {
@@ -13,97 +13,143 @@ export function UarchAndBenchmarks() {
         meta="MICROARQUITECTURA DE CPU"
         title={
           <>
-            La uArch del Servidor: <span className="text-mfqc-yellow">CPUs &amp; Memoria</span>
+            CPU y <span className="text-mfqc-yellow">Memoria</span>
           </>
         }
-        lead="Para dominar un supercomputador, primero entendemos cómo viaja cada bit dentro de un procesador moderno."
+        lead="Antes de optimizar un clúster, entendemos cómo se mueven los datos dentro de un servidor."
       >
-        <div className="max-w-[1100px]">
-          <FeatureItem tag="CPU + MEMORIA" title="SIMD, Cachés y Localidad NUMA">
-            Registros vectoriales AVX-512 / AVX10, jerarquía de memorias caché ultrarrápidas{" "}
-            <strong className="text-white">L1 / L2 / L3</strong> y la afinidad de memoria entre
-            sockets en arquitecturas NUMA.
-          </FeatureItem>
-        </div>
+        <SlidePoints
+          items={[
+            {
+              tag: "VECTORIZACIÓN",
+              title: "Registros SIMD",
+              body: "Instrucciones AVX-512 y AVX10 operan sobre múltiples datos en un solo ciclo.",
+              accent: "yellow",
+            },
+            {
+              tag: "LOCALIDAD",
+              title: "Cachés L1 / L2 / L3 y NUMA",
+              body: "Mantener datos en caché y en el mismo socket NUMA evita saltos costosos de latencia.",
+              accent: "cyan",
+            },
+          ]}
+        />
       </SlideSection>
 
       {/* 2. UARCH: GPUS & ACELERADORES */}
       <SlideSection
         brand="MFQC // UARCH"
-        meta="ACELERADORES Y BUSES"
+        meta="ACELERADORES"
         title={
           <>
-            Silicio Especializado: <span className="text-mfqc-cyan">GPUs &amp; Enlaces PCIe</span>
+            GPUs y <span className="text-mfqc-cyan">Aceleradores</span>
           </>
         }
-        lead="Cuando un cálculo exige millones de hilos concurrentes, el procesador central delega la tarea a silicio especializado."
+        lead="Cuando el problema admite paralelismo masivo, la CPU delega el trabajo pesado."
       >
-        <div className="max-w-[1100px]">
-          <FeatureItem tag="ACELERADORES" title="Paralelismo Masivo & Memoria HBM" accent="cyan">
-            Cómputo en decenas de miles de hilos concurrentes sobre memorias de altísimo ancho de
-            banda (<strong className="text-mfqc-cyan">VRAM GDDR / HBM3e</strong>) interconectadas
-            por carriles PCIe Gen 5 y enlaces propietarios.
-          </FeatureItem>
-        </div>
+        <SlidePoints
+          items={[
+            {
+              tag: "PARALELISMO MASIVO",
+              title: "Decenas de miles de hilos",
+              body: "Arquitecturas pensadas para throughput sostenido en lugar de latencia de un solo hilo.",
+              accent: "cyan",
+            },
+            {
+              tag: "MEMORIA Y BUS",
+              title: "GDDR / HBM3e y PCIe Gen 5",
+              body: "Altísimo ancho de banda interno conectado al servidor por carriles PCIe o enlaces dedicados.",
+              accent: "yellow",
+            },
+          ]}
+        />
       </SlideSection>
 
       {/* 3. BENCHMARK: HPL LINPACK */}
       <SlideSection
         brand="MFQC // BENCHMARKS"
-        meta="POTENCIA BRUTA: TFLOPS"
+        meta="MÉTRICA: TFLOPS (FP64)"
         title={
           <>
-            Midiendo el Techo de Cálculo: <span className="text-mfqc-yellow">HPL (Linpack)</span>
+            Benchmark: <span className="text-mfqc-yellow">HPL (Linpack)</span>
           </>
         }
-        lead="El estándar de oro internacional utilizado para clasificar los supercomputadores más rápidos del planeta en el TOP500."
+        lead="El estándar oficial que clasifica a los supercomputadores del ranking TOP500."
       >
-        <div className="max-w-[1100px]">
-          <FeatureItem tag="MÉTRICA: TFLOPS (FP64)" title="Sistemas Lineales Densos">
-            Resuelve un gigantesco sistema lineal de ecuaciones densas utilizando álgebra de
-            matrices y precisión doble de 64 bits para medir los FLOPS reales sostenibles del
-            hardware.
-          </FeatureItem>
-        </div>
+        <SlidePoints
+          items={[
+            {
+              tag: "QUÉ EJECUTA",
+              title: "Sistemas lineales densos",
+              body: "Factorización LU en doble precisión (FP64) dominada por multiplicación de matrices.",
+              accent: "yellow",
+            },
+            {
+              tag: "QUÉ MIDE",
+              title: "Techo real de FLOPS",
+              body: "Evalúa cuánto del pico teórico del hardware logra sostenerse en cómputo intensivo.",
+              accent: "cyan",
+            },
+          ]}
+        />
       </SlideSection>
 
       {/* 4. BENCHMARK: STREAM */}
       <SlideSection
         brand="MFQC // BENCHMARKS"
-        meta="ANCHO DE BANDA: GB/s"
+        meta="MÉTRICA: GB/s"
         title={
           <>
-            Alimentando los Núcleos: Benchmark <span className="text-mfqc-cyan">STREAM</span>
+            Benchmark: <span className="text-mfqc-cyan">STREAM</span>
           </>
         }
-        lead="Calcular rápido no sirve de nada si la memoria no entrega los datos a tiempo: STREAM mide la velocidad real de la RAM."
+        lead="Mide la velocidad real a la que la memoria principal alimenta a los núcleos."
       >
-        <div className="max-w-[1100px]">
-          <FeatureItem tag="MÉTRICA: GB/s" title="Ancho de Banda Sostenido" accent="cyan">
-            Ejecuta operaciones vectoriales sencillas (Copy, Scale, Add, Triad) para evaluar el
-            ancho de banda real que la memoria principal DDR5 puede sostener continuamente.
-          </FeatureItem>
-        </div>
+        <SlidePoints
+          items={[
+            {
+              tag: "CUATRO KERNELS",
+              title: "Copy, Scale, Add y Triad",
+              body: "Operaciones vectoriales simples que saturan los canales de memoria DDR5.",
+              accent: "cyan",
+            },
+            {
+              tag: "POR QUÉ IMPORTA",
+              title: "Ancho de banda sostenido",
+              body: "Define el límite real para códigos memory-bound, mucho más allá de los TFLOPS.",
+              accent: "yellow",
+            },
+          ]}
+        />
       </SlideSection>
 
       {/* 5. BENCHMARK: MULTICHASE */}
       <SlideSection
         brand="MFQC // BENCHMARKS"
-        meta="LATENCIA: NANOSEGUNDOS"
+        meta="MÉTRICA: NANOSEGUNDOS"
         title={
           <>
-            La Física del Tiempo: <span className="text-mfqc-yellow">multichase</span>
+            Latencia Real: <span className="text-mfqc-yellow">multichase</span>
           </>
         }
-        lead="Diagnóstico de tiempos de acceso y saltos de latencia en cada nivel de caché y socket."
+        lead="Mide cuánto tarda exactamente leer un dato desde cada nivel de memoria."
       >
-        <div className="max-w-[1100px]">
-          <FeatureItem tag="MÉTRICA: NANOSEGUNDOS (ns)" title="Pointer Chasing de Memoria">
-            Mide el retraso exacto de ida y vuelta para leer un byte mediante persecución de
-            punteros, revelando con precisión quirúrgica el tiempo de respuesta de L1, L2, L3 y la
-            RAM local o remota.
-          </FeatureItem>
-        </div>
+        <SlidePoints
+          items={[
+            {
+              tag: "TÉCNICA",
+              title: "Pointer chasing",
+              body: "Encadena lecturas dependientes para impedir que el procesador prediga el siguiente acceso.",
+              accent: "yellow",
+            },
+            {
+              tag: "DIAGNÓSTICO",
+              title: "L1, L2, L3 y RAM",
+              body: "Expone en nanosegundos el salto de costo entre caché local, RAM local y socket remoto.",
+              accent: "cyan",
+            },
+          ]}
+        />
       </SlideSection>
 
       {/* 6. BENCHMARK: HWLOC */}
@@ -112,42 +158,42 @@ export function UarchAndBenchmarks() {
         meta="TOPOLOGÍA DEL SERVIDOR"
         title={
           <>
-            El Mapa del Servidor: <span className="text-mfqc-cyan">hwloc</span>
+            Mapa Físico: <span className="text-mfqc-cyan">hwloc</span>
           </>
         }
-        lead="Conocer la geometría física interna del equipo es indispensable para asignar procesos con mínima latencia."
+        lead="Muestra la geometría exacta del servidor para ubicar procesos con mínima latencia."
       >
-        <div className="max-w-[1100px]">
-          <FeatureItem
-            tag="MÉTRICA: TOPOLOGÍA FÍSICA"
-            title="Descubrimiento de Hardware"
-            accent="cyan"
-          >
-            Mapea la estructura jerárquica del servidor: qué núcleos comparten qué nivel de caché,
-            qué sockets acceden a qué memoria NUMA y qué tarjetas GPU están ancladas a cada bus
-            PCIe.
-          </FeatureItem>
-        </div>
+        <SlidePoints
+          items={[
+            {
+              tag: "JERARQUÍA INTERNA",
+              title: "Núcleos, cachés y NUMA",
+              body: "Identifica qué núcleos comparten L3 y qué bancos de memoria pertenecen a cada socket.",
+              accent: "cyan",
+            },
+            {
+              tag: "PERIFÉRICOS",
+              title: "GPUs y tarjetas de red",
+              body: "Revela a qué bus PCIe está anclada cada GPU o NIC para evitar tráfico entre sockets.",
+              accent: "yellow",
+            },
+          ]}
+        />
       </SlideSection>
 
       {/* 7a. STATEMENT: ANALOGÍA DE LATENCIA */}
       <StatementSlide
         brand="MFQC // BENCHMARKS"
         meta="ESCALA HUMANA DE TIEMPOS"
-        tag="ANALOGÍA: SI 1 CICLO FUERA 1 SEGUNDO"
+        tag="SI 1 CICLO FUERA 1 SEGUNDO"
         statement={
           <>
-            Si 1 ciclo de reloj equivaliera a <span className="text-mfqc-yellow">1 segundo</span>:
-            <span className="mt-1.5 block">
-              leer memoria RAM toma <span className="text-mfqc-cyan">varios minutos</span>,
-            </span>
-            <span className="mt-1.5 block">
-              y salir a la red tradicional equivale a{" "}
-              <span className="text-mfqc-yellow">esperar 3 días</span>.
-            </span>
+            Si 1 ciclo de reloj durara <span className="text-mfqc-yellow">1 segundo</span>: leer RAM
+            toma <span className="text-mfqc-cyan">minutos</span> y salir a la red tradicional
+            equivale a <span className="text-mfqc-yellow">esperar 3 días</span>.
           </>
         }
-        detail="A nivel de silicio 1 ciclo son 0.25 nanosegundos. Si los datos no están preparados en las cachés ultrarrápidas L1/L2/L3, el procesador queda completamente paralizado esperando una eternidad en tiempo relativo."
+        detail="En silicio, 1 ciclo son ~0.25 ns: si el dato no está en L1/L2/L3, el procesador queda detenido cientos o miles de ciclos."
         accent="yellow"
       />
 
@@ -157,13 +203,13 @@ export function UarchAndBenchmarks() {
         meta="JERARQUÍA DE MEMORIA (MULTICHASE)"
         title={
           <>
-            La Escalera de Latencia: <span className="text-mfqc-yellow">Del Registro</span> a la{" "}
+            Escalera de Latencia: <span className="text-mfqc-yellow">Registro</span> a{" "}
             <span className="text-mfqc-cyan">Red</span>
           </>
         }
-        lead="Medición precisa con multichase: el costo temporal de saltar a través de cada peldaño de la jerarquía de memoria física."
+        lead="Costo temporal de cruzar cada nivel de memoria, medido en escala logarítmica."
       >
-        <div className="w-full max-w-[1340px]">
+        <div className="w-full max-w-[1380px]">
           <MemoryLatencyChart />
         </div>
       </SlideSection>

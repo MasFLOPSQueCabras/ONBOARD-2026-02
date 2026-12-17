@@ -1,8 +1,8 @@
 import { Slide } from "../components/RevealDeck";
 import { MojoCodeBox } from "../components/MojoCodeBox";
 import { SlideSection } from "../components/SlideSection";
+import { SlidePoints } from "../components/SlidePoints";
 import { StatementSlide } from "../components/StatementSlide";
-import { FeatureItem } from "../components/FeatureItem";
 
 const VECADD_MOJO = `from gpu import thread_idx, block_idx, block_dim
 
@@ -20,84 +20,149 @@ fn vecadd_gpu(
 export function NextStepsMojo() {
   return (
     <Slide>
-      {/* 1a. STATEMENT: TWO-LANGUAGE PROBLEM */}
+      {/* 1a. LA TORRE DE BABEL DEL SOFTWARE */}
+      <SlideSection
+        brand="MFQC // SOFTWARE"
+        meta="EL RETO DE LA PROGRAMABILIDAD"
+        title={
+          <>
+            La Torre de Babel del <span className="text-mfqc-yellow">Software</span>
+          </>
+        }
+        lead="Con CPUs, GPUs, TPUs y Tenstorrent conviviendo, reescribir código para cada chip no escala."
+      >
+        <SlidePoints
+          items={[
+            {
+              tag: "FRAGMENTACIÓN",
+              title: "Stacks propietarios",
+              body: "CUDA, ROCm/HIP, SYCL/oneAPI, Triton, OpenMP y MPI fragmentan equipos y bases de código.",
+              accent: "yellow",
+            },
+            {
+              tag: "COSTO DE MIGRACIÓN",
+              title: "Código atado a un silicio",
+              body: "Kernels ajustados al ciclo para un fabricante quedan inservibles al cambiar de acelerador.",
+              accent: "cyan",
+            },
+          ]}
+        />
+      </SlideSection>
+
+      {/* 1b. COMPILACIÓN MULTINIVEL CON MLIR */}
+      <SlideSection
+        brand="MFQC // SOFTWARE"
+        meta="COMPILADORES MODERNOS: MLIR"
+        title={
+          <>
+            La Salida: <span className="text-mfqc-cyan">MLIR</span>
+          </>
+        }
+        lead="Una infraestructura de compilación multinivel para apuntar a hardware heterogéneo sin perder control."
+      >
+        <SlidePoints
+          items={[
+            {
+              tag: "MULTI-LEVEL IR",
+              title: "Representación común",
+              body: "MLIR traduce desde grafos de alto nivel hasta instrucciones de cada chip en etapas progresivas.",
+              accent: "cyan",
+            },
+            {
+              tag: "PORTABILIDAD REAL",
+              title: "Ergonomía + bare-metal",
+              body: "Permite lenguajes modernos y seguros sin sacrificar rendimiento ni escribir ensamblador a mano.",
+              accent: "yellow",
+            },
+          ]}
+        />
+      </SlideSection>
+
+      {/* 2a. STATEMENT: TWO-LANGUAGE PROBLEM */}
       <StatementSlide
-        brand="MFQC // NEXT: MOJO 🔥"
+        brand="MFQC // MOJO 🔥"
         meta="FIN DEL TWO-LANGUAGE PROBLEM"
         tag="EL PROBLEMA HISTÓRICO"
         statement={
           <>
-            Erradicando el <span className="text-mfqc-yellow">«Two-Language Problem»</span>:
-            <span className="mt-1.5 block">
-              prototipar en Python fácil... y reescribir todo en C++/CUDA para producción.
-            </span>
+            Adiós al <span className="text-mfqc-yellow">«Two-Language Problem»</span>: prototipar
+            fácil en Python y luego reescribir todo en C++ o CUDA.
           </>
         }
-        detail="Mojo unifica ambos mundos: sintaxis pura y legible como Python, pero con tipado estático, ownership de memoria sin garbage collector, vectorización SIMD nativa y rendimiento bare-metal al nivel de C++."
+        detail="Mojo une ambos mundos: sintaxis legible como Python, pero con tipado estático, ownership sin garbage collector y velocidad de C++."
         accent="yellow"
       />
 
-      {/* 1b. MLIR DE PRIMERA CLASE */}
+      {/* 2b. MOJO SOBRE MLIR */}
       <SlideSection
-        brand="MFQC // NEXT: MOJO 🔥"
-        meta="ARQUITECTURA COMPILADOR: MLIR"
+        brand="MFQC // MOJO 🔥"
+        meta="UN LENGUAJE PARA TODO EL SILICIO"
         title={
           <>
-            Un Solo Lenguaje: <span className="text-mfqc-cyan">Todo el Silicio</span>
+            Mojo: <span className="text-mfqc-cyan">Un Lenguaje, Todo el Silicio</span>
           </>
         }
-        lead="Diseñado desde el día cero sobre MLIR para compilar directo a hardware heterogéneo."
+        lead="Creado por Chris Lattner (LLVM, Clang, Swift) nativamente sobre MLIR."
       >
-        <div className="max-w-[1100px]">
-          <FeatureItem
-            tag="MLIR DE PRIMERA CLASE"
-            title="Sin Dependencia de Fabricante"
-            accent="cyan"
-          >
-            Construido por Chris Lattner (creador de LLVM, Clang y Swift) sobre{" "}
-            <strong className="text-mfqc-cyan">MLIR</strong> para compilar hacia{" "}
-            <strong className="text-white">CPUs x86/ARM, GPUs NVIDIA/AMD, TPUs y ASICs</strong> sin
-            quedar atado al stack propietario de ninguna compañía.
-          </FeatureItem>
-        </div>
+        <SlidePoints
+          items={[
+            {
+              tag: "SIN LOCK-IN",
+              title: "CPUs, GPUs, TPUs y ASICs",
+              body: "Compila directo a x86, ARM, NVIDIA, AMD y nuevos aceleradores desde la misma base de código.",
+              accent: "cyan",
+            },
+            {
+              tag: "CONTROL TOTAL",
+              title: "SIMD y memoria explícita",
+              body: "Vectorización nativa y manejo determinista de memoria sin overhead de runtime.",
+              accent: "yellow",
+            },
+          ]}
+        />
       </SlideSection>
 
-      {/* 2a. CONCEPTO SIMT EN GPU */}
+      {/* 3a. CONCEPTO SIMT EN GPU */}
       <SlideSection
         brand="MFQC // MOJO GPU"
         meta="PARALELISMO SIMT"
         title={
           <>
-            Kernel GPU: <span className="text-mfqc-cyan">Ejecución SIMT</span>
+            Ejecución <span className="text-mfqc-cyan">SIMT</span> en GPU
           </>
         }
-        lead="Miles de hilos ejecutando la misma instrucción sobre distintos datos en paralelo masivo."
+        lead="Miles de hilos ejecutan la misma instrucción sobre distintos elementos al mismo tiempo."
       >
-        <div className="max-w-[1100px]">
-          <FeatureItem
-            tag="SIMT EXECUTION"
-            title="De Bucle Secuencial a Malla de Hilos"
-            accent="cyan"
-          >
-            En lugar de iterar secuencialmente con un <code>for</code>, cada hilo de la GPU calcula
-            su identificador único (<code>tid</code>) a partir de bloques y dimensiones, sumando un
-            elemento del vector simultáneamente y compilando directo a PTX/AMDGPU vía MLIR.
-          </FeatureItem>
-        </div>
+        <SlidePoints
+          items={[
+            {
+              tag: "SIN BUCLES SECUENCIALES",
+              title: "Malla de hilos (tid)",
+              body: "En vez de un bucle for, cada hilo calcula su índice único a partir de bloque y dimensión.",
+              accent: "cyan",
+            },
+            {
+              tag: "DIRECTO AL HARDWARE",
+              title: "PTX y AMDGPU vía MLIR",
+              body: "Cada hilo procesa un elemento en paralelo y el compilador genera código máquina GPU directo.",
+              accent: "yellow",
+            },
+          ]}
+        />
       </SlideSection>
 
-      {/* 2b. KERNEL EN CÓDIGO VIVO */}
+      {/* 3b. KERNEL EN CÓDIGO VIVO */}
       <SlideSection
         brand="MFQC // MOJO GPU"
-        meta="CÓDIGO: VECADD_KERNEL.MOJO"
+        meta="VECADD_KERNEL.MOJO"
         title={
           <>
             Kernel en <span className="text-mfqc-yellow">Código Vivo 🔥</span>
           </>
         }
-        lead="Sintaxis pura, limpia y directa compilada a código máquina GPU sin overhead de runtime."
+        lead="Sintaxis limpia compilada directo a instrucciones de GPU sin overhead."
       >
-        <div className="w-full max-w-[1100px]">
+        <div className="w-full max-w-[1160px]">
           <MojoCodeBox
             header="vecadd_kernel.mojo — GPU Vector Addition"
             code={VECADD_MOJO}
@@ -107,46 +172,49 @@ export function NextStepsMojo() {
         </div>
       </SlideSection>
 
-      {/* 3a. STATEMENT: LECTURES PIONERAS */}
+      {/* 4a. STATEMENT: LECTURES PIONERAS */}
       <StatementSlide
         brand="MFQC // LECTURES"
-        meta="LECTURES PIONERAS POR MFQC"
+        meta="PUENTE AL SEMILLERO"
         tag="PIONEROS EN LA UNIVERSIDAD"
         statement={
           <>
-            MFQC dictará en la universidad{" "}
-            <span className="text-mfqc-yellow">lectures abiertas de Mojo 🔥</span>:
-            <span className="mt-1.5 block">
-              cómputo heterogéneo antes de que llegue a los pénsums estándar.
-            </span>
+            En MFQC dictaremos{" "}
+            <span className="text-mfqc-yellow">lectures abiertas de Mojo 🔥</span> antes de que
+            llegue a los cursos estándar.
           </>
         }
-        detail="Mientras los cursos estándar enseñan herramientas de hace décadas, en el semillero aprenderás directamente el lenguaje que está reescribiendo los kernels de IA y computación masiva en la industria."
+        detail="Mientras el currículo tradicional cubre herramientas de hace décadas, aquí aprenderás el lenguaje que está reescribiendo kernels de IA y HPC."
         accent="yellow"
       />
 
-      {/* 3b. HANDS-ON ABIERTO */}
+      {/* 4b. HANDS-ON ABIERTO */}
       <SlideSection
         brand="MFQC // LECTURES"
-        meta="TALLERES HANDS-ON ABIERTOS"
+        meta="TALLERES PRÁCTICOS"
         title={
           <>
-            Talleres Hands-on: <span className="text-mfqc-cyan">De Cero a Kernels</span>
+            Talleres Hands-On: <span className="text-mfqc-cyan">De Cero a Kernels</span>
           </>
         }
-        lead="Aprender haciendo: sesiones prácticas guiadas por los integrantes del semillero."
+        lead="Sesiones prácticas abiertas a la comunidad guiadas por integrantes del semillero."
       >
-        <div className="max-w-[1100px]">
-          <FeatureItem
-            tag="HANDS-ON ABIERTO A LA COMUNIDAD"
-            title="De la Arquitectura al Algoritmo"
-            accent="cyan"
-          >
-            Talleres prácticos abiertos donde pasarás de entender cómo funciona la jerarquía de
-            memoria y los registros SIMD a escribir y optimizar tus propios algoritmos acelerados en{" "}
-            <strong className="text-mfqc-cyan">GPU</strong>.
-          </FeatureItem>
-        </div>
+        <SlidePoints
+          items={[
+            {
+              tag: "01 // FUNDAMENTOS",
+              title: "Memoria y SIMD",
+              body: "Entender cachés, localidad y vectorización con ejemplos medibles desde el primer día.",
+              accent: "yellow",
+            },
+            {
+              tag: "02 // ACELERACIÓN",
+              title: "Tus propios kernels GPU",
+              body: "Escribir, perfilar y optimizar algoritmos paralelos reales corriendo sobre GPUs.",
+              accent: "cyan",
+            },
+          ]}
+        />
       </SlideSection>
     </Slide>
   );

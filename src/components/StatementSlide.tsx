@@ -46,15 +46,15 @@ export function StatementSlide({
           )}
 
           <div
-            className={`inky-statement border-l-4 bg-white/[0.025] py-3 pr-3 pl-3.5 @min-[768px]/deck:border-l-8 @min-[768px]/deck:bg-transparent @min-[768px]/deck:py-0 @min-[768px]/deck:pr-0 @min-[768px]/deck:pl-8 ${borderColor}`}
+            className={`inky-statement max-w-[1320px] border-l-4 bg-white/[0.025] py-3 pr-3 pl-3.5 @min-[768px]/deck:border-l-8 @min-[768px]/deck:bg-transparent @min-[768px]/deck:py-0 @min-[768px]/deck:pr-0 @min-[768px]/deck:pl-8 ${borderColor}`}
           >
-            <p className="font-display text-[17px]! leading-[1.3]! font-extrabold text-white @min-[640px]/deck:text-[20px]! @min-[768px]/deck:text-[42px]! @min-[768px]/deck:leading-[1.18]!">
+            <p className="font-sans text-[20px]! leading-[1.24]! font-bold tracking-[-0.02em] text-white @min-[640px]/deck:text-[24px]! @min-[768px]/deck:text-[48px]! @min-[768px]/deck:leading-[1.16]!">
               {statement}
             </p>
           </div>
 
           {detail && (
-            <p className="inky-lead max-w-[1180px] font-sans text-[13px]! leading-[1.45]! text-mfqc-gray @min-[768px]/deck:text-[22px]! @min-[768px]/deck:leading-[1.5]!">
+            <p className="inky-lead max-w-[1260px] font-sans text-[13.5px]! leading-[1.45]! text-mfqc-gray @min-[768px]/deck:text-[24px]! @min-[768px]/deck:leading-[1.48]!">
               {detail}
             </p>
           )}
