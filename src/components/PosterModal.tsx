@@ -3,7 +3,6 @@ import { PrintPosterButton } from "./PrintPosterButton";
 import { OnboardingQR } from "./OnboardingQR";
 import { PosterBrand } from "./PosterBrand";
 import { MFQC_CONFIG, MFQC_COPY } from "../config";
-import { OfflineStatus } from "./OfflineStatus";
 
 export interface PosterModalProps {
   onClose: () => void;
@@ -22,7 +21,6 @@ export function PosterModal({ onClose }: PosterModalProps) {
         >
           ✕ Volver a Slides
         </button>
-        <OfflineStatus />
       </div>
 
       <div className="box-border w-full max-w-[720px] border-4 border-mfqc-yellow bg-mfqc-card px-5 py-7 shadow-[8px_8px_0px_#00f5d4] sm:px-10 sm:py-12 sm:shadow-[14px_14px_0px_#00f5d4] print:m-auto print:max-w-[650px] print:border-4 print:border-mfqc-yellow print:bg-mfqc-card print:px-8 print:py-10 print:shadow-none">

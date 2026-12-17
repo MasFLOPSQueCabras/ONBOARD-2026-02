@@ -9,6 +9,12 @@ bun run email:dev    # Live preview at http://localhost:3000
 bun run email:build  # Export emails/dist/invitation.html and invitation.txt
 ```
 
+You can override defaults per export without editing `src/config.ts`:
+
+```bash
+bun run email:build -- --name "Carlos" --date "15 feb 2027" --time "4:00 PM (COT)" --location "ML-510"
+```
+
 ## 2. Customize Event Details
 
 Update `INVITATION_DEFAULTS` in [src/config.ts](../src/config.ts) (shared across preview and export) before running `bun run email:build`:

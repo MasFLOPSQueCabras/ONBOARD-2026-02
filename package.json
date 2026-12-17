@@ -13,8 +13,7 @@
     "preview": "vp preview",
     "email:dev": "email dev --dir emails --port 3000",
     "email:build": "bun run scripts/render-email.ts",
-    "test:e2e": "bun run build && playwright test",
-    "preinstall": "bun run scripts/verify-bun.ts"
+    "test:e2e": "bun run build && playwright test"
   },
   "dependencies": {
     "@fontsource/jetbrains-mono": "^5.3.1",
@@ -57,7 +56,7 @@
   "packageManager": "bun@1.4.5",
   "intent": {
     "skills": [
-      "*"
+      "@tanstack/charts"
     ]
   }
 }

@@ -3,7 +3,6 @@ import { PrintPosterButton } from "../components/PrintPosterButton";
 import { useState } from "react";
 import { PortraitPoster } from "./PortraitPoster";
 import { LandscapePoster } from "./LandscapePoster";
-import { OfflineStatus } from "../components/OfflineStatus";
 
 export function PosterApp() {
   const [layout, setLayout] = useState<"portrait" | "landscape">(() => {
@@ -68,7 +67,6 @@ export function PosterApp() {
             ← Volver a Slides
           </a>
         </div>
-        <OfflineStatus />
       </header>
 
       {/* Main Canvas Area */}

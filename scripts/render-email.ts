@@ -1,23 +1,48 @@
 import { writeFileSync, mkdirSync } from "node:fs";
-import { resolve, dirname } from "node:path";
-import { render } from "react-email";
+import { resolve } from "node:path";
+import { parseArgs } from "node:util";
+import { render, toPlainText } from "react-email";
 import { INVITATION_DEFAULTS } from "../src/config.ts";
 import MfqcInvitation from "../emails/MfqcInvitation.tsx";
 
+const { values } = parseArgs({
+  options: {
+    name: { type: "string" },
+    date: { type: "string" },
+    time: { type: "string" },
+    location: { type: "string" },
+  },
+});
+
 async function main() {
+  const props = {
+    ...INVITATION_DEFAULTS,
+    recipientName: values.name ?? "{{nombre}}",
+    ...(values.date ? { eventDate: values.date } : {}),
+    ...(values.time ? { eventTime: values.time } : {}),
+    ...(values.location ? { eventLocation: values.location } : {}),
+  };
+
   console.log("Rendering MfqcInvitation to HTML...");
 
-  const invitation = MfqcInvitation({
-    ...INVITATION_DEFAULTS,
-    recipientName: "{{nombre}}",
-  });
-  const html = await render(invitation, { pretty: true });
-  const plainText = await render(invitation, { plainText: true });
+  const html = await render(MfqcInvitation(props), { pretty: true });
+  for (const [field, expected] of [
+    ["recipientName", props.recipientName],
+    ["presentationUrl", props.presentationUrl],
+    ["posterUrl", props.posterUrl],
+  ] as const) {
+    if (!html.includes(expected)) {
+      throw new Error(`Rendered email HTML is missing expected ${field}: ${expected}`);
+    }
+  }
 
-  const outHtmlPath = resolve(process.cwd(), "emails/dist/invitation.html");
-  const outTxtPath = resolve(process.cwd(), "emails/dist/invitation.txt");
+  const plainText = toPlainText(html);
 
-  mkdirSync(dirname(outHtmlPath), { recursive: true });
+  const outDir = resolve(import.meta.dirname, "../emails/dist");
+  const outHtmlPath = resolve(outDir, "invitation.html");
+  const outTxtPath = resolve(outDir, "invitation.txt");
+
+  mkdirSync(outDir, { recursive: true });
   writeFileSync(outHtmlPath, html, "utf-8");
   writeFileSync(outTxtPath, plainText, "utf-8");
 

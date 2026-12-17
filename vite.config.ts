@@ -27,7 +27,7 @@ export default defineConfig({
   ]),
   base: process.env.NODE_ENV === "production" ? "/ONBOARD-2026-02/" : "/",
   fmt: {
-    ignorePatterns: ["dist/**"],
+    ignorePatterns: ["dist/**", ".agents/skills/react-email/**"],
   },
   lint: {
     ignorePatterns: ["dist/**"],

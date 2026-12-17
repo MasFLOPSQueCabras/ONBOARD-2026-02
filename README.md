@@ -9,10 +9,10 @@ Onboarding presentation, printable posters, and email invitations for **Más FLO
 ## Commands
 
 ```bash
-bun install          # Install locked dependencies
-bun run dev          # Start dev server (vp dev)
-bun run build        # Build production bundle (vp build)
-bun run preview      # Preview production build & Service Worker locally
+bun install
+bun run dev
+bun run build
+bun run preview
 bun run check        # Format, lint & type-check (vp check)
 bun run check:unused # Detect unused files, exports & deps (Knip)
 bun run email:dev    # Preview React Email templates (localhost:3000)
@@ -22,16 +22,15 @@ bun run test:e2e     # Build and run Playwright Chromium suite
 
 First-time browser setup for E2E tests: `bunx --no-install playwright install chromium`.
 
-## Key Files
+## Structure
 
-- `src/config.ts` — public URLs, contact info, shared poster/email copy, and `INVITATION_DEFAULTS`.
-- `src/data/hardware.ts` — verified hardware specs, sources, and `DSX_POD_SPECS`.
-- `src/slides/` — 103 Reveal.js slides (`440px` mobile canvas / `1600×900` desktop & PDF).
-- `src/posters/` — standalone Portrait & Landscape printable posters.
+- `src/config.ts` — URLs, contact info, and shared copy.
+- `src/data/hardware.ts` — hardware specs and sources.
+- `src/slides/` — Reveal.js presentation slides.
+- `src/posters/` — printable Portrait & Landscape posters.
 - `emails/MfqcInvitation.tsx` — React Email invitation template.
 
-## Offline & Print
+## Export & Offline
 
-- **Opening order:** `title → navigation guide → QR (connect) → sections` (`↑/↓` within a section, `←/→` between sections, `Esc` for overview).
-- **Export URLs:** `/?print-pdf` (103-page deck PDF), `/posters/` (Portrait), `/posters/?layout=landscape` (Landscape), and `?poster` / `#poster` (inline preview).
-- **Offline mode:** the first visit caches all slides, posters, images, and bundled `.woff2` fonts via Service Worker. Updates activate on the next reload without interrupting open tabs.
+- **PDF / Posters:** `/?print-pdf`, `/posters/`, `/posters/?layout=landscape`, or `?poster`.
+- **Offline:** assets are cached automatically via Service Worker and update silently on reload.

@@ -1,36 +1,31 @@
 type OfflineState = "disabled" | "downloading" | "ready" | "update-ready" | "error";
 
+const UPDATE_CHECK_INTERVAL_MS = 60_000;
+
 let state: OfflineState = "disabled";
-const listeners = new Set<() => void>();
+const watchedWorkers = new WeakSet<ServiceWorker>();
 
-export function getOfflineSnapshot() {
-  return state;
-}
-
-export function subscribeOffline(listener: () => void) {
-  listeners.add(listener);
-  return () => listeners.delete(listener);
-}
-
-function publish(next: OfflineState) {
+function setState(next: OfflineState) {
   if (state === next) return;
   state = next;
-  listeners.forEach((listener) => listener());
+  document.documentElement.dataset.offlineState = next;
 }
 
 function observe(registration: ServiceWorkerRegistration) {
-  function refresh() {
+  const refresh = () => {
     if (registration.active?.state === "activated") {
-      publish(registration.waiting ? "update-ready" : "ready");
+      setState(registration.waiting ? "update-ready" : "ready");
     }
-  }
+  };
 
-  function watch(worker: ServiceWorker | null) {
-    worker?.addEventListener("statechange", () => {
-      if (worker.state === "redundant" && !registration.active) publish("error");
+  const watch = (worker: ServiceWorker | null) => {
+    if (!worker || watchedWorkers.has(worker)) return;
+    watchedWorkers.add(worker);
+    worker.addEventListener("statechange", () => {
+      if (worker.state === "redundant" && !registration.active) setState("error");
       else refresh();
     });
-  }
+  };
 
   registration.addEventListener("updatefound", () => watch(registration.installing));
   watch(registration.installing);
@@ -43,43 +38,64 @@ function activateOnReload(worker: ServiceWorker | null) {
   const [navigation] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
   if (!worker || navigation?.type !== "reload") return;
 
-  navigator.serviceWorker.addEventListener("controllerchange", () => window.location.reload(), {
-    once: true,
-  });
+  let reloading = false;
+  navigator.serviceWorker.addEventListener(
+    "controllerchange",
+    () => {
+      if (reloading) return;
+      reloading = true;
+      window.location.reload();
+    },
+    { once: true },
+  );
   worker.postMessage({ type: "SKIP_WAITING" });
 }
 
 export function startOffline() {
   if (!import.meta.env.PROD || state !== "disabled") return;
   if (!window.isSecureContext || !("serviceWorker" in navigator)) {
-    publish("error");
+    setState("error");
     return;
   }
 
   let registration: ServiceWorkerRegistration | undefined;
+  let lastUpdateCheck = 0;
+
   async function register() {
     // A failed first install is discarded by the browser. Reconnecting starts a fresh install.
     if (state === "downloading") return;
-    publish("downloading");
+    setState("downloading");
     try {
       registration = await navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`, {
         updateViaCache: "none",
       });
+      lastUpdateCheck = Date.now();
       observe(registration);
       activateOnReload(registration.waiting);
     } catch {
-      publish("error");
+      setState("error");
     }
   }
 
-  window.addEventListener("online", () => {
-    if (registration?.active) {
-      void registration.update().catch(() => {
-        // The active release remains available if the update check fails.
-      });
-    } else {
-      void register();
+  function checkForUpdate(force = false) {
+    if (!registration?.active) {
+      if (force) void register();
+      return;
+    }
+    const now = Date.now();
+    if (!force && now - lastUpdateCheck < UPDATE_CHECK_INTERVAL_MS) return;
+    lastUpdateCheck = now;
+    void registration.update().catch(() => {
+      // The active release remains available if the update check fails.
+    });
+  }
+
+  window.addEventListener("online", () => checkForUpdate(true));
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && navigator.onLine) {
+      checkForUpdate(false);
     }
   });
+
   void register();
 }

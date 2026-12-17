@@ -137,7 +137,8 @@ test("interrupted caching never reports ready and retries after reconnecting", a
 }) => {
   release.unavailableFileSuffix = ".woff2";
   await page.goto(release.url);
-  await expect(page.locator('[data-offline-state="error"]')).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("data-offline-state", "error");
+  await expect(page.locator('[role="status"]')).toHaveCount(0);
   expect(await page.evaluate(() => navigator.serviceWorker.controller)).toBeNull();
   await context.setOffline(true);
   delete release.unavailableFileSuffix;
@@ -155,7 +156,8 @@ test("unavailable service worker storage leaves the presentation usable", async 
     };
   });
   await page.goto(release.url);
-  await expect(page.locator('[data-offline-state="error"]')).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("data-offline-state", "error");
+  await expect(page.locator('[role="status"]')).toHaveCount(0);
   await page.waitForFunction(() => window.RevealDeck?.isReady());
   await page.keyboard.press("ArrowRight");
   await expect(page.locator("#navigation")).toHaveClass(/present/);
@@ -188,7 +190,8 @@ test("a prepared update activates on browser Reload, preserves position and leav
   other.on("load", () => otherLoads++);
   release.version = 2;
   await page.evaluate(async () => (await navigator.serviceWorker.getRegistration())!.update());
-  await expect(page.locator('[data-offline-state="update-ready"]')).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("data-offline-state", "update-ready");
+  await expect(page.locator('[role="status"]')).toHaveCount(0);
   await expect(page.locator('meta[name="test-release"]')).toHaveAttribute("content", "1");
   let loads = 0;
   page.on("load", () => loads++);

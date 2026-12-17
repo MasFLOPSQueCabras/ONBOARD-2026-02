@@ -15,7 +15,6 @@ import { Roadmap2027 } from "./slides/Roadmap2027";
 import { Skillset } from "./slides/Skillset";
 import { JoinAndFeedback } from "./slides/JoinAndFeedback";
 import { PosterModal } from "./components/PosterModal";
-import { OfflineStatus } from "./components/OfflineStatus";
 import { DeckViewportContext } from "./core/DeckViewportContext";
 import { useRevealViewport } from "./core/useRevealViewport";
 import "reveal.js/reveal.css";
@@ -71,7 +70,6 @@ export function Presentation() {
       <Deck config={deckConfig} initialSlide={returnSlide}>
         {slides}
       </Deck>
-      <OfflineStatus floating />
     </DeckViewportContext>
   );
 }
