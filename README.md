@@ -9,7 +9,7 @@ Onboarding presentation, printable posters, and email invitations for **Más FLO
 ## Commands
 
 ```bash
-bun install          # Install locked dependencies (requires Bun 1.4.5 + Node 24)
+bun install          # Install locked dependencies
 bun run dev          # Start dev server (vp dev)
 bun run build        # Build production bundle (vp build)
 bun run preview      # Preview production build & Service Worker locally

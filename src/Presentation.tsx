@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { Deck } from "./components/RevealDeck";
 import { Connect } from "./slides/Connect";
 import { NavigationGuide } from "./slides/NavigationGuide";
@@ -35,19 +35,15 @@ export function Presentation() {
 
   const deckConfig = useMemo(() => createDeckConfig(viewport), [viewport]);
 
-  const openPoster = () => {
+  const openPoster = useCallback(() => {
     const indices = window.RevealDeck?.getIndices();
     if (indices) setReturnSlide({ h: indices.h, v: indices.v, f: indices.f });
     setShowPoster(true);
-  };
+  }, []);
 
-  if (showPoster) {
-    return <PosterModal onClose={() => setShowPoster(false)} />;
-  }
-
-  return (
-    <DeckViewportContext value={viewport}>
-      <Deck config={deckConfig} initialSlide={returnSlide}>
+  const slides = useMemo(
+    () => (
+      <>
         <Title />
         <NavigationGuide />
         <Connect onOpenPoster={openPoster} />
@@ -61,6 +57,19 @@ export function Presentation() {
         <Roadmap2027 />
         <Skillset />
         <JoinAndFeedback />
+      </>
+    ),
+    [openPoster],
+  );
+
+  if (showPoster) {
+    return <PosterModal onClose={() => setShowPoster(false)} />;
+  }
+
+  return (
+    <DeckViewportContext value={viewport}>
+      <Deck config={deckConfig} initialSlide={returnSlide}>
+        {slides}
       </Deck>
       <OfflineStatus floating />
     </DeckViewportContext>

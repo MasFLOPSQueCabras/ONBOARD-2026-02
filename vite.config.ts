@@ -49,8 +49,8 @@ export default defineConfig({
     },
     rolldownOptions: {
       input: {
-        main: resolve(__dirname, "index.html"),
-        posters: resolve(__dirname, "posters/index.html"),
+        main: resolve(import.meta.dirname, "index.html"),
+        posters: resolve(import.meta.dirname, "posters/index.html"),
       },
       output: {
         manualChunks(id) {
@@ -59,6 +59,9 @@ export default defineConfig({
           }
           if (id.includes("node_modules/react") || id.includes("node_modules/scheduler")) {
             return "react";
+          }
+          if (id.includes("node_modules/@tanstack/") || id.includes("node_modules/d3-")) {
+            return "charts";
           }
         },
       },

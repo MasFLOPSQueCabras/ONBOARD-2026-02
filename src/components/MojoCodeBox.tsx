@@ -3,13 +3,14 @@ import { useMemo, type ReactNode } from "react";
 export interface MojoCodeBoxProps {
   header?: string;
   code: string;
-  highlightLines?: number[];
+  highlightLines?: readonly number[];
   footer?: string;
 }
 
-const TOKEN_SOURCE =
-  /(@[a-zA-Z_]\w*)|(\b(?:fn|def|var|let|alias|struct|trait|return|if|elif|else|for|in|while|borrowed|inout|owned|raises|from|import)\b)|(\b(?:Int|UInt|Float32|Float64|Bool|String|DType|UnsafePointer|DTypePointer|SIMD|Scalar|LayoutTensor)\b)|(\b\d+(?:\.\d+)?\b)|("[^"]*")|(\b[a-zA-Z_]\w*(?=[([]))|([->:]+|[()[\]{},=+\-*/])/
-    .source;
+const TOKEN_REGEX =
+  /(@[a-zA-Z_]\w*)|(\b(?:fn|def|var|let|alias|struct|trait|return|if|elif|else|for|in|while|borrowed|inout|owned|raises|from|import)\b)|(\b(?:Int|UInt|Float32|Float64|Bool|String|DType|UnsafePointer|DTypePointer|SIMD|Scalar|LayoutTensor)\b)|(\b\d+(?:\.\d+)?\b)|("[^"]*")|(\b[a-zA-Z_]\w*(?=[([]))|([->:]+|[()[\]{},=+\-*/])/g;
+
+const EMPTY_HIGHLIGHT_LINES: readonly number[] = [];
 
 function highlightMojoLine(line: string): ReactNode {
   if (!line) return " ";
@@ -27,12 +28,12 @@ function highlightMojoLine(line: string): ReactNode {
     );
   }
 
-  const tokenRegex = new RegExp(TOKEN_SOURCE, "g");
+  TOKEN_REGEX.lastIndex = 0;
   const elements: ReactNode[] = [];
   let lastIndex = 0;
   let match: RegExpExecArray | null;
 
-  while ((match = tokenRegex.exec(line)) !== null) {
+  while ((match = TOKEN_REGEX.exec(line)) !== null) {
     const matchStart = match.index;
     if (matchStart > lastIndex) {
       elements.push(line.slice(lastIndex, matchStart));
@@ -94,7 +95,12 @@ function highlightMojoLine(line: string): ReactNode {
   return elements;
 }
 
-export function MojoCodeBox({ header, code, highlightLines = [], footer }: MojoCodeBoxProps) {
+export function MojoCodeBox({
+  header,
+  code,
+  highlightLines = EMPTY_HIGHLIGHT_LINES,
+  footer,
+}: MojoCodeBoxProps) {
   const renderedLines = useMemo(() => {
     const highlightSet = new Set(highlightLines);
     return code
