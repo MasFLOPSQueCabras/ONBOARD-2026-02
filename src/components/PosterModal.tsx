@@ -2,7 +2,7 @@ import { PosterPrintStyles } from "./PosterPrintStyles";
 import { PrintPosterButton } from "./PrintPosterButton";
 import { OnboardingQR } from "./OnboardingQR";
 import { PosterBrand } from "./PosterBrand";
-import { MFQC_CONFIG } from "../config";
+import { MFQC_CONFIG, MFQC_COPY } from "../config";
 import { OfflineStatus } from "./OfflineStatus";
 
 export interface PosterModalProps {
@@ -11,7 +11,7 @@ export interface PosterModalProps {
 
 export function PosterModal({ onClose }: PosterModalProps) {
   return (
-    <div className="poster-preview box-border flex min-h-screen w-screen flex-col items-center justify-center bg-mfqc-black p-4 text-center font-sans text-white sm:p-8 print:min-h-screen print:h-full print:w-full print:bg-mfqc-black print:p-0">
+    <div className="poster-preview box-border flex min-h-screen w-screen flex-col items-center justify-center bg-mfqc-black p-4 text-center font-sans text-white sm:p-8 print:h-full print:min-h-screen print:w-full print:bg-mfqc-black print:p-0">
       <PosterPrintStyles />
       <div className="z-10 mb-4 flex w-full max-w-[720px] flex-wrap items-center justify-end gap-2.5 sm:gap-3 print:hidden">
         <PrintPosterButton className="cursor-pointer border-none bg-mfqc-yellow px-3 py-2 font-mono text-xs font-extrabold text-mfqc-black shadow-[3px_3px_0px_#00f5d4] hover:brightness-105 sm:px-4.5 sm:py-2.5 sm:text-sm" />
@@ -27,7 +27,7 @@ export function PosterModal({ onClose }: PosterModalProps) {
 
       <div className="box-border w-full max-w-[720px] border-4 border-mfqc-yellow bg-mfqc-card px-5 py-7 shadow-[8px_8px_0px_#00f5d4] sm:px-10 sm:py-12 sm:shadow-[14px_14px_0px_#00f5d4] print:m-auto print:max-w-[650px] print:border-4 print:border-mfqc-yellow print:bg-mfqc-card print:px-8 print:py-10 print:shadow-none">
         <div className="mb-3 font-mono text-xs font-extrabold tracking-[0.18em] text-mfqc-cyan sm:mb-4 sm:text-base print:mb-3 print:text-sm">
-          STUDENT SUPERCOMPUTING &amp; HPC • UNIANDES
+          STUDENT SUPERCOMPUTING &amp; HPC • UNIANDES • {MFQC_COPY.season}
         </div>
 
         <h1 className="m-0 mb-4 font-display text-[clamp(1.25rem,6vw,1.875rem)] leading-[1.25] font-extrabold text-white sm:text-[3.2rem] sm:leading-[1.2] print:mb-3 print:text-[2.85rem] print:leading-[1.2]">
@@ -38,9 +38,9 @@ export function PosterModal({ onClose }: PosterModalProps) {
         </h1>
 
         <p className="m-0 mb-6 text-sm leading-relaxed text-mfqc-gray sm:mb-8 sm:text-xl print:mb-6 print:text-base">
-          Infra-DevOps • GPUs &amp; Mojo 🔥 • Cómputo Científico • Profilers &amp; eBPF
+          {MFQC_COPY.pillarsLine}
           <br />
-          <strong className="text-white">Rumbo a SuperComputing, CARLA y ASC 2027</strong>
+          <strong className="text-white">{MFQC_COPY.roadmapLine}</strong>
         </p>
 
         <div className="flex flex-col items-center">
@@ -52,7 +52,7 @@ export function PosterModal({ onClose }: PosterModalProps) {
           </div>
 
           <div className="mt-5 block w-full font-mono text-sm font-extrabold tracking-[0.1em] text-mfqc-yellow sm:mt-7 sm:text-xl print:mt-4 print:text-base">
-            ESCANEA PARA UNIRTE AL GRUPO
+            ESCANEA PARA EXPLORAR Y UNIRTE
           </div>
           <div className="mt-2 block w-full font-mono text-xs text-mfqc-gray sm:text-base print:mt-1 print:text-xs">
             {MFQC_CONFIG.contactEmail}

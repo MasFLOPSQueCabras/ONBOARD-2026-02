@@ -1,106 +1,43 @@
-# Rich Email Invitation Guide — Más FLOPS que Cabras 🐐
+# Email Invitation Guide — Más FLOPS que Cabras 🐐
 
-This guide explains how to preview, customize, and send rich HTML email invitations for the **Más FLOPS que Cabras** Supercomputing & HPC onboarding session.
+Preview, customize, and export HTML & plain-text invitations for the **Más FLOPS que Cabras** onboarding session.
 
----
-
-## 1. Quick Commands
+## 1. Commands
 
 ```bash
-# 1. Start live preview server in browser (runs at http://localhost:3000)
-bun run email:dev
-
-# 2. Build / export universal HTML and plain text email files
-bun run email:build
+bun run email:dev    # Live preview at http://localhost:3000
+bun run email:build  # Export emails/dist/invitation.html and invitation.txt
 ```
 
-Exported files will be generated at:
+## 2. Customize Event Details
 
-- `emails/dist/invitation.html`: Universal standalone HTML email (with inlined styles & tables).
-- `emails/dist/invitation.txt`: Plain-text fallback for accessibility.
+Update `INVITATION_DEFAULTS` in [src/config.ts](../src/config.ts) (shared across preview and export) before running `bun run email:build`:
 
----
+| Prop              | Default                                    | Description           |
+| :---------------- | :----------------------------------------- | :-------------------- |
+| `recipientName`   | `"Colega"` / `"{{nombre}}"`                | Recipient name        |
+| `eventDate`       | `"Por confirmar · 2027-1"`                 | Session date          |
+| `eventTime`       | `"Por confirmar (COT)"`                    | Time and timezone     |
+| `eventLocation`   | `"Auditorio Mario Laserna (ML) / Híbrido"` | Room or hybrid link   |
+| `presentationUrl` | `MFQC_CONFIG.onboardingQrUrl`              | Live slides URL       |
+| `posterUrl`       | `MFQC_CONFIG.posterUrl`                    | Printable posters URL |
+| `contactEmail`    | `MFQC_CONFIG.contactEmail`                 | Direct contact email  |
 
-## 2. Customizing Event Information
+## 3. Send
 
-Edit `INVITATION_DEFAULTS` in [src/config.ts](../src/config.ts), or pass props when calling `MfqcInvitation`. The template, development preview, and HTML/text exporter share those defaults. The March 2026 event is historical; update its details before reuse.
+### Option A: Copy & Paste (Gmail / Outlook Web)
 
-| Prop              | Default                                                          | Description                    |
-| :---------------- | :--------------------------------------------------------------- | :----------------------------- |
-| `recipientName`   | `"Colega"` / `"{{nombre}}"`                                      | Recipient student name         |
-| `eventDate`       | `"Jueves 5 de Marzo, 2026"`                                      | Date of the onboarding session |
-| `eventTime`       | `"5:00 PM - 6:30 PM (COT)"`                                      | Time and timezone              |
-| `eventLocation`   | `"Auditorio Mario Laserna (ML) / Híbrido"`                       | Room or virtual link           |
-| `presentationUrl` | `"https://masflopsquecabras.github.io/ONBOARD-2026-02/"`         | Live Reveal.js slides          |
-| `posterUrl`       | `"https://masflopsquecabras.github.io/ONBOARD-2026-02/posters/"` | Printable Tailwind poster      |
-| `contactEmail`    | `"i.bermudezl@uniandes.edu.co"`                                  | Contact email address          |
-
----
-
-## 3. How to Send
-
-### Method A: Direct Copy & Paste (Gmail / Outlook Web — No Code)
-
-1. Open `emails/dist/invitation.html` in your web browser (Chrome, Edge, Firefox, or Safari).
-2. Select everything: `Ctrl + A` (or `Cmd + A` on macOS).
-3. Copy: `Ctrl + C` (or `Cmd + C`).
-4. In Gmail or Outlook Web, click **Compose** / **New Email**.
-5. Click inside the email body and paste: `Ctrl + V` (or `Cmd + V`).
-6. Set the Subject line:
+1. Run `bun run email:build` and open `emails/dist/invitation.html` in your browser.
+2. Press `Ctrl+A` / `Cmd+A`, then `Ctrl+C` / `Cmd+C`.
+3. Paste into a new email in Gmail or Outlook Web.
+4. Suggested subject:
    ```text
-   ¿Interesado en que tu código corra a la velocidad de la luz? Charla de Onboarding Más FLOPS que Cabras 🐐
+   Más FLOPS que Cabras 🐐 — Invitación Onboarding HPC & Lectures de Mojo (Uniandes)
    ```
-7. Send! The browser's clipboard engine transfers all formatted tables, fonts, colors, and button links accurately.
 
----
+### Option B: Programmatic Sending (Resend)
 
-### Method B: Personalized Batch Sending via Google Sheets + Apps Script (Uniandes Students)
-
-For sending invitations to student mailing lists (`@uniandes.edu.co`) without triggering spam filters:
-
-1. Create a Google Sheet with columns:
-   - Column A: `Email` (e.g. `estudiante@uniandes.edu.co`)
-   - Column B: `Nombre` (e.g. `Andrés`)
-2. Go to **Extensions** > **Apps Script**.
-3. Paste the following script:
-
-```javascript
-function sendMfqcInvitations() {
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  const data = sheet.getDataRange().getValues();
-
-  // HTML template fetched or embedded:
-  const htmlTemplate = `PASTE_CONTENTS_OF_emails/dist/invitation.html_HERE`;
-
-  const subject =
-    "¿Interesado en que tu código corra a la velocidad de la luz? Charla de Onboarding Más FLOPS que Cabras 🐐";
-
-  // Skip header row (row 0)
-  for (let i = 1; i < data.length; i++) {
-    const email = data[i][0];
-    const name = data[i][1] || "Colega";
-
-    if (!email) continue;
-
-    const personalizedHtml = htmlTemplate.replace(/\{\{nombre\}\}/g, name);
-
-    GmailApp.sendEmail(email, subject, "Versión de texto plano...", {
-      htmlBody: personalizedHtml,
-      name: "Más FLOPS que Cabras (Uniandes HPC)",
-    });
-
-    Utilities.sleep(500); // 500ms delay to respect quota
-  }
-}
-```
-
----
-
-### Method C: Programmatic Sending with Resend SDK or Nodemailer
-
-#### Using Resend:
-
-```typescript
+```ts
 import { Resend } from "resend";
 import MfqcInvitation from "./emails/MfqcInvitation";
 
@@ -109,19 +46,9 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 await resend.emails.send({
   from: "Más FLOPS que Cabras <onboarding@tu-dominio.com>",
   to: ["estudiante@uniandes.edu.co"],
-  subject:
-    "¿Interesado en que tu código corra a la velocidad de la luz? Charla de Onboarding Más FLOPS que Cabras 🐐",
+  subject: "Más FLOPS que Cabras 🐐 — Invitación Onboarding HPC & Lectures de Mojo (Uniandes)",
   react: MfqcInvitation({ recipientName: "Carlos" }),
 });
 ```
 
----
-
-## 4. Email Client Compatibility
-
-The template was built with **React Email** following bulletproof email standards:
-
-- Table-based nested layouts (compatible with Outlook Desktop 2016-2024 using Word rendering).
-- Fully inlined CSS styles and hex color declarations (`#08080c`, `#12121a`, `#ffe600`, `#00f5d4`).
-- All buttons include `box-border` to prevent padding overflow.
-- Banner image uses a permanent public HTTPS URL on GitHub Pages.
+> For batch sending via Google Sheets + Apps Script, paste the contents of `emails/dist/invitation.html` and replace `{{nombre}}` per row before calling `GmailApp.sendEmail(..., { htmlBody })`.

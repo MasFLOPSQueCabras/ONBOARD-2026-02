@@ -1,4 +1,4 @@
-import { INVITATION_DEFAULTS, MFQC_CONFIG, PRODUCTION_BASE_URL } from "../src/config.ts";
+import { INVITATION_DEFAULTS, MFQC_CONFIG, MFQC_COPY } from "../src/config.ts";
 import {
   Body,
   Column,
@@ -7,7 +7,6 @@ import {
   Heading,
   Hr,
   Html,
-  Img,
   Link,
   pixelBasedPreset,
   Preview,
@@ -27,12 +26,11 @@ export interface MfqcInvitationProps {
   contactEmail?: string;
 }
 
-// Bulletproof font stacks with universal web-safe fallbacks for email clients
 const FONT_DISPLAY =
-  "'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif";
+  "'Syne', 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif";
 const FONT_MONO = "'JetBrains Mono', Consolas, 'SF Mono', Menlo, Monaco, 'Courier New', monospace";
 const FONT_BODY =
-  "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
+  "'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
 
 export default function MfqcInvitation({
   recipientName = "Colega",
@@ -43,180 +41,120 @@ export default function MfqcInvitation({
   posterUrl = INVITATION_DEFAULTS.posterUrl,
   contactEmail = INVITATION_DEFAULTS.contactEmail,
 }: MfqcInvitationProps) {
-  const previewText =
-    "¿Interesado en que tu código corra a la velocidad de la luz? Charla de Onboarding Más FLOPS que Cabras 🐐";
+  const previewText = `${MFQC_COPY.tagline} Onboarding Más FLOPS que Cabras 🐐 (Uniandes)`;
 
   return (
     <Html lang="es" dir="ltr">
-      <Head>
-        <meta name="color-scheme" content="light dark" />
-        <meta name="supported-color-schemes" content="light dark" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700;800&family=Space+Grotesk:wght@700;800&display=swap"
-        />
-        {/* Force Outlook and webmails to preserve text colors and backgrounds */}
-        <style>{`
-          :root {
-            color-scheme: light dark;
-            supported-color-schemes: light dark;
-          }
-          /* Prevent Webmail / Outlook color inversion overrides */
-          .mfqc-text-white { color: #ffffff !important; }
-          .mfqc-text-yellow { color: #ffe600 !important; }
-          .mfqc-text-cyan { color: #00f5d4 !important; }
-          .mfqc-text-gray { color: #cbd5e1 !important; }
-          .mfqc-btn-yellow { background-color: #ffe600 !important; color: #08080c !important; }
-
-          /* Inky Neon Glows for Modern Clients */
-          .mfqc-neon-yellow {
-            color: #ffe600 !important;
-            text-shadow: 0 0 10px rgba(255, 230, 0, 0.55), 0 0 20px rgba(255, 230, 0, 0.25);
-          }
-          .mfqc-neon-cyan {
-            color: #00f5d4 !important;
-            text-shadow: 0 0 10px rgba(0, 245, 212, 0.55), 0 0 20px rgba(0, 245, 212, 0.25);
-          }
-
-          /* Subtle Retro CRT Scanline effect on modern renderers (Apple Mail, Webmail, Thunderbird) */
-          .mfqc-crt-text {
-            -webkit-mask-image: repeating-linear-gradient(
-              to bottom,
-              rgba(0, 0, 0, 1) 0px,
-              rgba(0, 0, 0, 1) 2px,
-              rgba(0, 0, 0, 0.82) 2px,
-              rgba(0, 0, 0, 0.82) 3px
-            );
-            mask-image: repeating-linear-gradient(
-              to bottom,
-              rgba(0, 0, 0, 1) 0px,
-              rgba(0, 0, 0, 1) 2px,
-              rgba(0, 0, 0, 0.82) 2px,
-              rgba(0, 0, 0, 0.82) 3px
-            );
-          }
-
-          /* Neobrutalist Neon Box Shadow for FLOPS Badge & Containers */
-          .mfqc-flops-badge {
-            box-shadow: 4px 4px 0px #00f5d4, 0 0 14px rgba(255, 230, 0, 0.35);
-          }
-          .mfqc-neon-box-cyan {
-            box-shadow: 6px 6px 0px #00f5d4, 0 0 20px rgba(0, 245, 212, 0.15);
-          }
-          .mfqc-neon-box-yellow {
-            box-shadow: 6px 6px 0px #ffe600, 0 0 20px rgba(255, 230, 0, 0.15);
-          }
-        `}</style>
-      </Head>
-
       <Tailwind
         config={{
           presets: [pixelBasedPreset],
           theme: {
             extend: {
               colors: {
-                mfqcBlack: "#08080c",
-                mfqcCard: "#12121a",
+                mfqcBlack: "#000000",
+                mfqcCard: "#08080c",
                 mfqcYellow: "#ffe600",
                 mfqcCyan: "#00f5d4",
-                mfqcGray: "#cbd5e1",
+                mfqcGray: "#d4d4d8",
               },
             },
           },
         }}
       >
+        <Head>
+          <meta name="color-scheme" content="light dark" />
+          <meta name="supported-color-schemes" content="light dark" />
+          <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700;800&family=Space+Grotesk:wght@400;700&family=Syne:wght@800&display=swap"
+          />
+          <style>{`
+            :root {
+              color-scheme: light dark;
+              supported-color-schemes: light dark;
+            }
+            .mfqc-text-white { color: #ffffff !important; }
+            .mfqc-text-yellow { color: #ffe600 !important; }
+            .mfqc-text-cyan { color: #00f5d4 !important; }
+            .mfqc-text-gray { color: #d4d4d8 !important; }
+          `}</style>
+        </Head>
+
         <Body
           style={{
             margin: "0",
             padding: "0",
-            backgroundColor: "#08080c",
+            backgroundColor: "#000000",
             fontFamily: FONT_BODY,
             color: "#ffffff",
           }}
         >
           <Preview>{previewText}</Preview>
 
-          {/* Centered Main Container */}
           <Container
-            className="mfqc-neon-box-yellow"
             style={{
               maxWidth: "600px",
               margin: "24px auto",
-              backgroundColor: "#12121a",
+              backgroundColor: "#08080c",
               border: "4px solid #ffe600",
               boxShadow: "6px 6px 0px #00f5d4",
-              padding: "24px",
+              padding: "28px",
             }}
           >
-            {/* Top Subheader */}
+            {/* Top Bar — matches SlideHeader & Posters */}
             <Section
               style={{
-                borderBottom: "1px solid rgba(255, 255, 255, 0.2)",
-                paddingBottom: "12px",
+                borderBottom: "2px solid rgba(255, 255, 255, 0.2)",
+                paddingBottom: "14px",
               }}
             >
               <Row>
                 <Column>
-                  <Text
-                    className="mfqc-neon-cyan mfqc-crt-text"
+                  <span
                     style={{
-                      margin: "0",
+                      display: "inline-block",
+                      backgroundColor: "#ffe600",
+                      color: "#000000",
+                      padding: "4px 10px",
                       fontFamily: FONT_MONO,
                       fontSize: "11px",
                       fontWeight: 800,
-                      letterSpacing: "2px",
-                      color: "#00f5d4",
+                      letterSpacing: "1px",
                       textTransform: "uppercase",
-                      textShadow: "0 0 8px rgba(0, 245, 212, 0.45)",
+                      boxShadow: "3px 3px 0px #00f5d4",
                     }}
                   >
-                    MFQC // SUPERCOMPUTING • UNIANDES
-                  </Text>
+                    MFQC // SUPERCOMPUTING
+                  </span>
                 </Column>
                 <Column align="right">
                   <Text
-                    className="mfqc-neon-yellow mfqc-crt-text"
+                    className="mfqc-text-cyan"
                     style={{
                       margin: "0",
                       fontFamily: FONT_MONO,
                       fontSize: "11px",
                       fontWeight: 700,
-                      color: "#ffe600",
-                      textShadow: "0 0 8px rgba(255, 230, 0, 0.45)",
+                      letterSpacing: "1px",
+                      color: "#00f5d4",
+                      textTransform: "uppercase",
                     }}
                   >
-                    TEMPORADA 2026-2027
+                    UNIANDES • {MFQC_COPY.season}
                   </Text>
                 </Column>
               </Row>
             </Section>
 
-            {/* Hero Banner Image */}
-            <Section style={{ marginTop: "20px", marginBottom: "20px" }}>
-              <Link href={presentationUrl} target="_blank">
-                <Img
-                  src={`${PRODUCTION_BASE_URL}/og-image.png`}
-                  alt="Más FLOPS que Cabras - Student Supercomputing Onboarding"
-                  width="552"
-                  height="288"
-                  style={{
-                    width: "100%",
-                    display: "block",
-                    border: "2px solid #00f5d4",
-                    boxShadow: "4px 4px 0px #ffe600",
-                  }}
-                />
-              </Link>
-            </Section>
-
-            {/* Main Greeting & Headline */}
-            <Section style={{ marginTop: "16px", marginBottom: "16px" }}>
+            {/* Greeting & Hero Title (single occurrence, Syne 800) */}
+            <Section style={{ marginTop: "24px", marginBottom: "20px" }}>
               <Text
+                className="mfqc-text-gray"
                 style={{
-                  margin: "0 0 8px 0",
+                  margin: "0 0 12px 0",
                   fontFamily: FONT_MONO,
-                  fontSize: "14px",
-                  color: "#cbd5e1",
+                  fontSize: "13px",
+                  color: "#d4d4d8",
                 }}
               >
                 Hola, <strong style={{ color: "#ffffff", fontWeight: 800 }}>{recipientName}</strong>
@@ -224,240 +162,176 @@ export default function MfqcInvitation({
 
               <Heading
                 as="h1"
+                className="mfqc-text-white"
                 style={{
                   margin: "0",
                   fontFamily: FONT_DISPLAY,
                   fontSize: "30px",
                   fontWeight: 800,
-                  lineHeight: "1.25",
+                  lineHeight: "1.22",
+                  letterSpacing: "-0.03em",
                   color: "#ffffff",
                 }}
               >
                 Más{" "}
                 <span
-                  className="mfqc-flops-badge mfqc-crt-text"
                   style={{
                     backgroundColor: "#ffe600",
-                    color: "#08080c",
-                    padding: "2px 8px",
-                    fontWeight: 900,
+                    color: "#000000",
+                    padding: "2px 10px",
+                    fontWeight: 800,
                     boxShadow: "4px 4px 0px #00f5d4",
                     display: "inline-block",
-                    position: "relative",
-                    zIndex: 0,
                   }}
                 >
                   FLOPS
                 </span>{" "}
-                <span style={{ position: "relative", zIndex: 10 }}>que Cabras 🐐</span>
+                que Cabras 🐐
               </Heading>
 
               <Text
+                className="mfqc-text-gray"
                 style={{
-                  marginTop: "12px",
+                  marginTop: "16px",
                   marginBottom: "0",
                   fontSize: "15px",
                   lineHeight: "1.6",
-                  color: "#cbd5e1",
+                  color: "#d4d4d8",
                   fontFamily: FONT_BODY,
                 }}
               >
-                Para los interesados en que su código corra a la{" "}
-                <strong
-                  className="mfqc-neon-yellow mfqc-crt-text"
-                  style={{
-                    color: "#ffe600",
-                    fontWeight: 800,
-                    textShadow: "0 0 8px rgba(255, 230, 0, 0.45)",
-                  }}
-                >
-                  velocidad de la luz ⚡
-                </strong>
-                . Te invitamos a la sesión de inducción del grupo de supercómputo y HPC de la
+                <strong className="mfqc-text-yellow" style={{ color: "#ffe600", fontWeight: 700 }}>
+                  {MFQC_COPY.tagline}
+                </strong>{" "}
+                Te invitamos a la sesión de onboarding del semillero de supercómputo y HPC de la
                 Universidad de los Andes.
               </Text>
             </Section>
 
-            {/* Pillar Topics / What we do */}
+            {/* Pillars */}
             <Section
-              style={{
-                marginTop: "16px",
-                marginBottom: "16px",
-                borderLeft: "4px solid #00f5d4",
-                backgroundColor: "rgba(255, 255, 255, 0.05)",
-                padding: "16px",
-              }}
-            >
-              <Text
-                style={{
-                  margin: "0",
-                  fontFamily: FONT_MONO,
-                  fontSize: "12px",
-                  fontWeight: 800,
-                  color: "#00f5d4",
-                  textTransform: "uppercase",
-                  letterSpacing: "1px",
-                }}
-              >
-                ¿QUÉ APRENDERÁS Y TRABAJARÁS CON NOSOTROS?
-              </Text>
-              <Text
-                style={{
-                  marginTop: "8px",
-                  marginBottom: "0",
-                  fontSize: "13px",
-                  lineHeight: "1.7",
-                  color: "#f1f5f9",
-                  fontFamily: FONT_BODY,
-                }}
-              >
-                •{" "}
-                <strong style={{ color: "#ffffff" }}>
-                  Arquitectura de Clústeres &amp; Infra-DevOps:
-                </strong>{" "}
-                Redes InfiniBand / RDMA, DPUs y almacenamiento paralelo.
-                <br />• <strong style={{ color: "#ffffff" }}>GPUs &amp; Aceleradores:</strong>{" "}
-                Optimización de kernels CUDA, Mojo 🔥 y modelos de alto rendimiento.
-                <br />• <strong style={{ color: "#ffffff" }}>Cómputo Científico:</strong> Simulación
-                molecular, astrofísica y modelado climático.
-                <br />•{" "}
-                <strong style={{ color: "#ffffff" }}>
-                  Rumbo al Student Cluster Competition:
-                </strong>{" "}
-                Representando a Uniandes en SC27, CARLA y ASC.
-              </Text>
-            </Section>
-
-            {/* Event Details Card */}
-            <Section
-              className="mfqc-neon-box-yellow"
               style={{
                 marginTop: "20px",
                 marginBottom: "20px",
+                borderLeft: "4px solid #00f5d4",
+                backgroundColor: "#101018",
+                padding: "16px 18px",
+              }}
+            >
+              <Text
+                className="mfqc-text-cyan"
+                style={{
+                  margin: "0",
+                  fontFamily: FONT_MONO,
+                  fontSize: "11px",
+                  fontWeight: 800,
+                  color: "#00f5d4",
+                  textTransform: "uppercase",
+                  letterSpacing: "1.2px",
+                }}
+              >
+                ¿QUÉ APRENDERÁS EN EL SEMILLERO?
+              </Text>
+              <Text
+                style={{
+                  marginTop: "10px",
+                  marginBottom: "0",
+                  fontSize: "14px",
+                  lineHeight: "1.7",
+                  color: "#f4f4f5",
+                  fontFamily: FONT_BODY,
+                }}
+              >
+                • <strong style={{ color: "#ffffff" }}>Infra-DevOps &amp; Redes:</strong> Linux
+                bare-metal, BMC, InfiniBand/RDMA y Slurm.
+                <br />•{" "}
+                <strong style={{ color: "#ffffff" }}>GPUs, Aceleradores &amp; Mojo 🔥:</strong>{" "}
+                kernels paralelos, hardware heterogéneo y{" "}
+                <strong style={{ color: "#ffe600" }}>lectures abiertas de Mojo</strong>.
+                <br />• <strong style={{ color: "#ffffff" }}>
+                  Profiling &amp; Bajo Nivel:
+                </strong>{" "}
+                perf, Nsight, eBPF y <em>mechanical sympathy</em>.
+                <br />• <strong style={{ color: "#ffffff" }}>
+                  Competencias Internacionales:
+                </strong>{" "}
+                {MFQC_COPY.roadmapLine}.
+              </Text>
+            </Section>
+
+            {/* Event Details */}
+            <Section
+              style={{
+                marginTop: "20px",
+                marginBottom: "24px",
                 border: "2px solid #ffe600",
-                backgroundColor: "#08080c",
+                backgroundColor: "#000000",
                 padding: "18px",
                 boxShadow: "4px 4px 0px #ffe600",
               }}
             >
               <Text
-                className="mfqc-neon-yellow mfqc-crt-text"
+                className="mfqc-text-yellow"
                 style={{
                   margin: "0 0 12px 0",
                   fontFamily: FONT_MONO,
-                  fontSize: "12px",
+                  fontSize: "11px",
                   fontWeight: 800,
-                  letterSpacing: "1px",
+                  letterSpacing: "1.2px",
                   color: "#ffe600",
                   textTransform: "uppercase",
-                  textShadow: "0 0 8px rgba(255, 230, 0, 0.45)",
                 }}
               >
                 DATOS DEL ENCUENTRO
               </Text>
 
-              <Row style={{ marginBottom: "8px" }}>
-                <Column style={{ width: "90px" }}>
-                  <Text
-                    style={{
-                      margin: "0",
-                      fontFamily: FONT_MONO,
-                      fontSize: "12px",
-                      fontWeight: 700,
-                      color: "#94a3b8",
-                    }}
-                  >
-                    Fecha:
-                  </Text>
-                </Column>
-                <Column>
-                  <Text
-                    style={{
-                      margin: "0",
-                      fontFamily: FONT_MONO,
-                      fontSize: "13px",
-                      fontWeight: 800,
-                      color: "#ffffff",
-                    }}
-                  >
-                    {eventDate}
-                  </Text>
-                </Column>
-              </Row>
-
-              <Row style={{ marginBottom: "8px" }}>
-                <Column style={{ width: "90px" }}>
-                  <Text
-                    style={{
-                      margin: "0",
-                      fontFamily: FONT_MONO,
-                      fontSize: "12px",
-                      fontWeight: 700,
-                      color: "#94a3b8",
-                    }}
-                  >
-                    Hora:
-                  </Text>
-                </Column>
-                <Column>
-                  <Text
-                    style={{
-                      margin: "0",
-                      fontFamily: FONT_MONO,
-                      fontSize: "13px",
-                      fontWeight: 800,
-                      color: "#ffffff",
-                    }}
-                  >
-                    {eventTime}
-                  </Text>
-                </Column>
-              </Row>
-
-              <Row>
-                <Column style={{ width: "90px" }}>
-                  <Text
-                    style={{
-                      margin: "0",
-                      fontFamily: FONT_MONO,
-                      fontSize: "12px",
-                      fontWeight: 700,
-                      color: "#94a3b8",
-                    }}
-                  >
-                    Lugar:
-                  </Text>
-                </Column>
-                <Column>
-                  <Text
-                    style={{
-                      margin: "0",
-                      fontFamily: FONT_MONO,
-                      fontSize: "13px",
-                      fontWeight: 800,
-                      color: "#ffffff",
-                    }}
-                  >
-                    {eventLocation}
-                  </Text>
-                </Column>
-              </Row>
+              {[
+                ["Fecha:", eventDate],
+                ["Hora:", eventTime],
+                ["Lugar:", eventLocation],
+              ].map(([label, value], index) => (
+                <Row key={label} style={{ marginBottom: index < 2 ? "8px" : "0" }}>
+                  <Column style={{ width: "80px" }}>
+                    <Text
+                      style={{
+                        margin: "0",
+                        fontFamily: FONT_MONO,
+                        fontSize: "12px",
+                        fontWeight: 700,
+                        color: "#a1a1aa",
+                      }}
+                    >
+                      {label}
+                    </Text>
+                  </Column>
+                  <Column>
+                    <Text
+                      className="mfqc-text-white"
+                      style={{
+                        margin: "0",
+                        fontFamily: FONT_MONO,
+                        fontSize: "13px",
+                        fontWeight: 800,
+                        color: "#ffffff",
+                      }}
+                    >
+                      {value}
+                    </Text>
+                  </Column>
+                </Row>
+              ))}
             </Section>
 
-            {/* Bulletproof Action Buttons (Table-based for Outlook / Webmail) */}
-            <Section style={{ marginTop: "24px", marginBottom: "24px" }}>
+            {/* Action Buttons */}
+            <Section style={{ marginTop: "20px", marginBottom: "24px" }}>
               <Row>
                 <Column align="center" style={{ padding: "6px" }}>
-                  {/* Primary Button */}
                   <table
                     border={0}
                     cellPadding={0}
                     cellSpacing={0}
                     role="presentation"
-                    style={{
-                      margin: "0 auto",
-                      boxShadow: "4px 4px 0px #00f5d4",
-                    }}
+                    style={{ margin: "0 auto", boxShadow: "4px 4px 0px #00f5d4" }}
                   >
                     <tbody>
                       <tr>
@@ -466,7 +340,7 @@ export default function MfqcInvitation({
                           style={{
                             backgroundColor: "#ffe600",
                             border: "2px solid #ffe600",
-                            padding: "12px 22px",
+                            padding: "12px 20px",
                           }}
                         >
                           <a
@@ -475,11 +349,12 @@ export default function MfqcInvitation({
                             rel="noopener noreferrer"
                             style={{
                               fontFamily: FONT_MONO,
-                              fontSize: "13px",
-                              fontWeight: 900,
-                              color: "#08080c",
+                              fontSize: "12px",
+                              fontWeight: 800,
+                              color: "#000000",
                               textDecoration: "none",
                               display: "inline-block",
+                              boxSizing: "border-box",
                               lineHeight: "1.2",
                             }}
                           >
@@ -492,25 +367,21 @@ export default function MfqcInvitation({
                 </Column>
 
                 <Column align="center" style={{ padding: "6px" }}>
-                  {/* Secondary Button */}
                   <table
                     border={0}
                     cellPadding={0}
                     cellSpacing={0}
                     role="presentation"
-                    style={{
-                      margin: "0 auto",
-                      boxShadow: "4px 4px 0px #ffe600",
-                    }}
+                    style={{ margin: "0 auto", boxShadow: "4px 4px 0px #ffe600" }}
                   >
                     <tbody>
                       <tr>
                         <td
                           align="center"
                           style={{
-                            backgroundColor: "#12121a",
+                            backgroundColor: "#000000",
                             border: "2px solid #00f5d4",
-                            padding: "12px 22px",
+                            padding: "12px 20px",
                           }}
                         >
                           <a
@@ -519,11 +390,12 @@ export default function MfqcInvitation({
                             rel="noopener noreferrer"
                             style={{
                               fontFamily: FONT_MONO,
-                              fontSize: "13px",
-                              fontWeight: 900,
+                              fontSize: "12px",
+                              fontWeight: 800,
                               color: "#00f5d4",
                               textDecoration: "none",
                               display: "inline-block",
+                              boxSizing: "border-box",
                               lineHeight: "1.2",
                             }}
                           >
@@ -555,10 +427,10 @@ export default function MfqcInvitation({
                   fontFamily: FONT_MONO,
                   fontSize: "11px",
                   lineHeight: "1.7",
-                  color: "#94a3b8",
+                  color: "#a1a1aa",
                 }}
               >
-                Grupo de Estudiantes de Supercómputo &amp; HPC • Universidad de los Andes
+                Semillero de Supercómputo &amp; HPC • Universidad de los Andes
                 <br />
                 Contacto directo:{" "}
                 <Link
@@ -568,7 +440,7 @@ export default function MfqcInvitation({
                   {contactEmail}
                 </Link>
                 <br />
-                Repositorio &amp; Código:{" "}
+                Código &amp; proyectos:{" "}
                 <Link
                   href={MFQC_CONFIG.repositoryUrl}
                   style={{ color: "#00f5d4", textDecoration: "underline" }}
@@ -584,7 +456,6 @@ export default function MfqcInvitation({
   );
 }
 
-// Development preview props
 MfqcInvitation.PreviewProps = {
   ...INVITATION_DEFAULTS,
   recipientName: "Estudiante Uniandes",
