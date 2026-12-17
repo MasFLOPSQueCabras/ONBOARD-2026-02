@@ -88,9 +88,7 @@ html.reveal-print .print-hidden {
   .print-hidden {
     display: none !important;
   }
-}
 
-@media print {
   *,
   *::before,
   *::after {
@@ -116,14 +114,8 @@ html.reveal-print .reveal .slides .pdf-page:last-child {
 }
 
 /* Reset only entrance transforms; preserve diagram geometry and Reveal layout. */
-html.reveal-print
-  :is(.motion-transform, .title-word-mas, .title-neon-flops, .title-word-cabras, .title-goat) {
+html.reveal-print :is(.title-word-mas, .title-neon-flops, .title-word-cabras, .title-goat) {
   transform: none !important;
-}
-@media print {
-  :is(.motion-transform, .title-word-mas, .title-neon-flops, .title-word-cabras, .title-goat) {
-    transform: none !important;
-  }
 }
 
 /* Ordinary printing uses the same canvas, with CSS pagination that leaves Reveal's DOM intact. */
@@ -132,6 +124,9 @@ html.reveal-print
   margin: 0;
 }
 @media print {
+  :is(.title-word-mas, .title-neon-flops, .title-word-cabras, .title-goat) {
+    transform: none !important;
+  }
   html[data-ordinary-print],
   html[data-ordinary-print] body,
   html[data-ordinary-print] #root,

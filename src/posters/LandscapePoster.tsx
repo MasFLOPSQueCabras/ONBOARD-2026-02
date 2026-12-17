@@ -2,8 +2,6 @@ import { OnboardingQR } from "../components/OnboardingQR";
 import { PosterBrand } from "../components/PosterBrand";
 import { MFQC_CONFIG, MFQC_COPY } from "../config";
 
-const DISPLAY_URL = MFQC_CONFIG.onboardingQrUrl.replace(/^https?:\/\//, "").replace(/\/$/, "");
-
 export function LandscapePoster() {
   return (
     <div className="relative box-border flex w-full max-w-[1100px] flex-col justify-between border-4 border-mfqc-cyan bg-mfqc-card p-5 shadow-[12px_12px_0px_#ffe600] sm:p-8 md:shadow-[16px_16px_0px_#ffe600] print:h-[calc(7.8in-1px)] print:w-full print:max-w-none print:border-4 print:border-mfqc-cyan print:bg-mfqc-card print:p-6 print:shadow-none">
@@ -48,7 +46,7 @@ export function LandscapePoster() {
             ESCANEA PARA ENTRAR
           </div>
           <div className="mt-0.5 block w-full break-words font-mono text-[10px] text-white/75">
-            {DISPLAY_URL}
+            {MFQC_CONFIG.displayUrl}
           </div>
         </div>
       </div>

@@ -175,20 +175,6 @@ html.reveal-print .packet-normal-copy {
 html.reveal-print :is(.packet-busy-copy, .packet-queue, .packet-constraint) {
   display: block !important;
 }
-@media print {
-  .packet-pulse {
-    display: none !important;
-  }
-  .packet-normal-copy {
-    display: none !important;
-  }
-  .packet-busy-copy,
-  .packet-queue,
-  .packet-constraint {
-    display: block !important;
-  }
-}
-
 .packet-diagram[data-static] :is(.packet-queue, .packet-constraint) {
   display: block;
 }
@@ -203,6 +189,17 @@ html.reveal-print .packet-static {
   display: block;
 }
 @media print {
+  .packet-pulse {
+    display: none !important;
+  }
+  .packet-normal-copy {
+    display: none !important;
+  }
+  .packet-busy-copy,
+  .packet-queue,
+  .packet-constraint {
+    display: block !important;
+  }
   .packet-static {
     display: block;
   }

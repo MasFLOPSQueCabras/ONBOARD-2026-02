@@ -2,8 +2,6 @@ import { OnboardingQR } from "../components/OnboardingQR";
 import { PosterBrand } from "../components/PosterBrand";
 import { MFQC_CONFIG, MFQC_COPY } from "../config";
 
-const DISPLAY_URL = MFQC_CONFIG.onboardingQrUrl.replace(/^https?:\/\//, "").replace(/\/$/, "");
-
 export function PortraitPoster() {
   return (
     <div className="relative box-border flex w-full max-w-[680px] flex-col items-center justify-between border-4 border-mfqc-yellow bg-mfqc-card p-5 text-center shadow-[10px_10px_0px_#00f5d4] sm:p-8 md:shadow-[14px_14px_0px_#00f5d4] print:h-[calc(10.3in-1px)] print:w-full print:max-w-none print:border-4 print:border-mfqc-yellow print:bg-mfqc-card print:p-6 print:shadow-none">
@@ -41,7 +39,7 @@ export function PortraitPoster() {
           ESCANEA PARA EXPLORAR Y UNIRTE
         </div>
         <div className="mt-0.5 block w-full break-words font-mono text-[10px] text-mfqc-cyan sm:text-xs">
-          {DISPLAY_URL}
+          {MFQC_CONFIG.displayUrl}
         </div>
       </div>
 

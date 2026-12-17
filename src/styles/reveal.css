@@ -15,13 +15,6 @@ html:not(.reveal-print) .reveal-viewport {
 }
 
 html:not(.reveal-print) #root {
-  width: 100%;
-  height: 100%;
-  height: 100dvh;
-  min-height: 100dvh;
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
   background: transparent !important;
 }
 
@@ -33,6 +26,7 @@ html:not(.reveal-print) #root {
 }
 
 .reveal-viewport {
+  --r-controls-spacing: calc(16px + env(safe-area-inset-bottom, 0px));
   background-color: var(--color-mfqc-black) !important;
   background-image: radial-gradient(
     ellipse 30% 12% at 50% 0%,
@@ -104,6 +98,7 @@ html.reveal-print .reveal-viewport::after {
 
 .reveal .slides {
   text-align: left !important;
+  container: deck / inline-size;
 }
 
 html:not(.reveal-print) .reveal .slides > section,
@@ -191,10 +186,6 @@ html:not(.reveal-print) .reveal .slides > section > section {
   margin: 0 !important;
 }
 
-.reveal-viewport {
-  --r-controls-spacing: calc(16px + env(safe-area-inset-bottom, 0px));
-}
-
 .reveal .controls {
   color: var(--color-mfqc-cyan) !important;
   bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important;
@@ -277,9 +268,6 @@ html:not(.reveal-print) .reveal .slides > section > section {
   height: 5px !important;
 }
 
-.reveal .slides {
-  container: deck / inline-size;
-}
 body:has(.poster-preview) #root {
   overflow: auto;
 }

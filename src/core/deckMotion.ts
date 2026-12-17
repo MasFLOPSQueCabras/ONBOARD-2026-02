@@ -1,10 +1,11 @@
 import type { RevealApi } from "reveal.js";
+import { isPrintPdfSearch } from "./useRevealViewport";
 
 /** Reveal owns slide/fragment state; CSS owns animation time, including pauses. */
 export function attachDeckMotion(deck: RevealApi, root: HTMLElement) {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const printMedia = window.matchMedia("print");
-  const isPrintPdf = /print-pdf/i.test(window.location.search);
+  const isPrintPdf = isPrintPdfSearch();
   const autoAnimateEnabled = deck.getConfig().autoAnimate !== false;
   let printing = printMedia.matches;
   const hadPrintClass = document.documentElement.classList.contains("print-pdf");

@@ -2,6 +2,7 @@ const PRODUCTION_BASE_URL = "https://masflopsquecabras.github.io/ONBOARD-2026-02
 
 export const MFQC_CONFIG = {
   onboardingQrUrl: `${PRODUCTION_BASE_URL}/`,
+  displayUrl: PRODUCTION_BASE_URL.replace(/^https?:\/\//, ""),
   posterUrl: `${PRODUCTION_BASE_URL}/posters/`,
   repositoryUrl: "https://github.com/MasFLOPSQueCabras/ONBOARD-2026-02",
   githubOrgUrl: "https://github.com/MasFLOPSQueCabras",

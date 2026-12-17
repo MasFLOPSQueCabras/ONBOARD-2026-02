@@ -9,12 +9,16 @@ export interface ViewportConfig {
   isPrintPdf: boolean;
 }
 
+export function isPrintPdfSearch(search = window.location.search): boolean {
+  return /[?&]print-pdf(?:[=&]|$)/i.test(search);
+}
+
 function computeViewportConfig(): ViewportConfig {
   if (typeof window === "undefined") {
     return { width: 1600, height: 900, margin: 0.04, isMobile: false, isPrintPdf: false };
   }
 
-  const isPrintPdf = /print-pdf/i.test(window.location.search);
+  const isPrintPdf = isPrintPdfSearch();
   if (isPrintPdf) {
     return { width: 1600, height: 900, margin: 0.04, isMobile: false, isPrintPdf: true };
   }

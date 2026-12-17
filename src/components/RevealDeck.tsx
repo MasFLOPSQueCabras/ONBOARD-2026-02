@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, type HTMLAttributes, type ReactNode } from "react";
 import Reveal, { type RevealApi, type RevealConfig } from "reveal.js";
 import { attachDeckMotion } from "../core/deckMotion";
+import { isPrintPdfSearch } from "../core/useRevealViewport";
 
 declare global {
   interface Window {
@@ -49,7 +50,7 @@ export function Deck({ config, initialSlide, children }: DeckProps) {
       deck.on("overviewshown", unhideOverview);
       deck.on("slidechanged", unhideOverview);
 
-      if (/print-pdf/i.test(window.location.search)) {
+      if (isPrintPdfSearch()) {
         // The PDF view needs vertical stacks marked before Reveal initializes.
         el.querySelectorAll(".slides > section:has(> section)").forEach((section) => {
           section.classList.add("stack");

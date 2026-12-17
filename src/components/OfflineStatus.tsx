@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { getOfflineSnapshot, subscribeOffline } from "../core/offline";
+import { isPrintPdfSearch } from "../core/useRevealViewport";
 
 const messages = {
   downloading: "Guardando para usar sin conexión…",
@@ -10,7 +11,7 @@ const messages = {
 export function OfflineStatus({ floating = false }: { floating?: boolean }) {
   const state = useSyncExternalStore(subscribeOffline, getOfflineSnapshot);
   if (state === "disabled" || state === "ready") return null;
-  if (/[?&]print-pdf(?:[=&]|$)/i.test(window.location.search)) return null;
+  if (isPrintPdfSearch()) return null;
   return (
     <div
       role="status"
