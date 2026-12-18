@@ -45,6 +45,7 @@ test("section glitch fires once per section entry and not on fragments or overvi
   await expect.poll(count).toBe(2);
   await expect(page.locator(".section-entry-glitch")).toHaveCount(0);
   await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(page.locator(".reveal")).toHaveAttribute("data-motion", "static");
   await page.evaluate(() =>
     window.RevealDeck?.slide(
       window.RevealDeck.getIndices(document.getElementById("architecture")!).h,
@@ -54,6 +55,7 @@ test("section glitch fires once per section entry and not on fragments or overvi
   await expect(page.locator(".section-entry-glitch")).toHaveCount(0);
   expect(await count()).toBe(2);
   await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect(page.locator(".reveal")).toHaveAttribute("data-motion", "enabled");
   expect(await count()).toBe(2);
   // Freeze one 120ms entry for a review screenshot, then restore normal playback.
   await page.evaluate(() => {
@@ -88,6 +90,7 @@ test("direct entry and print suppress decorative motion as requested", async ({ 
   await openDeck(page, "./#/bottlenecks");
   await expect(page.locator(".section-entry-glitch")).toHaveCount(0);
   await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect(page.locator(".reveal")).toHaveAttribute("data-motion", "enabled");
   await expect(page.locator(".section-entry-glitch")).toHaveCount(0);
   await page.goto("./?print-pdf");
   await expect(page.locator(".pdf-page")).toHaveCount(EXPECTED_SLIDES);
