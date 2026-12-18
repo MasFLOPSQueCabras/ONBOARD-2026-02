@@ -1,5 +1,5 @@
 import { expect, type Page } from "@playwright/test";
-import { openDeck, readyOffline, EXPECTED_SLIDES } from "./support/deck";
+import { openDeck, readyOffline, exportPdf, EXPECTED_SLIDES } from "./support/deck";
 import { test } from "./support/release";
 
 async function cachedUrls(page: Page) {
@@ -34,6 +34,7 @@ test("a first-slide visit saves every slide, font and both poster views for reop
   page,
   context,
   release,
+  browserName,
 }, info) => {
   const errors: string[] = [];
   const requests: string[] = [];
@@ -78,14 +79,12 @@ test("a first-slide visit saves every slide, font and both poster views for reop
     await expect(reopened.locator("svg").first()).toBeVisible();
     await reopened.evaluate(() => document.fonts.ready);
     if (path.startsWith("posters/")) {
-      const pdf = await reopened.pdf({
-        path: info.outputPath(
-          `${path.includes("landscape") ? "landscape" : "portrait"}-offline.pdf`,
-        ),
-        preferCSSPageSize: true,
-        printBackground: true,
-      });
-      expect(pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)?.length).toBe(1);
+      await exportPdf(
+        reopened,
+        browserName,
+        info.outputPath(`${path.includes("landscape") ? "landscape" : "portrait"}-offline.pdf`),
+        1,
+      );
     }
   }
   await reopened.goto(release.url + "?print-pdf");
@@ -109,11 +108,7 @@ test("a first-slide visit saves every slide, font and both poster views for reop
     expect(await chart.evaluate((svg) => svg.getBoundingClientRect().width)).toBeGreaterThan(0);
     expect(await chart.innerHTML()).not.toMatch(/NaN|Infinity/);
   }
-  await reopened.pdf({
-    path: info.outputPath("deck-offline.pdf"),
-    preferCSSPageSize: true,
-    printBackground: true,
-  });
+  await exportPdf(reopened, browserName, info.outputPath("deck-offline.pdf"));
   expect(errors).toEqual([]);
   expect(
     requests.filter(

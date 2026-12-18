@@ -26,6 +26,23 @@ export async function selectSlide(content: Locator, fragment = -1) {
   await expect(content).toBeVisible();
 }
 
+export async function exportPdf(
+  page: Page,
+  browserName: string,
+  path: string,
+  expectedPages?: number,
+) {
+  if (browserName !== "chromium") return;
+  const pdf = await page.pdf({
+    path,
+    preferCSSPageSize: true,
+    printBackground: true,
+  });
+  if (expectedPages !== undefined) {
+    expect(pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)?.length).toBe(expectedPages);
+  }
+}
+
 export async function expectSlideFits(
   content: Locator,
   selector = "h1,h2,h3,p,a,svg,.inky-header,article",

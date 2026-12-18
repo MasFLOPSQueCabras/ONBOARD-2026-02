@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { openDeck, selectSlide, expectSlideFits, EXPECTED_SLIDES } from "./support/deck";
+import { openDeck, selectSlide, expectSlideFits, exportPdf, EXPECTED_SLIDES } from "./support/deck";
 for (const viewport of [
   { width: 1440, height: 900 },
   { width: 390, height: 844 },
@@ -44,7 +44,10 @@ for (const viewport of [
     );
   });
 }
-test("hardware print reveals all cards without fragment pages", async ({ page }, info) => {
+test("hardware print reveals all cards without fragment pages", async ({
+  page,
+  browserName,
+}, info) => {
   await page.goto("./?print-pdf");
   await expect(page.locator(".pdf-page")).toHaveCount(EXPECTED_SLIDES);
   for (const capability of await page.locator(".hardware-capability").all())
@@ -54,9 +57,5 @@ test("hardware print reveals all cards without fragment pages", async ({ page },
     await document.fonts.ready;
     await new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())));
   });
-  await page.pdf({
-    path: info.outputPath("hardware.pdf"),
-    printBackground: true,
-    preferCSSPageSize: true,
-  });
+  await exportPdf(page, browserName, info.outputPath("hardware.pdf"));
 });

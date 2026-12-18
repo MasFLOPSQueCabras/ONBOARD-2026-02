@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { openDeck, expectSlideFits } from "./support/deck";
+import { openDeck, expectSlideFits, exportPdf } from "./support/deck";
 
 const sequence = "[data-compute-transformation]";
 async function expectStage(page: Page, stage: "laptop" | "gpu" | "node") {
@@ -102,6 +102,7 @@ for (const viewport of [
 
 test("direct PDF shows the complete static sequence; normal print restores the current step", async ({
   page,
+  browserName,
 }, testInfo) => {
   await openDeck(page, "./?print-pdf");
   await expect(page.locator(".pdf-page").last()).toBeVisible();
@@ -119,11 +120,7 @@ test("direct PDF shows the complete static sequence; normal print restores the c
   }
   await expectArchitectureFits(page, "section:has(> .box-border [data-compute-transformation])");
   await expectArchitectureFits(page, "section:has(> .box-border [data-connected-cluster])");
-  await page.pdf({
-    path: testInfo.outputPath("architecture.pdf"),
-    preferCSSPageSize: true,
-    printBackground: true,
-  });
+  await exportPdf(page, browserName, testInfo.outputPath("architecture.pdf"));
   await openDeck(page, "./#/what-is-hpc");
   for (const step of [-1, 0]) {
     await page.evaluate(
@@ -146,12 +143,10 @@ test("direct PDF shows the complete static sequence; normal print restores the c
           requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
         ),
     );
-    const ordinaryPdf = await page.pdf({
-      path: testInfo.outputPath(`normal-print-${step}.pdf`),
-      preferCSSPageSize: true,
-      printBackground: true,
-    });
-    expect(ordinaryPdf.toString("latin1").match(/\/Type\s*\/Page\b/g)?.length).toBe(
+    await exportPdf(
+      page,
+      browserName,
+      testInfo.outputPath(`normal-print-${step}.pdf`),
       await page.evaluate(() => window.RevealDeck?.getSlides().length),
     );
     await page.emulateMedia({ media: "screen" });

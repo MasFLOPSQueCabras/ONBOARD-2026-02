@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { openDeck, selectSlide, expectSlideFits, EXPECTED_SLIDES } from "./support/deck";
+import { openDeck, selectSlide, expectSlideFits, exportPdf, EXPECTED_SLIDES } from "./support/deck";
 
 function diagram(page: Page, kind: "memory" | "network") {
   return page.locator(`[data-packet-flow="${kind}"]`);
@@ -90,6 +90,7 @@ test("packets only move on the active visible slide and queue stages remain reve
 
 test("packet PDF and ordinary printing show labeled static queues without particles", async ({
   page,
+  browserName,
 }, testInfo) => {
   await openDeck(page, "./?print-pdf");
   await expect(page.locator(".pdf-page")).toHaveCount(EXPECTED_SLIDES);
@@ -106,12 +107,10 @@ test("packet PDF and ordinary printing show labeled static queues without partic
       requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
     );
   });
-  const pdf = await page.pdf({
-    path: testInfo.outputPath("packet-flow.pdf"),
-    preferCSSPageSize: true,
-    printBackground: true,
-  });
-  expect(pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)?.length).toBe(
+  await exportPdf(
+    page,
+    browserName,
+    testInfo.outputPath("packet-flow.pdf"),
     await page.evaluate(() => window.RevealDeck?.getSlides().length),
   );
   await page.emulateMedia({ media: "screen" });

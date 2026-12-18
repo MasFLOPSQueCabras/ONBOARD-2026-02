@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { openDeck, expectSlideFits, selectSlide, EXPECTED_SLIDES } from "./support/deck";
+import { openDeck, expectSlideFits, selectSlide, exportPdf, EXPECTED_SLIDES } from "./support/deck";
 
 test.beforeEach(async ({ page }) => {
   page.on("pageerror", (error) => {
@@ -159,7 +159,10 @@ test("reduced motion stops decorative animations in the deck and posters", async
   }
 });
 
-test("both poster orientations print and remain navigable", async ({ page }, testInfo) => {
+test("both poster orientations print and remain navigable", async ({
+  page,
+  browserName,
+}, testInfo) => {
   await page.goto("posters/");
   await page.evaluate(() => document.fonts.ready);
   for (const layout of ["portrait", "landscape"] as const) {
@@ -169,12 +172,7 @@ test("both poster orientations print and remain navigable", async ({ page }, tes
       })
       .click();
     await expect(page.locator("#poster-root svg")).toBeVisible();
-    const pdf = await page.pdf({
-      path: testInfo.outputPath(`poster-${layout}.pdf`),
-      preferCSSPageSize: true,
-      printBackground: true,
-    });
-    expect(pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)?.length).toBe(1);
+    await exportPdf(page, browserName, testInfo.outputPath(`poster-${layout}.pdf`), 1);
   }
   await page.getByRole("link", { name: "Volver a Slides" }).click();
   await page.waitForFunction(() => window.RevealDeck?.isReady());
@@ -182,6 +180,7 @@ test("both poster orientations print and remain navigable", async ({ page }, tes
 
 test("PDF has populated slides, desktop chart labels and contained content", async ({
   page,
+  browserName,
 }, testInfo) => {
   await page.setViewportSize({ width: 1920, height: 1080 });
   await openDeck(page, "./?print-pdf");
@@ -203,12 +202,10 @@ test("PDF has populated slides, desktop chart labels and contained content", asy
     .locator(".pdf-page")
     .evaluateAll((pages) => pages.filter((page) => !page.textContent?.trim()).length);
   expect(emptyPages).toBe(0);
-  const pdf = await page.pdf({
-    path: testInfo.outputPath("presentation.pdf"),
-    preferCSSPageSize: true,
-    printBackground: true,
-  });
-  expect(pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)?.length).toBe(
+  await exportPdf(
+    page,
+    browserName,
+    testInfo.outputPath("presentation.pdf"),
     await page.locator(".pdf-page").count(),
   );
 });

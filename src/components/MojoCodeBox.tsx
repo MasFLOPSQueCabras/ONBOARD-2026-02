@@ -126,7 +126,7 @@ export function MojoCodeBox({
         </div>
       )}
 
-      <pre className="m-0! overflow-x-hidden bg-transparent! p-0! font-mono! text-[10.8px]! leading-[1.52]! shadow-none! @min-[768px]/deck:text-[18.5px]! @min-[768px]/deck:leading-[1.6]!">
+      <pre className="m-0! overflow-x-hidden bg-transparent! p-0! font-mono! text-[10px]! leading-[1.52]! shadow-none! @min-[768px]/deck:text-[18.5px]! @min-[768px]/deck:leading-[1.6]!">
         <code className="bg-transparent p-0">
           {renderedLines.map(({ lineNum, isHighlighted, tokens }) => (
             <div

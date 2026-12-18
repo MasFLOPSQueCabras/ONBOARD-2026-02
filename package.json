@@ -13,6 +13,7 @@
     "preview": "vp preview",
     "email:dev": "email dev --dir emails --port 3000",
     "email:build": "bun run scripts/render-email.ts",
+    "email:copy": "bun run scripts/render-email.ts --copy",
     "test:e2e": "bun run build && playwright test"
   },
   "dependencies": {
@@ -40,7 +41,7 @@
     "knip": "^6.56.2",
     "react-email": "^6.11.21",
     "tailwindcss": "^4.3.5",
-    "typescript": "~7.0.2",
+    "typescript": "~7.1.2",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4000",
     "vite-plugin-pwa": "^2.0.0",
     "vite-plus": "1.11.0"

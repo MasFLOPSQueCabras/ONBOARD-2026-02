@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { openDeck, selectSlide, expectSlideFits, EXPECTED_SLIDES } from "./support/deck";
+import { openDeck, selectSlide, expectSlideFits, exportPdf, EXPECTED_SLIDES } from "./support/deck";
 
 for (const viewport of [
   { width: 1440, height: 900 },
@@ -52,7 +52,7 @@ for (const viewport of [
   });
 }
 
-test("systolic static PDF contains all three explanations", async ({ page }, info) => {
+test("systolic static PDF contains all three explanations", async ({ page, browserName }, info) => {
   await openDeck(page, "./?print-pdf");
   await expect(page.locator(".pdf-page")).toHaveCount(EXPECTED_SLIDES);
   await page.emulateMedia({ media: "print" });
@@ -65,9 +65,5 @@ test("systolic static PDF contains all three explanations", async ({ page }, inf
     await expect(slide.locator(`.systolic-stage-${stage}`)).toBeVisible();
   await expect(slide.locator(".systolic-result").first()).toBeVisible();
   await slide.screenshot({ path: info.outputPath("static.png") });
-  await page.pdf({
-    path: info.outputPath("systolic.pdf"),
-    preferCSSPageSize: true,
-    printBackground: true,
-  });
+  await exportPdf(page, browserName, info.outputPath("systolic.pdf"));
 });

@@ -7,12 +7,13 @@ Preview, customize, and export HTML & plain-text invitations for the **Más FLOP
 ```bash
 bun run email:dev    # Live preview at http://localhost:3000
 bun run email:build  # Export emails/dist/invitation.html and invitation.txt
+bun run email:copy   # Build and copy ready-to-paste <body> HTML to clipboard
 ```
 
 You can override defaults per export without editing `src/config.ts`:
 
 ```bash
-bun run email:build -- --name "Carlos" --date "15 feb 2027" --time "4:00 PM (COT)" --location "ML-510"
+bun run email:copy -- --name "Carlos" --date "15 feb 2027" --time "4:00 PM (COT)" --location "ML-510"
 ```
 
 ## 2. Customize Event Details
@@ -31,17 +32,29 @@ Update `INVITATION_DEFAULTS` in [src/config.ts](../src/config.ts) (shared across
 
 ## 3. Send
 
-### Option A: Copy & Paste (Gmail / Outlook Web)
+### Option A: Gmail (Copy & Paste)
 
 1. Run `bun run email:build` and open `emails/dist/invitation.html` in your browser.
 2. Press `Ctrl+A` / `Cmd+A`, then `Ctrl+C` / `Cmd+C`.
-3. Paste into a new email in Gmail or Outlook Web.
-4. Suggested subject:
-   ```text
-   Más FLOPS que Cabras 🐐 — Invitación Onboarding HPC & Lectures de Mojo (Uniandes)
-   ```
+3. Paste (`Ctrl+V` / `Cmd+V`) into a new email in Gmail.
 
-### Option B: Programmatic Sending (Resend)
+### Option B: Outlook Web (DevTools HTML Injection)
+
+> Outlook Web strips inline text colors on normal `Ctrl+V` paste and disables "Keep source formatting" for HTML tables.
+
+1. Run `bun run email:copy` (with any `--name` / `--date` / `--time` / `--location` overrides) to copy the `<body>` HTML to your clipboard.
+2. Open a new email in Outlook Web and type a placeholder word like `PASTE_HERE` in the body.
+3. Press `Ctrl+Shift+C` (or `F12` → element picker) and **left-click** `PASTE_HERE` (Outlook Web overrides the browser's right-click menu).
+4. In DevTools, right-click the highlighted `<div>` → **Edit as HTML**, replace it with `Ctrl+A` → `Ctrl+V` → `Ctrl+Enter`, and close DevTools.
+5. _(Optional)_ Press `Ctrl+A` in the email body → right-click → **Save selection to Quick Parts** so you can reuse it with 1 click next time.
+
+Suggested subject:
+
+```text
+Más FLOPS que Cabras 🐐 — Invitación Onboarding HPC & Lectures de Mojo (Uniandes)
+```
+
+### Option C: Programmatic Sending (Resend)
 
 ```ts
 import { Resend } from "resend";

@@ -17,10 +17,11 @@ bun run check        # Format, lint & type-check (vp check)
 bun run check:unused # Detect unused files, exports & deps (Knip)
 bun run email:dev    # Preview React Email templates (localhost:3000)
 bun run email:build  # Export HTML & plain-text emails to emails/dist/
-bun run test:e2e     # Build and run Playwright Chromium suite
+bun run email:copy   # Export & copy ready-to-paste <body> HTML to clipboard
+bun run test:e2e     # Build and run Playwright suite (Chromium, Firefox, WebKit)
 ```
 
-First-time browser setup for E2E tests: `bunx --no-install playwright install chromium`.
+First-time browser setup for E2E tests: `bunx --no-install playwright install chromium firefox webkit`.
 
 ## Structure
 

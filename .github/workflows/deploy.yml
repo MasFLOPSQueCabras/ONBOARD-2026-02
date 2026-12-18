@@ -40,21 +40,21 @@ jobs:
       - name: Static checks & email render
         run: bun run check && bun run check:unused && bun run email:build
 
-      - name: Cache Playwright Chromium
+      - name: Cache Playwright browsers
         id: playwright-cache
         uses: actions/cache@v6.1.0
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          key: playwright-all-${{ runner.os }}-${{ hashFiles('bun.lock') }}
           restore-keys: |
-            playwright-${{ runner.os }}-
+            playwright-all-${{ runner.os }}-
 
-      - name: Install Chromium
+      - name: Install Playwright browsers
         run: |
           if [ "${{ steps.playwright-cache.outputs.cache-hit }}" = "true" ]; then
-            bunx --no-install playwright install-deps chromium
+            bunx --no-install playwright install-deps chromium firefox webkit
           else
-            bunx --no-install playwright install --with-deps chromium
+            bunx --no-install playwright install --with-deps chromium firefox webkit
           fi
 
       - name: Build and verify browser behavior

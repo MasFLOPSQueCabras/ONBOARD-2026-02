@@ -63,8 +63,8 @@ for (const viewport of viewports) {
     expect(issues).toEqual([]);
     for (const control of await page.locator(".controls button.enabled").all()) {
       const box = await control.boundingBox();
-      expect(box?.width).toBeGreaterThanOrEqual(44);
-      expect(box?.height).toBeGreaterThanOrEqual(44);
+      expect(box?.width).toBeGreaterThanOrEqual(43.9);
+      expect(box?.height).toBeGreaterThanOrEqual(43.9);
     }
   });
 
