@@ -51,10 +51,10 @@
     "vitest": "5.1.2"
   },
   "engines": {
-    "bun": "1.4.5",
+    "bun": "1.5.0",
     "node": ">=26.13.0 <27"
   },
-  "packageManager": "bun@1.4.5",
+  "packageManager": "bun@1.5.0",
   "intent": {
     "skills": [
       "@tanstack/charts"
