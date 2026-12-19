@@ -13,7 +13,7 @@ export function PosterModal({ onClose }: PosterModalProps) {
     <div className="poster-preview box-border flex min-h-screen w-screen flex-col items-center justify-center bg-mfqc-black p-4 text-center font-sans text-white sm:p-8 print:h-full print:min-h-screen print:w-full print:bg-mfqc-black print:p-0">
       <PosterPrintStyles />
       <div className="z-10 mb-4 flex w-full max-w-[720px] flex-wrap items-center justify-end gap-2.5 sm:gap-3 print:hidden">
-        <PrintPosterButton className="cursor-pointer border-none bg-mfqc-yellow px-3 py-2 font-mono text-xs font-extrabold text-mfqc-black shadow-[3px_3px_0px_#00f5d4] hover:brightness-105 sm:px-4.5 sm:py-2.5 sm:text-sm" />
+        <PrintPosterButton className="cursor-pointer border-none bg-mfqc-yellow px-3 py-2 font-mono text-xs font-extrabold text-mfqc-black shadow-[3px_3px_0px_var(--color-mfqc-cyan)] hover:brightness-105 sm:px-4.5 sm:py-2.5 sm:text-sm" />
         <button
           type="button"
           onClick={onClose}
@@ -23,14 +23,14 @@ export function PosterModal({ onClose }: PosterModalProps) {
         </button>
       </div>
 
-      <div className="box-border w-full max-w-[720px] border-4 border-mfqc-yellow bg-mfqc-card px-5 py-7 shadow-[8px_8px_0px_#00f5d4] sm:px-10 sm:py-12 sm:shadow-[14px_14px_0px_#00f5d4] print:m-auto print:max-w-[650px] print:border-4 print:border-mfqc-yellow print:bg-mfqc-card print:px-8 print:py-10 print:shadow-none">
+      <div className="box-border w-full max-w-[720px] border-4 border-mfqc-yellow bg-mfqc-card px-5 py-7 shadow-[8px_8px_0px_var(--color-mfqc-cyan)] sm:px-10 sm:py-12 sm:shadow-[14px_14px_0px_var(--color-mfqc-cyan)] print:m-auto print:max-w-[650px] print:border-4 print:border-mfqc-yellow print:bg-mfqc-card print:px-8 print:py-10 print:shadow-none">
         <div className="mb-3 font-mono text-xs font-extrabold tracking-[0.18em] text-mfqc-cyan sm:mb-4 sm:text-base print:mb-3 print:text-sm">
           STUDENT SUPERCOMPUTING &amp; HPC • UNIANDES • {MFQC_COPY.season}
         </div>
 
         <h1 className="m-0 mb-4 font-display text-[clamp(1.25rem,6vw,1.875rem)] leading-[1.25] font-extrabold text-white sm:text-[3.2rem] sm:leading-[1.2] print:mb-3 print:text-[2.85rem] print:leading-[1.2]">
           <PosterBrand
-            badgeClassName="px-3 shadow-[6px_6px_0px_#00f5d4] sm:px-4 sm:shadow-[8px_8px_0px_#00f5d4]"
+            badgeClassName="px-3 shadow-[6px_6px_0px_var(--color-mfqc-cyan)] sm:px-4 sm:shadow-[8px_8px_0px_var(--color-mfqc-cyan)]"
             keepFirstLine
           />
         </h1>
@@ -42,7 +42,7 @@ export function PosterModal({ onClose }: PosterModalProps) {
         </p>
 
         <div className="flex flex-col items-center">
-          <div className="inline-flex border-4 border-mfqc-cyan bg-white p-4 shadow-[6px_6px_0px_#ffe600] sm:p-7 print:p-5 print:shadow-none">
+          <div className="inline-flex border-4 border-mfqc-cyan bg-white p-4 shadow-[6px_6px_0px_var(--color-mfqc-yellow)] sm:p-7 print:p-5 print:shadow-none">
             <OnboardingQR
               size={340}
               className="h-[200px] w-[200px] sm:h-[320px] sm:w-[320px] print:h-[260px] print:w-[260px]"

@@ -74,20 +74,15 @@ export function useRevealViewport(): ViewportConfig {
       printing = false;
       flushSync(() => setConfig(computeViewportConfig()));
     };
-    window.addEventListener("beforeprint", beforePrint);
-    window.addEventListener("afterprint", afterPrint);
+    const controller = new AbortController();
+    const { signal } = controller;
+    window.addEventListener("beforeprint", beforePrint, { signal });
+    window.addEventListener("afterprint", afterPrint, { signal });
+    window.addEventListener("resize", handleResize, { passive: true, signal });
+    window.addEventListener("orientationchange", handleResize, { passive: true, signal });
+    window.visualViewport?.addEventListener("resize", handleResize, { passive: true, signal });
 
-    window.addEventListener("resize", handleResize, { passive: true });
-    window.addEventListener("orientationchange", handleResize, { passive: true });
-    window.visualViewport?.addEventListener("resize", handleResize, { passive: true });
-
-    return () => {
-      window.removeEventListener("beforeprint", beforePrint);
-      window.removeEventListener("afterprint", afterPrint);
-      window.removeEventListener("resize", handleResize);
-      window.removeEventListener("orientationchange", handleResize);
-      window.visualViewport?.removeEventListener("resize", handleResize);
-    };
+    return () => controller.abort();
   }, []);
 
   return config;

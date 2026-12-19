@@ -46,7 +46,7 @@ export function CarlaSCC2026() {
             loading="lazy"
             decoding="async"
             fetchPriority="low"
-            className="max-h-[300px] w-full max-w-[720px] border-4 border-mfqc-yellow object-cover shadow-[8px_8px_0px_#00f5d4] @min-[768px]/deck:max-h-[520px] @min-[768px]/deck:shadow-[14px_14px_0px_#00f5d4]"
+            className="max-h-[300px] w-full max-w-[720px] border-4 border-mfqc-yellow object-cover shadow-[8px_8px_0px_var(--color-mfqc-cyan)] @min-[768px]/deck:max-h-[520px] @min-[768px]/deck:shadow-[14px_14px_0px_var(--color-mfqc-cyan)]"
           />
           <div className="flex flex-col items-center justify-center gap-1 text-center">
             <span className="font-mono text-[11px] font-bold tracking-wide text-mfqc-cyan uppercase @min-[768px]/deck:text-[15px]">

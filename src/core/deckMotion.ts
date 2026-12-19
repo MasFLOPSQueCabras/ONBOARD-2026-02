@@ -70,24 +70,21 @@ export function attachDeckMotion(deck: RevealApi, root: HTMLElement) {
     "overviewshown",
     "overviewhidden",
   ];
+  const controller = new AbortController();
+  const { signal } = controller;
   events.forEach((event) => deck.on(event, update));
-  root.addEventListener("animationend", finishGlitch);
-  reducedMotion.addEventListener("change", update);
-  printMedia.addEventListener("change", afterPrint);
-  document.addEventListener("visibilitychange", update);
-  window.addEventListener("beforeprint", beforePrint);
-  window.addEventListener("afterprint", afterPrint);
+  root.addEventListener("animationend", finishGlitch, { signal });
+  reducedMotion.addEventListener("change", update, { signal });
+  printMedia.addEventListener("change", afterPrint, { signal });
+  document.addEventListener("visibilitychange", update, { signal });
+  window.addEventListener("beforeprint", beforePrint, { signal });
+  window.addEventListener("afterprint", afterPrint, { signal });
   update();
 
   return () => {
     events.forEach((event) => deck.off(event, update));
-    root.removeEventListener("animationend", finishGlitch);
+    controller.abort();
     clearGlitch();
-    reducedMotion.removeEventListener("change", update);
-    printMedia.removeEventListener("change", afterPrint);
-    document.removeEventListener("visibilitychange", update);
-    window.removeEventListener("beforeprint", beforePrint);
-    window.removeEventListener("afterprint", afterPrint);
     active?.removeAttribute("data-motion-active");
     delete root.dataset.motion;
     delete root.dataset.motionPaused;

@@ -23,7 +23,7 @@ export function PosterApp() {
       {/* Floating Toolbar — Hidden on Print */}
       <header className="sticky top-0 z-50 flex flex-wrap items-center justify-between gap-3 border-b border-white/20 bg-mfqc-black/90 px-4 py-3 backdrop-blur-md print:hidden sm:px-8">
         <div className="flex items-center gap-2 sm:gap-3">
-          <span className="bg-mfqc-yellow px-2 py-0.5 font-mono text-xs font-extrabold text-mfqc-black uppercase shadow-[2px_2px_0px_#00f5d4]">
+          <span className="bg-mfqc-yellow px-2 py-0.5 font-mono text-xs font-extrabold text-mfqc-black uppercase shadow-[2px_2px_0px_var(--color-mfqc-cyan)]">
             MFQC // PÓSTER
           </span>
           <span className="font-mono text-xs text-mfqc-gray">Formato Imprimible</span>
@@ -57,7 +57,7 @@ export function PosterApp() {
           </div>
 
           {/* Print trigger */}
-          <PrintPosterButton className="cursor-pointer border-none bg-mfqc-yellow px-3 py-1.5 font-mono text-xs font-extrabold text-mfqc-black shadow-[3px_3px_0px_#00f5d4] hover:brightness-105 active:translate-x-0.5 active:translate-y-0.5" />
+          <PrintPosterButton className="cursor-pointer border-none bg-mfqc-yellow px-3 py-1.5 font-mono text-xs font-extrabold text-mfqc-black shadow-[3px_3px_0px_var(--color-mfqc-cyan)] hover:brightness-105 active:translate-x-0.5 active:translate-y-0.5" />
 
           {/* Back link */}
           <a

@@ -6,7 +6,7 @@ export function PosterPrintStyles({ layout = "portrait" }: { layout?: "portrait"
       body {
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
-        background-color: #08080c !important;
+        background-color: var(--color-mfqc-card) !important;
       }
     }
   `}</style>

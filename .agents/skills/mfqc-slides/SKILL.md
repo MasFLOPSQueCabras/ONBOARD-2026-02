@@ -28,3 +28,20 @@ description: Project-specific conventions for the MFQC Reveal.js + React 19 pres
 - Any print override for `?print-pdf` (`html.reveal-print`) must have a matching `@media print` rule so ordinary browser printing (`data-ordinary-print`) and `?print-pdf` stay in parity.
 - Keep `?print-pdf` page geometry locked at `1664×936` (`.pdf-page`) with `1600×900` inner `<section>` (`src/styles/print.css`), and never set `display: inline !important` on color utility classes in print styles.
 - Keep `src/config.ts` (`MFQC_CONFIG`, `MFQC_COPY`, `INVITATION_DEFAULTS`) as the single source of truth for URLs, contact info, and shared poster/email copy.
+
+## 4. Google Stitch Slide & Poster Workflow
+
+- **Design System & Project Binding**:
+  - Root `DESIGN.md` mirrors `src/styles/base.css`, `src/styles/fonts.css`, and the geometry/component conventions above.
+  - Keep Stitch project IDs out of tracked repo files: look up the active project with `stitch find projects --json`, bind one locally (`stitch config set project <project-id>`), or pass `--project <project-id>` (or attach it via `@stitch:` in chat).
+  - Whenever palette or typography tokens change in `src/styles/base.css` or `src/styles/fonts.css`, update root `DESIGN.md` and sync it to Stitch (`stitch save file DESIGN.md --file ./DESIGN.md --project <project-id> --etag "<etag>"`).
+- **Tool Split (`stitch` CLI + `StitchMCP`)**:
+  - Use the **`stitch` CLI** for local browser captures (`stitch capture browser` against `bun run preview`), syncing `DESIGN.md` and screen HTML files (`stitch save file`, `stitch add node`), and prompting the Stitch design agent (`stitch create message`).
+  - Use **`StitchMCP`** (`project_preview`) to render inline Focus Mode canvas previews in chat (and `canvas_add` when placing `DESIGN_SYSTEM` nodes).
+- **Ideate → Translate Rules**:
+  - Ideate new 16:9 (`1600×900`) slides and posters on the Stitch canvas using `DESIGN.md` and the reference screens.
+  - **Never paste raw Stitch HTML/CSS or external Google Font `<link>` tags into `src/`**. Always translate approved Stitch designs into MFQC's React primitives (`SlideSection`, `StatementSlide`, `SlidePoints`, `FeatureItem`, `MojoCodeBox`, `DiagramSteps`).
+  - Convert all responsive layout rules to `@min-[768px]/deck:` (and `@min-[640px]/deck:`) container queries.
+  - Use bundled `.woff2` fonts (`font-display`, `font-sans`, `font-mono`) and `--color-mfqc-*` tokens exclusively.
+  - Keep shared URLs, dates, contact info, and reusable copy in `src/config.ts`.
+- **Mandatory Verification**: Run `bun run check` and `bun run test:e2e` after every translated slide or poster change to confirm zero clipping, offline Service Worker integrity, and `?print-pdf` parity.

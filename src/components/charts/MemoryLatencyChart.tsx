@@ -1,4 +1,3 @@
-import { useMemo } from "react";
 import { defineChart, barX } from "@tanstack/charts";
 import { scaleBand } from "@tanstack/charts/scales/band";
 import { scaleLog } from "d3-scale";
@@ -87,50 +86,58 @@ const RAW_LATENCY_DATA = [
   },
 ];
 
-export function MemoryLatencyChart() {
-  const { isMobile } = useDeckViewport();
+function buildLatencyChartDefinition(isMobile: boolean) {
+  const chartData: readonly LatencyDatum[] = RAW_LATENCY_DATA.map((item) => ({
+    label: isMobile
+      ? `${item.shortTier} [${item.shortDisplay}]`
+      : `${item.tier} — [ ${item.display} ]`,
+    base: item.base,
+    latencyNs: item.latencyNs,
+    color: item.color,
+  }));
 
-  const chartData = useMemo<readonly LatencyDatum[]>(() => {
-    return RAW_LATENCY_DATA.map((item) => ({
-      label: isMobile
-        ? `${item.shortTier} [${item.shortDisplay}]`
-        : `${item.tier} — [ ${item.display} ]`,
-      base: item.base,
-      latencyNs: item.latencyNs,
-      color: item.color,
-    }));
-  }, [isMobile]);
-
-  const chartDefinition = useMemo(() => {
-    const scaleInstance = scaleLog().domain([0.5, 50000]);
-
-    return defineChart({
-      marks: [
-        barX(chartData, {
-          y: "label",
-          x1: "base",
-          x2: "latencyNs",
-          fill: (d: LatencyDatum) => d.color,
-          radius: 4,
-        }),
-      ],
-      scales: {
-        y: {
-          scale: () => scaleBand<string>().padding(isMobile ? 0.22 : 0.18),
-        },
-        x: {
-          scale: scaleInstance,
-          grid: true,
-          axis: {
-            label: isMobile
-              ? "Latencia en ns (Escala Log₁₀)"
-              : "Latencia en Nanosegundos (Escala Logarítmica — multichase)",
-            ticks: { count: isMobile ? 3 : 6 },
-          },
+  return defineChart({
+    marks: [
+      barX(chartData, {
+        y: "label",
+        x1: "base",
+        x2: "latencyNs",
+        fill: (d: LatencyDatum) => d.color,
+        radius: 4,
+      }),
+    ],
+    scales: {
+      y: {
+        scale: () => scaleBand<string>().padding(isMobile ? 0.22 : 0.18),
+      },
+      x: {
+        scale: scaleLog().domain([0.5, 50000]),
+        grid: true,
+        axis: {
+          label: isMobile
+            ? "Latencia en ns (Escala Log₁₀)"
+            : "Latencia en Nanosegundos (Escala Logarítmica — multichase)",
+          ticks: { count: isMobile ? 3 : 6 },
         },
       },
-    });
-  }, [chartData, isMobile]);
+    },
+  });
+}
+
+const LATENCY_CHART_CACHE = new Map<boolean, ReturnType<typeof buildLatencyChartDefinition>>();
+
+function getLatencyChartDefinition(isMobile: boolean) {
+  let cached = LATENCY_CHART_CACHE.get(isMobile);
+  if (!cached) {
+    cached = buildLatencyChartDefinition(isMobile);
+    LATENCY_CHART_CACHE.set(isMobile, cached);
+  }
+  return cached;
+}
+
+export function MemoryLatencyChart() {
+  const { isMobile } = useDeckViewport();
+  const chartDefinition = getLatencyChartDefinition(isMobile);
 
   return (
     <div className="flex w-full flex-col gap-1.5 @min-[768px]/deck:gap-2">
@@ -153,8 +160,8 @@ export function MemoryLatencyChart() {
             <span className="inline-block h-2 w-2 rounded-xs bg-mfqc-pink @min-[768px]/deck:h-2.5 @min-[768px]/deck:w-2.5" />
             NVLink
           </span>
-          <span className="flex items-center gap-1 text-[#a855f7]">
-            <span className="inline-block h-2 w-2 rounded-xs bg-[#a855f7] @min-[768px]/deck:h-2.5 @min-[768px]/deck:w-2.5" />
+          <span className="flex items-center gap-1 text-mfqc-purple">
+            <span className="inline-block h-2 w-2 rounded-xs bg-mfqc-purple @min-[768px]/deck:h-2.5 @min-[768px]/deck:w-2.5" />
             Red RDMA
           </span>
         </div>

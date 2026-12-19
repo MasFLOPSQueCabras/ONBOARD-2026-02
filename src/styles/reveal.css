@@ -18,13 +18,6 @@ html:not(.reveal-print) #root {
   background: transparent !important;
 }
 
-*,
-*::before,
-*::after {
-  -webkit-print-color-adjust: exact !important;
-  print-color-adjust: exact !important;
-}
-
 .reveal-viewport {
   --r-controls-spacing: calc(16px + env(safe-area-inset-bottom, 0px));
   background-color: var(--color-mfqc-black) !important;
@@ -51,7 +44,6 @@ html:not(.reveal-print) .reveal-viewport::before {
 
 /* Overhead Inky Neon Light Fixture & Cone - Subtle & Refined */
 html:not(.reveal-print) .reveal-viewport::after,
-#poster-root::after,
 .poster-preview::after {
   content: "";
   position: fixed;
@@ -84,7 +76,6 @@ html.reveal-print .reveal-viewport::after {
 
 @media print {
   .reveal-viewport::after,
-  #poster-root::after,
   .poster-preview::after {
     display: none !important;
   }

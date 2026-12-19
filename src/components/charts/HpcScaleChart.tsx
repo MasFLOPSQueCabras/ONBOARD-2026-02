@@ -1,4 +1,3 @@
-import { useMemo } from "react";
 import { defineChart, barX } from "@tanstack/charts";
 import { scaleBand } from "@tanstack/charts/scales/band";
 import { scaleLog } from "d3-scale";
@@ -25,45 +24,65 @@ const METRIC_CONFIG = {
   },
 };
 
+function buildMetricRows(metric: MetricType) {
+  const { base } = METRIC_CONFIG[metric];
+  return HARDWARE_TIERS.flatMap((item) => {
+    const fact = item[metric];
+    return fact
+      ? [
+          {
+            ...fact,
+            id: item.id,
+            name: item.shortName,
+            label: `${item.shortName} · ${fact.display}`,
+            base,
+            color: item.color,
+          },
+        ]
+      : [];
+  });
+}
+
+const METRIC_ROWS = {
+  bandwidth: buildMetricRows("bandwidth"),
+  power: buildMetricRows("power"),
+} as const;
+
+function buildScaleChartDefinition(metric: MetricType, isMobile: boolean) {
+  const config = METRIC_CONFIG[metric];
+  const rows = METRIC_ROWS[metric];
+  return defineChart({
+    marks: [
+      barX(rows, { y: "label", x1: "base", x2: "value", fill: (row) => row.color, radius: 4 }),
+    ],
+    scales: {
+      y: { scale: () => scaleBand<string>().padding(0.3) },
+      x: {
+        scale: scaleLog().domain(config.domain),
+        grid: true,
+        axis: { label: config.unit, ticks: { count: isMobile ? 3 : 6 } },
+      },
+    },
+  });
+}
+
+const SCALE_CHART_CACHE = new Map<string, ReturnType<typeof buildScaleChartDefinition>>();
+
+function getScaleChartDefinition(metric: MetricType, isMobile: boolean) {
+  const key = `${metric}:${isMobile}`;
+  let cached = SCALE_CHART_CACHE.get(key);
+  if (!cached) {
+    cached = buildScaleChartDefinition(metric, isMobile);
+    SCALE_CHART_CACHE.set(key, cached);
+  }
+  return cached;
+}
+
 export function HpcScaleChart({ metric }: { metric: MetricType }) {
   const { isMobile } = useDeckViewport();
   const config = METRIC_CONFIG[metric];
-  const rows = useMemo(
-    () =>
-      HARDWARE_TIERS.flatMap((item) => {
-        const fact = item[metric];
-        return fact
-          ? [
-              {
-                ...fact,
-                id: item.id,
-                name: item.shortName,
-                label: `${item.shortName} · ${fact.display}`,
-                base: config.base,
-                color: item.color,
-              },
-            ]
-          : [];
-      }),
-    [metric, config.base],
-  );
-  const definition = useMemo(
-    () =>
-      defineChart({
-        marks: [
-          barX(rows, { y: "label", x1: "base", x2: "value", fill: (row) => row.color, radius: 4 }),
-        ],
-        scales: {
-          y: { scale: () => scaleBand<string>().padding(0.3) },
-          x: {
-            scale: scaleLog().domain(config.domain),
-            grid: true,
-            axis: { label: config.unit, ticks: { count: isMobile ? 3 : 6 } },
-          },
-        },
-      }),
-    [rows, config.domain, config.unit, isMobile],
-  );
+  const rows = METRIC_ROWS[metric];
+  const definition = getScaleChartDefinition(metric, isMobile);
 
   return (
     <div className="min-w-0 w-full" data-chart={metric}>

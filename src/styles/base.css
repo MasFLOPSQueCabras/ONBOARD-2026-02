@@ -59,6 +59,13 @@ html {
   text-rendering: optimizeLegibility;
 }
 
+*,
+*::before,
+*::after {
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
 svg {
   shape-rendering: geometricPrecision;
   text-rendering: geometricPrecision;

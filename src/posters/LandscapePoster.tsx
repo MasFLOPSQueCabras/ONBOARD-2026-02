@@ -4,10 +4,10 @@ import { MFQC_CONFIG, MFQC_COPY } from "../config";
 
 export function LandscapePoster() {
   return (
-    <div className="relative box-border flex w-full max-w-[1100px] flex-col justify-between border-4 border-mfqc-cyan bg-mfqc-card p-5 shadow-[12px_12px_0px_#ffe600] sm:p-8 md:shadow-[16px_16px_0px_#ffe600] print:h-[calc(7.8in-1px)] print:w-full print:max-w-none print:border-4 print:border-mfqc-cyan print:bg-mfqc-card print:p-6 print:shadow-none">
+    <div className="relative box-border flex w-full max-w-[1100px] flex-col justify-between border-4 border-mfqc-cyan bg-mfqc-card p-5 shadow-[12px_12px_0px_var(--color-mfqc-yellow)] sm:p-8 md:shadow-[16px_16px_0px_var(--color-mfqc-yellow)] print:h-[calc(7.8in-1px)] print:w-full print:max-w-none print:border-4 print:border-mfqc-cyan print:bg-mfqc-card print:p-6 print:shadow-none">
       {/* Top Bar */}
       <div className="flex w-full items-center justify-between gap-3 border-b border-white/20 pb-3 font-mono text-xs uppercase sm:text-sm">
-        <span className="inky-badge bg-mfqc-cyan px-2.5 py-0.5 font-extrabold text-mfqc-black shadow-[2px_2px_0px_#ffe600]">
+        <span className="inky-badge bg-mfqc-cyan px-2.5 py-0.5 font-extrabold text-mfqc-black shadow-[2px_2px_0px_var(--color-mfqc-yellow)]">
           MFQC // SUPERCOMPUTING
         </span>
         <span className="font-bold text-mfqc-yellow">
@@ -20,7 +20,7 @@ export function LandscapePoster() {
         {/* Left Column (7 cols) */}
         <div className="flex flex-col gap-3 text-left md:col-span-7 print:col-span-7">
           <h1 className="m-0 font-display text-[clamp(1.25rem,6vw,1.875rem)] leading-[1.22] font-extrabold text-white sm:text-5xl sm:leading-[1.15]">
-            <PosterBrand badgeClassName="px-2.5 shadow-[5px_5px_0px_#00f5d4] sm:px-4 sm:shadow-[7px_7px_0px_#00f5d4]" />
+            <PosterBrand badgeClassName="px-2.5 shadow-[5px_5px_0px_var(--color-mfqc-cyan)] sm:px-4 sm:shadow-[7px_7px_0px_var(--color-mfqc-cyan)]" />
           </h1>
 
           <p className="text-sm leading-relaxed text-mfqc-gray sm:text-base">
@@ -37,7 +37,7 @@ export function LandscapePoster() {
         </div>
 
         {/* Right Column (5 cols): QR Box */}
-        <div className="flex flex-col items-center justify-center border-4 border-mfqc-yellow bg-mfqc-black p-4 text-center shadow-[6px_6px_0px_#00f5d4] md:col-span-5 print:col-span-5 print:shadow-none">
+        <div className="flex flex-col items-center justify-center border-4 border-mfqc-yellow bg-mfqc-black p-4 text-center shadow-[6px_6px_0px_var(--color-mfqc-cyan)] md:col-span-5 print:col-span-5 print:shadow-none">
           <div className="bg-white p-2.5">
             <OnboardingQR size={220} className="h-[150px] w-[150px] sm:h-[190px] sm:w-[190px]" />
           </div>
