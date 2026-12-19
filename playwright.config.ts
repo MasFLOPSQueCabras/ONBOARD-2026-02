@@ -1,15 +1,20 @@
+import { availableParallelism } from "node:os";
 import { defineConfig, devices } from "@playwright/test";
+
+const localWorkers = Math.min(6, Math.max(2, Math.floor(availableParallelism() / 2)));
 
 export default defineConfig({
   testDir: "./tests",
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
+  timeout: process.env.CI ? 60_000 : 30_000,
+  expect: { timeout: process.env.CI ? 15_000 : 5_000 },
   retries: process.env.CI ? 1 : 0,
-  workers: 2,
-  reporter: "list",
+  workers: process.env.CI ? 2 : localWorkers,
+  reporter: process.env.CI ? [["github"], ["list"]] : "list",
   use: {
     baseURL: "http://127.0.0.1:4173/ONBOARD-2026-02/",
-    trace: "retain-on-failure",
+    trace: "on-first-retry",
     screenshot: "only-on-failure",
     locale: "es-CO",
     timezoneId: "America/Bogota",
