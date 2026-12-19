@@ -13,7 +13,7 @@ bun install
 bun run dev
 bun run build
 bun run preview
-bun run check        # Format, lint & type-check (vp check)
+bun run check        # Format, lint & type-check (Bun native)
 bun run check:unused # Detect unused files, exports & deps (Knip)
 bun run email:dev    # Preview React Email templates (localhost:3000)
 bun run email:build  # Export HTML & plain-text emails to emails/dist/

@@ -52,7 +52,7 @@ function activateOnReload(worker: ServiceWorker | null) {
 }
 
 export function startOffline() {
-  if (!import.meta.env.PROD || state !== "disabled") return;
+  if (process.env.NODE_ENV !== "production" || state !== "disabled") return;
   if (!window.isSecureContext || !("serviceWorker" in navigator)) {
     setState("error");
     return;

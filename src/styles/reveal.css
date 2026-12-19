@@ -70,11 +70,11 @@ html:not(.reveal-print) .reveal-viewport::after,
     ),
     /* Downward glowing light cone - gentle 5.5% intensity */
     radial-gradient(
-      ellipse 48% 220px at 50% 0%,
-      rgba(255, 230, 0, 0.055) 0%,
-      rgba(0, 245, 212, 0.02) 40%,
-      transparent 75%
-    );
+        ellipse 48% 220px at 50% 0%,
+        rgba(255, 230, 0, 0.055) 0%,
+        rgba(0, 245, 212, 0.02) 40%,
+        transparent 75%
+      );
   z-index: 0;
 }
 

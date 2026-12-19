@@ -3,7 +3,7 @@
     "target": "ESNext",
     "lib": ["ESNext", "DOM", "DOM.Iterable"],
     "module": "ESNext",
-    "types": ["vite/client"],
+    "types": ["node"],
     "allowArbitraryExtensions": true,
     "skipLibCheck": true,
 

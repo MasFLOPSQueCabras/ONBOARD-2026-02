@@ -41,33 +41,35 @@ export const test = base.extend<{ release: ReleaseServer }>({
     if (!baseURL) throw new Error("Missing production base URL");
     const basePath = new URL(baseURL).pathname;
     const release: ReleaseServer = { url: "", version: 1 };
-    const server = createServer(async (request, response) => {
-      try {
-        const url = new URL(request.url!, "http://localhost");
-        if (!url.pathname.startsWith(basePath)) {
+    const server = createServer((request, response) => {
+      void (async () => {
+        try {
+          const url = new URL(request.url!, "http://localhost");
+          if (!url.pathname.startsWith(basePath)) {
+            response.writeHead(404).end();
+            return;
+          }
+          let name = decodeURIComponent(url.pathname.slice(basePath.length));
+          if (!name || name.endsWith("/")) name += "index.html";
+          const file = resolve(dist, name);
+          if (!file.startsWith(dist + sep)) {
+            response.writeHead(404).end();
+            return;
+          }
+          if (release.unavailableFileSuffix && name.endsWith(release.unavailableFileSuffix)) {
+            response.writeHead(503).end("Download interrupted");
+            return;
+          }
+          const content = await readReleaseFile(file, release.version);
+          response.writeHead(200, {
+            "Content-Type": types[extname(file)] ?? "application/octet-stream",
+            "Cache-Control": "no-store",
+          });
+          response.end(content);
+        } catch {
           response.writeHead(404).end();
-          return;
         }
-        let name = decodeURIComponent(url.pathname.slice(basePath.length));
-        if (!name || name.endsWith("/")) name += "index.html";
-        const file = resolve(dist, name);
-        if (!file.startsWith(dist + sep)) {
-          response.writeHead(404).end();
-          return;
-        }
-        if (release.unavailableFileSuffix && name.endsWith(release.unavailableFileSuffix)) {
-          response.writeHead(503).end("Download interrupted");
-          return;
-        }
-        const content = await readReleaseFile(file, release.version);
-        response.writeHead(200, {
-          "Content-Type": types[extname(file)] ?? "application/octet-stream",
-          "Cache-Control": "no-store",
-        });
-        response.end(content);
-      } catch {
-        response.writeHead(404).end();
-      }
+      })();
     });
     await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
     const address = server.address();

@@ -146,9 +146,8 @@ test("unavailable service worker storage leaves the presentation usable", async 
   release,
 }) => {
   await page.addInitScript(() => {
-    navigator.serviceWorker.register = async () => {
-      throw new DOMException("Storage unavailable", "SecurityError");
-    };
+    navigator.serviceWorker.register = () =>
+      Promise.reject(new DOMException("Storage unavailable", "SecurityError"));
   });
   await page.goto(release.url);
   await expect(page.locator("html")).toHaveAttribute("data-offline-state", "error");

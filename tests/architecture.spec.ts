@@ -15,7 +15,7 @@ function expectArchitectureFits(page: Page, selector = "section.present:not(.sta
   return expectSlideFits(page.locator(selector), "h2,h3,p,svg,.diagram-steps", 1);
 }
 
-test.beforeEach(async ({ page }) => {
+test.beforeEach(({ page }) => {
   page.on("pageerror", (error) => {
     throw error;
   });

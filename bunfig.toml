@@ -1,0 +1,12 @@
+[serve.static]
+plugins = ["bun-plugin-tailwind"]
+
+[fmt]
+printWidth = 100
+
+[lint]
+typeAware = true
+
+[lint.rules]
+"react/rules-of-hooks" = "error"
+"react/only-export-components" = ["warn", { allowConstantExport = true }]

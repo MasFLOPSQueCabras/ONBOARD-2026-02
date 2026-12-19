@@ -28,3 +28,6 @@ public/exports/
 # Browser verification artifacts
 test-results/
 playwright-report/
+
+# Incremental TypeScript / Bun check caches
+*.tsbuildinfo

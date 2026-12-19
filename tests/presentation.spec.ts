@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { openDeck, expectSlideFits, selectSlide, exportPdf, EXPECTED_SLIDES } from "./support/deck";
 
-test.beforeEach(async ({ page }) => {
+test.beforeEach(({ page }) => {
   page.on("pageerror", (error) => {
     throw error;
   });

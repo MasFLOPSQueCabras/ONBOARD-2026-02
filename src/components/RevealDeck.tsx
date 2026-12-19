@@ -41,8 +41,8 @@ export function Deck({ config, initialSlide, children }: DeckProps) {
         el.querySelectorAll("section").forEach((section) => {
           section.removeAttribute("hidden");
           section.removeAttribute("aria-hidden");
-          if ((section as HTMLElement).style.display === "none") {
-            (section as HTMLElement).style.display = "block";
+          if (section.style.display === "none") {
+            section.style.display = "block";
           }
         });
       };

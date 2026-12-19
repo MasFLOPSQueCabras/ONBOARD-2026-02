@@ -26,19 +26,11 @@ jobs:
         with:
           bun-version-file: ".bun-version"
 
-      - name: Setup Vite+
-        uses: voidzero-dev/setup-vp@v1.23.1
-        with:
-          node-version: "26"
-          cache: true
-          run-install: false
-          package-manager: false
-
       - name: Install locked dependencies
         run: bun install --frozen-lockfile
 
       - name: Static checks & email render
-        run: bun run check && bun run check:unused && bun run email:build
+        run: bun --parallel check check:unused email:build
 
       - name: Cache Playwright browsers
         id: playwright-cache
