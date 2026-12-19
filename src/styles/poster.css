@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "./fonts.css";
 @import "./base.css";
+@import "./flicker.css";
 
 /* Cross-document View Transitions between the deck (/) and printable posters (/posters/). */
 @media screen and (prefers-reduced-motion: no-preference) {
@@ -37,5 +38,22 @@
 @media print {
   #poster-root::after {
     display: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+  }
+
+  .text-mfqc-yellow,
+  .text-mfqc-cyan,
+  .text-mfqc-pink,
+  .title-neon-flops,
+  .inky-badge {
+    filter: none !important;
+    text-shadow: none !important;
   }
 }

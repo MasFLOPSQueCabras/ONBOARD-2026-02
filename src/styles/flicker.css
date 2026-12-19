@@ -1,0 +1,113 @@
+/* Synchronized overhead light fixture and neon flicker (3.6s cadence). */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @keyframes bulb-overhead-flicker {
+    0%,
+    39.999%,
+    41.6%,
+    43.4%,
+    72.999%,
+    74.4%,
+    100% {
+      opacity: 1;
+      filter: drop-shadow(0 0 5px rgba(255, 230, 0, 0.3));
+    }
+    40%,
+    41.599% {
+      opacity: 0.15;
+      filter: none;
+    }
+    41.8%,
+    43.399% {
+      opacity: 0.35;
+      filter: drop-shadow(0 0 1px rgba(255, 230, 0, 0.1));
+    }
+    73%,
+    74.399% {
+      opacity: 0.45;
+      filter: drop-shadow(0 0 2px rgba(255, 230, 0, 0.15));
+    }
+  }
+
+  @keyframes neon-bulb-flicker {
+    0%,
+    39.999%,
+    41.6%,
+    43.4%,
+    72.999%,
+    74.4%,
+    100% {
+      opacity: 1;
+      text-shadow:
+        0 0 2px color-mix(in srgb, currentColor 65%, transparent),
+        0 0 6px color-mix(in srgb, currentColor 25%, transparent);
+    }
+    40%,
+    41.599% {
+      opacity: 0.22;
+      text-shadow: none;
+    }
+    41.8%,
+    43.399% {
+      opacity: 0.45;
+      text-shadow: 0 0 1px color-mix(in srgb, currentColor 40%, transparent);
+    }
+    73%,
+    74.399% {
+      opacity: 0.65;
+      text-shadow: 0 0 1.5px color-mix(in srgb, currentColor 50%, transparent);
+    }
+  }
+
+  @keyframes neon-box-flicker {
+    0%,
+    39.999%,
+    41.6%,
+    43.4%,
+    72.999%,
+    74.4%,
+    100% {
+      opacity: 1;
+      filter: drop-shadow(0 0 4px rgba(255, 230, 0, 0.35));
+    }
+    40%,
+    41.599% {
+      opacity: 0.25;
+      filter: none;
+    }
+    41.8%,
+    43.399% {
+      opacity: 0.48;
+      filter: none;
+    }
+    73%,
+    74.399% {
+      opacity: 0.72;
+      filter: drop-shadow(0 0 2px rgba(255, 230, 0, 0.15));
+    }
+  }
+
+  /* Overhead fixture flicker (deck & screen posters) */
+  html:not(.reveal-print) .reveal-viewport:has(.reveal[data-motion="enabled"])::after,
+  .poster-preview::after,
+  #poster-root::after {
+    animation: bulb-overhead-flicker 3.6s infinite;
+  }
+
+  html:not(.reveal-print) .reveal-viewport:has(.reveal[data-motion-paused="true"])::after {
+    animation-play-state: paused !important;
+  }
+
+  /* Active slide & screen poster neon text flicker */
+  .reveal[data-motion="enabled"]
+    [data-motion-active]
+    :is(.text-mfqc-yellow, .text-mfqc-cyan, .text-mfqc-pink),
+  :is(#poster-root, .poster-preview) :is(.text-mfqc-yellow, .text-mfqc-cyan, .text-mfqc-pink) {
+    animation: neon-bulb-flicker 3.6s infinite ease-in-out;
+  }
+
+  /* Active slide header badge & poster neon blocks */
+  .reveal[data-motion="enabled"] [data-motion-active] .inky-badge,
+  :is(#poster-root, .poster-preview) :is(.inky-badge, .title-neon-flops) {
+    animation: neon-box-flicker 3.6s infinite ease-in-out;
+  }
+}
