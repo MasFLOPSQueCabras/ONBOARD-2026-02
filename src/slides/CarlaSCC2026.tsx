@@ -6,7 +6,6 @@ import { SlidePoints } from "../components/SlidePoints";
 export function CarlaSCC2026() {
   return (
     <Slide>
-      {/* 1a. HITO CARLA 2026 */}
       <SlideSection
         brand="MFQC // CARLA 2026"
         meta="EXPERIENCIA EN COMPETENCIA"
@@ -35,7 +34,6 @@ export function CarlaSCC2026() {
         />
       </SlideSection>
 
-      {/* 1b. FOTOGRAFÍA DEL EQUIPO */}
       <SlideSection brand="MFQC // EQUIPO" meta="FOTOGRAFÍA OFICIAL DEL EQUIPO">
         <div className="flex flex-col items-center justify-center gap-4">
           <img
@@ -59,7 +57,6 @@ export function CarlaSCC2026() {
         </div>
       </SlideSection>
 
-      {/* 2a. DOMINIO: BMC & BAREMETAL */}
       <SlideSection
         brand="MFQC // CARLA 2026"
         meta="INFRAESTRUCTURA & BARE-METAL"
@@ -88,7 +85,6 @@ export function CarlaSCC2026() {
         />
       </SlideSection>
 
-      {/* 2b. DOMINIO: INFINIBAND & HPL */}
       <SlideSection
         brand="MFQC // CARLA 2026"
         meta="MÁXIMO RENDIMIENTO"

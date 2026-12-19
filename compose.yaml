@@ -1,0 +1,32 @@
+x-mfqc: &mfqc
+  image: ghcr.io/masflopsquecabras/onboard-2026-02/dev:latest
+  build:
+    context: .
+  init: true
+  ipc: host
+  working_dir: /workspace
+  volumes:
+    - .:/workspace:z
+
+services:
+  dev:
+    <<: *mfqc
+    command: bun run dev
+    ports:
+      - "5173:5173"
+
+  preview:
+    <<: *mfqc
+    command: bun run preview --host 0.0.0.0 --port 4173
+    ports:
+      - "4173:4173"
+
+  email:
+    <<: *mfqc
+    command: bun run email:dev
+    ports:
+      - "3000:3000"
+
+  ci:
+    <<: *mfqc
+    command: sh -c "bun install --frozen-lockfile && bun --parallel check check:unused email:build && bun run test:e2e"

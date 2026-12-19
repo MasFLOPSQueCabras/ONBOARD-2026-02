@@ -1,0 +1,11 @@
+.git
+.github
+.agents
+.react-email
+node_modules
+dist
+emails/dist
+public/exports
+test-results
+playwright-report
+*.tsbuildinfo

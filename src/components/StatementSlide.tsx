@@ -32,10 +32,8 @@ export function StatementSlide({
   return (
     <section>
       <div className="box-border flex h-full w-full flex-col justify-between p-5 pb-24 @min-[768px]/deck:px-20 @min-[768px]/deck:pt-12 @min-[768px]/deck:pb-16">
-        {/* Top Header Bar */}
         <SlideHeader brand={brand} meta={meta} />
 
-        {/* Center Prominent Statement & Detail */}
         <div className="flex flex-1 flex-col justify-center gap-3.5 py-4 @min-[768px]/deck:gap-8 @min-[768px]/deck:py-8">
           {tag && (
             <span

@@ -6,7 +6,6 @@ import { StatementSlide } from "../components/StatementSlide";
 export function Skillset() {
   return (
     <Slide>
-      {/* 1a. SKILLSET: BAREMETAL & LINUX */}
       <SlideSection
         brand="MFQC // SKILLSET 01"
         meta="INFRA-DEVOPS & BARE-METAL"
@@ -35,7 +34,6 @@ export function Skillset() {
         />
       </SlideSection>
 
-      {/* 1b. SKILLSET: REDES & ORQUESTACIÓN */}
       <SlideSection
         brand="MFQC // SKILLSET 01"
         meta="HPC-OPS: REDES & SLURM"
@@ -64,7 +62,6 @@ export function Skillset() {
         />
       </SlideSection>
 
-      {/* 2a. SKILLSET: PARALELISMO DISTRIBUIDO */}
       <SlideSection
         brand="MFQC // SKILLSET 02"
         meta="PARALELISMO: CPU & CLÚSTER"
@@ -93,7 +90,6 @@ export function Skillset() {
         />
       </SlideSection>
 
-      {/* 2b. SKILLSET: GPUS & MOJO */}
       <SlideSection
         brand="MFQC // SKILLSET 02"
         meta="ACELERADORES"
@@ -122,7 +118,6 @@ export function Skillset() {
         />
       </SlideSection>
 
-      {/* 3a. SKILLSET: MÉTODOS NUMÉRICOS */}
       <SlideSection
         brand="MFQC // SKILLSET 03"
         meta="MÉTODOS NUMÉRICOS"
@@ -151,7 +146,6 @@ export function Skillset() {
         />
       </SlideSection>
 
-      {/* 3b. SKILLSET: SIMULACIONES & IA */}
       <SlideSection
         brand="MFQC // SKILLSET 03"
         meta="CIENCIA APLICADA & IA"
@@ -180,7 +174,6 @@ export function Skillset() {
         />
       </SlideSection>
 
-      {/* 4a. SKILLSET: COMPILADORES & TOOLCHAINS */}
       <SlideSection
         brand="MFQC // SKILLSET 04"
         meta="TOOLCHAINS PROFESIONALES"
@@ -209,7 +202,6 @@ export function Skillset() {
         />
       </SlideSection>
 
-      {/* 4b. SKILLSET: BENCHMARKING & SPACK */}
       <SlideSection
         brand="MFQC // SKILLSET 04"
         meta="MEDICIÓN & ENTORNOS"
@@ -238,7 +230,6 @@ export function Skillset() {
         />
       </SlideSection>
 
-      {/* 5a. SKILLSET: HARDWARE PROFILING */}
       <SlideSection
         brand="MFQC // SKILLSET 05"
         meta="PROFILERS: PERF & NSIGHT"
@@ -267,7 +258,6 @@ export function Skillset() {
         />
       </SlideSection>
 
-      {/* 5b. SKILLSET: EBPF & KERNEL */}
       <SlideSection
         brand="MFQC // SKILLSET 05"
         meta="OBSERVABILIDAD EN LINUX"
@@ -296,7 +286,6 @@ export function Skillset() {
         />
       </SlideSection>
 
-      {/* 6a. SKILLSET: SISTEMAS DE BAJA LATENCIA */}
       <SlideSection
         brand="MFQC // SKILLSET 06"
         meta="APLICACIÓN EN CUALQUIER STACK"
@@ -325,7 +314,6 @@ export function Skillset() {
         />
       </SlideSection>
 
-      {/* 6b. STATEMENT: MECHANICAL SYMPATHY */}
       <StatementSlide
         brand="MFQC // MENTALIDAD"
         meta="MECHANICAL SYMPATHY"

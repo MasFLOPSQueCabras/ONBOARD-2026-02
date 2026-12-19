@@ -141,7 +141,6 @@ export function MemoryLatencyChart() {
 
   return (
     <div className="flex w-full flex-col gap-1.5 @min-[768px]/deck:gap-2">
-      {/* Leyenda y equivalencia de tiempo */}
       <div className="flex flex-wrap items-center justify-between gap-1.5 @min-[768px]/deck:gap-2">
         <span className="font-mono text-[10px] text-white/80 @min-[768px]/deck:text-[13px]">
           ⚡ 1 ciclo CPU ≈ 0.25 ns a 4.0 GHz
@@ -167,7 +166,6 @@ export function MemoryLatencyChart() {
         </div>
       </div>
 
-      {/* TanStack Chart adaptado */}
       <div className="w-full">
         <Chart
           height={isMobile ? 310 : 390}

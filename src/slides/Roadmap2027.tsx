@@ -5,7 +5,6 @@ import { SlidePoints } from "../components/SlidePoints";
 export function Roadmap2027() {
   return (
     <Slide>
-      {/* 1a. ASC CHALLENGE */}
       <SlideSection
         brand="MFQC // ROADMAP 2027"
         meta="META 01: ASIA & MUNDIAL"
@@ -34,7 +33,6 @@ export function Roadmap2027() {
         />
       </SlideSection>
 
-      {/* 1b. CARLA SCC */}
       <SlideSection
         brand="MFQC // ROADMAP 2027"
         meta="META 02: LATINOAMÉRICA"
@@ -63,7 +61,6 @@ export function Roadmap2027() {
         />
       </SlideSection>
 
-      {/* 2a. SUPERCOMPUTING (SC) */}
       <SlideSection
         brand="MFQC // ROADMAP 2027"
         meta="META 03: LA CUMBRE MUNDIAL"
@@ -92,7 +89,6 @@ export function Roadmap2027() {
         />
       </SlideSection>
 
-      {/* 2b. OBJETIVO DEL EQUIPO */}
       <SlideSection
         brand="MFQC // ROADMAP 2027"
         meta="MISIÓN DEL SEMILLERO"

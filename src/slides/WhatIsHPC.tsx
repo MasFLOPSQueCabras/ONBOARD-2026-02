@@ -7,7 +7,6 @@ import { ComputeTransformation, ConnectedCluster } from "../components/ComputeAr
 export function WhatIsHPC() {
   return (
     <Slide id="what-is-hpc">
-      {/* 1. CLÚSTER: CÓMPUTO */}
       <SlideSection
         data-auto-animate
         data-auto-animate-id="compute-architecture"
@@ -33,7 +32,6 @@ export function WhatIsHPC() {
         </div>
       </SlideSection>
 
-      {/* 2. CLÚSTER: RED */}
       <SlideSection
         data-auto-animate
         data-auto-animate-id="compute-architecture"
@@ -59,7 +57,6 @@ export function WhatIsHPC() {
         </div>
       </SlideSection>
 
-      {/* 3. ALMACENAMIENTO PARALELO */}
       <SlideSection
         brand="MFQC // HPC"
         meta="CAPA 03: ALMACENAMIENTO"
@@ -88,7 +85,6 @@ export function WhatIsHPC() {
         />
       </SlideSection>
 
-      {/* 4. PLANIFICADOR & ORQUESTACIÓN */}
       <SlideSection
         brand="MFQC // HPC"
         meta="CAPA 04: ORQUESTACIÓN"
@@ -117,7 +113,6 @@ export function WhatIsHPC() {
         />
       </SlideSection>
 
-      {/* 5. SCC: LÍMITE ENERGÉTICO */}
       <SlideSection
         brand="MFQC // SCC"
         meta="STUDENT CLUSTER COMPETITION"
@@ -146,7 +141,6 @@ export function WhatIsHPC() {
         />
       </SlideSection>
 
-      {/* 6. SCC: LA CARRERA */}
       <SlideSection
         brand="MFQC // SCC"
         meta="48 HORAS NON-STOP"

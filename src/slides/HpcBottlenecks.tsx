@@ -7,7 +7,6 @@ import { HardwarePacketFlow } from "../components/HardwarePacketFlow";
 export function HpcBottlenecks() {
   return (
     <Slide id="bottlenecks">
-      {/* 1a. THE MEMORY WALL: FLOPS VS BANDWIDTH */}
       <SlideSection
         className="packet-slide"
         bodyClassName="packet-body"
@@ -31,7 +30,6 @@ export function HpcBottlenecks() {
         </div>
       </SlideSection>
 
-      {/* 1b. STATEMENT: LA FÍSICA DEL BYTE */}
       <StatementSlide
         brand="MFQC // MUROS FÍSICOS"
         meta="ENERGÍA: MOVER VS CALCULAR"
@@ -47,7 +45,6 @@ export function HpcBottlenecks() {
         accent="cyan"
       />
 
-      {/* 2a. SWITCHES DE ALTA DENSIDAD */}
       <SlideSection
         brand="MFQC // MUROS FÍSICOS"
         meta="RED: TOPOLOGÍAS NO BLOQUEANTES"
@@ -76,7 +73,6 @@ export function HpcBottlenecks() {
         />
       </SlideSection>
 
-      {/* 2b. CONGESTIÓN Y HEAD-OF-LINE BLOCKING */}
       <SlideSection
         className="packet-slide"
         bodyClassName="packet-body"
@@ -100,7 +96,6 @@ export function HpcBottlenecks() {
         </div>
       </SlideSection>
 
-      {/* 3a. STATEMENT: SINCRONIZACIÓN COLECTIVA */}
       <StatementSlide
         brand="MFQC // MUROS FÍSICOS"
         meta="SINCRONIZACIÓN GLOBAL"
@@ -115,7 +110,6 @@ export function HpcBottlenecks() {
         accent="yellow"
       />
 
-      {/* 3b. LA TIRANÍA DEL NODO MÁS LENTO */}
       <SlideSection
         brand="MFQC // MUROS FÍSICOS"
         meta="LATENCIA DE COLA"
@@ -144,7 +138,6 @@ export function HpcBottlenecks() {
         />
       </SlideSection>
 
-      {/* 4a. LITOGRAFÍA EUV & TRANSISTORES GAA */}
       <SlideSection
         brand="MFQC // SILICIO"
         meta="LITOGRAFÍA SUB-2 NM"
@@ -173,7 +166,6 @@ export function HpcBottlenecks() {
         />
       </SlideSection>
 
-      {/* 4b. BACKSIDE POWER DELIVERY */}
       <SlideSection
         brand="MFQC // SILICIO"
         meta="ENERGÍA EN EL DIE"
@@ -202,7 +194,6 @@ export function HpcBottlenecks() {
         />
       </SlideSection>
 
-      {/* 5a. EL LÍMITE DE RETÍCULO */}
       <SlideSection
         brand="MFQC // EMPAQUETADO"
         meta="LÍMITE FÍSICO (~858 MM²)"
@@ -231,7 +222,6 @@ export function HpcBottlenecks() {
         />
       </SlideSection>
 
-      {/* 5b. CHIPLETS & COWOS 3D */}
       <SlideSection
         brand="MFQC // EMPAQUETADO"
         meta="INTEGRACIÓN 2.5D / 3D"
@@ -260,7 +250,6 @@ export function HpcBottlenecks() {
         />
       </SlideSection>
 
-      {/* 6a. EL COBRE TOCA TECHO */}
       <SlideSection
         brand="MFQC // FOTÓNICA"
         meta="LÍMITES DEL COBRE"
@@ -289,7 +278,6 @@ export function HpcBottlenecks() {
         />
       </SlideSection>
 
-      {/* 6b. CO-PACKAGED OPTICS (CPO) */}
       <SlideSection
         brand="MFQC // FOTÓNICA"
         meta="SILICON PHOTONICS"
@@ -318,7 +306,6 @@ export function HpcBottlenecks() {
         />
       </SlideSection>
 
-      {/* 7a. TERMODINÁMICA: 1,000 W POR SOCKET */}
       <SlideSection
         brand="MFQC // TERMODINÁMICA"
         meta="EL FIN DEL AIRE"
@@ -347,7 +334,6 @@ export function HpcBottlenecks() {
         />
       </SlideSection>
 
-      {/* 7b. DIRECT LIQUID COOLING & INMERSIÓN */}
       <SlideSection
         brand="MFQC // TERMODINÁMICA"
         meta="GESTIÓN TÉRMICA"
@@ -376,7 +362,6 @@ export function HpcBottlenecks() {
         />
       </SlideSection>
 
-      {/* 8a. CONSUMO ELÉCTRICO GIGAWATT */}
       <SlideSection
         brand="MFQC // ENERGÍA"
         meta="ESCALA GIGAWATT"
@@ -405,7 +390,6 @@ export function HpcBottlenecks() {
         />
       </SlideSection>
 
-      {/* 8b. REACTORES SMR & GREEN500 */}
       <SlideSection
         brand="MFQC // ENERGÍA"
         meta="EFICIENCIA & POTENCIA FIRME"
@@ -434,7 +418,6 @@ export function HpcBottlenecks() {
         />
       </SlideSection>
 
-      {/* 9a. JERARQUÍAS PROFUNDAS DE MEMORIA */}
       <SlideSection
         brand="MFQC // SILICIO EN CÓDIGO"
         meta="MEMORIA EN GPU"
@@ -469,7 +452,6 @@ export function HpcBottlenecks() {
         />
       </SlideSection>
 
-      {/* 9b. LA PENALIZACIÓN DE ESCALÓN */}
       <SlideSection
         brand="MFQC // SILICIO EN CÓDIGO"
         meta="LOCALIDAD DE DATOS"
@@ -498,7 +480,6 @@ export function HpcBottlenecks() {
         />
       </SlideSection>
 
-      {/* 10a. ASINCRONÍA & TMA */}
       <SlideSection
         brand="MFQC // SILICIO EN CÓDIGO"
         meta="HARDWARE ASÍNCRONO"
@@ -527,7 +508,6 @@ export function HpcBottlenecks() {
         />
       </SlideSection>
 
-      {/* 10b. EL PELIGRO DEL SILICIO OCIOSO */}
       <SlideSection
         brand="MFQC // SILICIO EN CÓDIGO"
         meta="EFICIENCIA REAL"

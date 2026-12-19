@@ -7,7 +7,6 @@ import { FeatureItem } from "../components/FeatureItem";
 export function JoinAndFeedback() {
   return (
     <Slide id="feedback">
-      {/* 1a. FEEDBACK: PREGUNTA 1 */}
       <SlideSection
         brand="MFQC // FEEDBACK"
         meta="MURO DE POST-ITS: PREGUNTA 01"
@@ -26,7 +25,6 @@ export function JoinAndFeedback() {
         </div>
       </SlideSection>
 
-      {/* 1b. FEEDBACK: PREGUNTA 2 */}
       <SlideSection
         brand="MFQC // FEEDBACK"
         meta="MURO DE POST-ITS: PREGUNTA 02"
@@ -61,7 +59,6 @@ export function JoinAndFeedback() {
         />
       </SlideSection>
 
-      {/* 2a. ÚNETE AL EQUIPO */}
       <SlideSection
         brand="MFQC // ONBOARDING"
         meta="COMUNIDAD & CONTACTO"

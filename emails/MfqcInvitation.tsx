@@ -83,7 +83,6 @@ export default function MfqcInvitation({
             padding: "28px",
           }}
         >
-          {/* Top Bar — matches SlideHeader & Posters */}
           <Section
             style={{
               borderBottom: "2px solid rgba(255, 255, 255, 0.2)",
@@ -128,7 +127,6 @@ export default function MfqcInvitation({
             </Row>
           </Section>
 
-          {/* Greeting & Hero Title (single occurrence, Syne 800) */}
           <Section style={{ marginTop: "24px", marginBottom: "20px" }}>
             <Text
               className="mfqc-text-gray"
@@ -190,7 +188,6 @@ export default function MfqcInvitation({
             </Text>
           </Section>
 
-          {/* Pillars */}
           <Section
             style={{
               marginTop: "20px",
@@ -239,7 +236,6 @@ export default function MfqcInvitation({
             </Text>
           </Section>
 
-          {/* Event Details */}
           <Section
             style={{
               marginTop: "20px",
@@ -302,7 +298,6 @@ export default function MfqcInvitation({
             ))}
           </Section>
 
-          {/* Action Buttons */}
           <Section style={{ marginTop: "20px", marginBottom: "24px" }}>
             <Row>
               <Column align="center" style={{ padding: "6px" }}>
@@ -398,7 +393,6 @@ export default function MfqcInvitation({
             }}
           />
 
-          {/* Footer */}
           <Section>
             <Text
               style={{

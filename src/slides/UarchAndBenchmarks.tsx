@@ -7,7 +7,6 @@ import { MemoryLatencyChart } from "../components/charts/MemoryLatencyChart";
 export function UarchAndBenchmarks() {
   return (
     <Slide id="architecture">
-      {/* 1. UARCH: CPU & MEMORIA */}
       <SlideSection
         brand="MFQC // UARCH"
         meta="MICROARQUITECTURA DE CPU"
@@ -36,7 +35,6 @@ export function UarchAndBenchmarks() {
         />
       </SlideSection>
 
-      {/* 2. UARCH: GPUS & ACELERADORES */}
       <SlideSection
         brand="MFQC // UARCH"
         meta="ACELERADORES"
@@ -65,7 +63,6 @@ export function UarchAndBenchmarks() {
         />
       </SlideSection>
 
-      {/* 3. BENCHMARK: HPL LINPACK */}
       <SlideSection
         brand="MFQC // BENCHMARKS"
         meta="MÉTRICA: TFLOPS (FP64)"
@@ -94,7 +91,6 @@ export function UarchAndBenchmarks() {
         />
       </SlideSection>
 
-      {/* 4. BENCHMARK: STREAM */}
       <SlideSection
         brand="MFQC // BENCHMARKS"
         meta="MÉTRICA: GB/s"
@@ -123,7 +119,6 @@ export function UarchAndBenchmarks() {
         />
       </SlideSection>
 
-      {/* 5. BENCHMARK: MULTICHASE */}
       <SlideSection
         brand="MFQC // BENCHMARKS"
         meta="MÉTRICA: NANOSEGUNDOS"
@@ -152,7 +147,6 @@ export function UarchAndBenchmarks() {
         />
       </SlideSection>
 
-      {/* 6. BENCHMARK: HWLOC */}
       <SlideSection
         brand="MFQC // BENCHMARKS"
         meta="TOPOLOGÍA DEL SERVIDOR"
@@ -181,7 +175,6 @@ export function UarchAndBenchmarks() {
         />
       </SlideSection>
 
-      {/* 7a. STATEMENT: ANALOGÍA DE LATENCIA */}
       <StatementSlide
         brand="MFQC // BENCHMARKS"
         meta="ESCALA HUMANA DE TIEMPOS"
@@ -197,7 +190,6 @@ export function UarchAndBenchmarks() {
         accent="yellow"
       />
 
-      {/* 7b. GRÁFICA DE LATENCIA */}
       <SlideSection
         brand="MFQC // BENCHMARKS"
         meta="JERARQUÍA DE MEMORIA (MULTICHASE)"

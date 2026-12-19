@@ -20,7 +20,6 @@ fn vecadd_gpu(
 export function NextStepsMojo() {
   return (
     <Slide>
-      {/* 1a. LA TORRE DE BABEL DEL SOFTWARE */}
       <SlideSection
         brand="MFQC // SOFTWARE"
         meta="EL RETO DE LA PROGRAMABILIDAD"
@@ -49,7 +48,6 @@ export function NextStepsMojo() {
         />
       </SlideSection>
 
-      {/* 1b. COMPILACIÓN MULTINIVEL CON MLIR */}
       <SlideSection
         brand="MFQC // SOFTWARE"
         meta="COMPILADORES MODERNOS: MLIR"
@@ -78,7 +76,6 @@ export function NextStepsMojo() {
         />
       </SlideSection>
 
-      {/* 2a. STATEMENT: TWO-LANGUAGE PROBLEM */}
       <StatementSlide
         brand="MFQC // MOJO 🔥"
         meta="FIN DEL TWO-LANGUAGE PROBLEM"
@@ -93,7 +90,6 @@ export function NextStepsMojo() {
         accent="yellow"
       />
 
-      {/* 2b. MOJO SOBRE MLIR */}
       <SlideSection
         brand="MFQC // MOJO 🔥"
         meta="UN LENGUAJE PARA TODO EL SILICIO"
@@ -122,7 +118,6 @@ export function NextStepsMojo() {
         />
       </SlideSection>
 
-      {/* 3a. CONCEPTO SIMT EN GPU */}
       <SlideSection
         brand="MFQC // MOJO GPU"
         meta="PARALELISMO SIMT"
@@ -151,7 +146,6 @@ export function NextStepsMojo() {
         />
       </SlideSection>
 
-      {/* 3b. KERNEL EN CÓDIGO VIVO */}
       <SlideSection
         brand="MFQC // MOJO GPU"
         meta="VECADD_KERNEL.MOJO"
@@ -172,7 +166,6 @@ export function NextStepsMojo() {
         </div>
       </SlideSection>
 
-      {/* 4a. STATEMENT: LECTURES PIONERAS */}
       <StatementSlide
         brand="MFQC // LECTURES"
         meta="PUENTE AL SEMILLERO"
@@ -188,7 +181,6 @@ export function NextStepsMojo() {
         accent="yellow"
       />
 
-      {/* 4b. HANDS-ON ABIERTO */}
       <SlideSection
         brand="MFQC // LECTURES"
         meta="TALLERES PRÁCTICOS"

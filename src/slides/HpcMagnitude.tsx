@@ -8,7 +8,6 @@ import { HpcScaleChart, HpcScaleCards } from "../components/charts/HpcScaleChart
 export function HpcMagnitude() {
   return (
     <Slide id="hpc-magnitude">
-      {/* 1. PORTÁTIL ULTRACOMPACTO */}
       <SlideSection
         brand="MFQC // ESCALA HPC"
         meta="ESCALA 01: PORTÁTIL"
@@ -37,7 +36,6 @@ export function HpcMagnitude() {
         />
       </SlideSection>
 
-      {/* 2. DESKTOP ENTUSIASTA (RTX 5090) */}
       <SlideSection
         brand="MFQC // ESCALA HPC"
         meta="ESCALA 02: DESKTOP"
@@ -66,7 +64,6 @@ export function HpcMagnitude() {
         />
       </SlideSection>
 
-      {/* 3. REGLAS PARA COMPARAR */}
       <SlideSection
         brand="MFQC // ESCALA HPC"
         meta="CÓMO LEER LAS MÉTRICAS"
@@ -106,7 +103,6 @@ export function HpcMagnitude() {
         />
       </SlideSection>
 
-      {/* 4. CAPACIDAD DE MEMORIA POR ESCALA */}
       <SlideSection
         brand="MFQC // ESCALA HPC"
         meta="CAPACIDAD DE MEMORIA"
@@ -123,7 +119,6 @@ export function HpcMagnitude() {
         </div>
       </SlideSection>
 
-      {/* 5a. STATEMENT: ANCHO DE BANDA */}
       <StatementSlide
         brand="MFQC // ESCALA HPC"
         meta="FLUJO DE DATOS A ESCALA"
@@ -138,7 +133,6 @@ export function HpcMagnitude() {
         accent="cyan"
       />
 
-      {/* 5b. GRÁFICA: ANCHO DE BANDA */}
       <SlideSection
         brand="MFQC // ESCALA HPC"
         meta="MEMORIA LOCAL Y AGREGADA (GB/s)"
@@ -155,7 +149,6 @@ export function HpcMagnitude() {
         </div>
       </SlideSection>
 
-      {/* 6a. STATEMENT: FACTURA TÉRMICA */}
       <StatementSlide
         brand="MFQC // ESCALA HPC"
         meta="LA FACTURA TÉRMICA"
@@ -171,7 +164,6 @@ export function HpcMagnitude() {
         accent="yellow"
       />
 
-      {/* 6b. GRÁFICA: CONSUMO ENERGÉTICO */}
       <SlideSection
         brand="MFQC // ESCALA HPC"
         meta="POTENCIA ESPECIFICADA (WATTS)"
@@ -188,7 +180,6 @@ export function HpcMagnitude() {
         </div>
       </SlideSection>
 
-      {/* 7a. ANATOMÍA DE UN NODO HPC: DENSIDAD DE SILICIO */}
       <SlideSection
         brand="MFQC // ESCALA HPC"
         meta="ESCALA 03: NODO HPC"
@@ -217,7 +208,6 @@ export function HpcMagnitude() {
         />
       </SlideSection>
 
-      {/* 7b. ANATOMÍA DE UN NODO HPC: MALLA NVLINK */}
       <SlideSection
         brand="MFQC // ESCALA HPC"
         meta="ESCALA 03: INTERCONEXIÓN INTERNA"
@@ -246,11 +236,9 @@ export function HpcMagnitude() {
         />
       </SlideSection>
 
-      {/* 8. DEL NODO AL RACK Y AI FACTORY (VERA RUBIN + DSX POD) */}
       <VeraRubinDsx />
       <DsxPodSpecs />
 
-      {/* 9a. ESCALA DE RED DEL CLÚSTER */}
       <SlideSection
         brand="MFQC // ESCALA HPC"
         meta="ESCALA 05: RED DEL CLÚSTER"
@@ -279,7 +267,6 @@ export function HpcMagnitude() {
         />
       </SlideSection>
 
-      {/* 9b. ALMACENAMIENTO Y OFFLOAD A ESCALA */}
       <SlideSection
         brand="MFQC // ESCALA HPC"
         meta="ESCALA 05: DATOS Y SERVICIOS"
@@ -308,7 +295,6 @@ export function HpcMagnitude() {
         />
       </SlideSection>
 
-      {/* 10a. TOP500 & LA BARRERA EXASCALE */}
       <SlideSection
         brand="MFQC // TOP500"
         meta="ESCALA 06: EXASCALE"
@@ -337,7 +323,6 @@ export function HpcMagnitude() {
         />
       </SlideSection>
 
-      {/* 10b. TOP500: CIENCIA DE FRONTERA */}
       <SlideSection
         brand="MFQC // TOP500"
         meta="IMPACTO EN CIENCIA E IA"
@@ -372,7 +357,6 @@ export function HpcMagnitude() {
         />
       </SlideSection>
 
-      {/* 11a. PRE-ENTRENAMIENTO MASIVO */}
       <SlideSection
         brand="MFQC // WORKLOADS: IA"
         meta="PREENTRENAMIENTO"
@@ -401,7 +385,6 @@ export function HpcMagnitude() {
         />
       </SlideSection>
 
-      {/* 11b. 3D PARALLELISM & ALLREDUCE */}
       <SlideSection
         brand="MFQC // WORKLOADS: IA"
         meta="ENTRENAMIENTO DISTRIBUIDO"
@@ -430,7 +413,6 @@ export function HpcMagnitude() {
         />
       </SlideSection>
 
-      {/* 12a. INFERENCIA & DICTADURA DEL ANCHO DE BANDA */}
       <SlideSection
         brand="MFQC // WORKLOADS: IA"
         meta="INFERENCIA"
@@ -459,7 +441,6 @@ export function HpcMagnitude() {
         />
       </SlideSection>
 
-      {/* 12b. EL MURO DEL KV-CACHE */}
       <SlideSection
         brand="MFQC // WORKLOADS: IA"
         meta="INFERENCIA A ESCALA"
@@ -494,7 +475,6 @@ export function HpcMagnitude() {
         />
       </SlideSection>
 
-      {/* 13a. CÓMPUTO CIENTÍFICO: RIGOR FP64 */}
       <SlideSection
         brand="MFQC // WORKLOADS: CIENCIA"
         meta="PRECISIÓN NUMÉRICA"
@@ -523,7 +503,6 @@ export function HpcMagnitude() {
         />
       </SlideSection>
 
-      {/* 13b. CÓMPUTO CIENTÍFICO: ÁLGEBRA DISPERSA & AI FOR SCIENCE */}
       <SlideSection
         brand="MFQC // WORKLOADS: CIENCIA"
         meta="FRONTERA COMPUTACIONAL"

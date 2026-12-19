@@ -21,7 +21,20 @@ bun run email:copy   # Export & copy ready-to-paste <body> HTML to clipboard
 bun run test:e2e     # Build and run Playwright suite (Chromium, Firefox, WebKit)
 ```
 
-First-time browser setup for E2E tests: `bunx --no-install playwright install chromium firefox webkit`.
+First-time local browser setup (outside the container): `bunx --no-install playwright install chromium firefox webkit`.
+
+## Container (Reproducible Dev & CI)
+
+Use the prebuilt multi-arch image (`ghcr.io/masflopsquecabras/onboard-2026-02/dev`) with Podman or Docker — Chromium, Firefox, WebKit, and Bun are pre-installed:
+
+```bash
+podman compose up dev      # Dev server (http://localhost:5173)
+podman compose up preview  # Production preview (http://localhost:4173/ONBOARD-2026-02/)
+podman compose up email    # Email preview (http://localhost:3000)
+podman compose run --rm ci # Full CI suite (checks, email build, E2E across 3 browsers)
+```
+
+Works identically with `docker compose` or via `.devcontainer/devcontainer.json`.
 
 ## Structure
 

@@ -8,6 +8,7 @@ Before finishing changes, run the relevant checks:
 - `bun run check:unused` — unused files, exports, and dependencies (`knip`)
 - `bun run email:build` — verify email export (when changing `emails/` or `src/config.ts`)
 - `bun run test:e2e` — build and run Playwright suite across Chromium, Firefox, and WebKit (for UI, layout, print, or offline changes)
+- Keep `Dockerfile` base image tags/digests aligned with `@playwright/test` in `package.json` and `.bun-version`.
 
 ## Skills
 

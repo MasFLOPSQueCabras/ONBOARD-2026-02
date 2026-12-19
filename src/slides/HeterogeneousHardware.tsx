@@ -7,7 +7,6 @@ import { SystolicArray } from "../components/SystolicArray";
 export function HeterogeneousHardware() {
   return (
     <Slide>
-      {/* 1a. STATEMENT: THE FREE LUNCH IS OVER */}
       <StatementSlide
         brand="MFQC // HETEROGENEIDAD"
         meta="THE FREE LUNCH IS OVER"
@@ -22,7 +21,6 @@ export function HeterogeneousHardware() {
         accent="yellow"
       />
 
-      {/* 1b. PARADIGMA HETEROGÉNEO */}
       <SlideSection
         brand="MFQC // HETEROGENEIDAD"
         meta="SILICIO ESPECIALIZADO"
@@ -51,7 +49,6 @@ export function HeterogeneousHardware() {
         />
       </SlideSection>
 
-      {/* 2a. TPU: MATRICES SISTÓLICAS */}
       <SlideSection
         brand="MFQC // ACELERADORES"
         meta="GOOGLE CLOUD TPU"
@@ -94,7 +91,6 @@ export function HeterogeneousHardware() {
         <SystolicArray />
       </SlideSection>
 
-      {/* 2b. TPU: TOROS ÓPTICOS OCS */}
       <SlideSection
         brand="MFQC // ACELERADORES"
         meta="TPU: TOPOLOGÍA DINÁMICA"
@@ -123,7 +119,6 @@ export function HeterogeneousHardware() {
         />
       </SlideSection>
 
-      {/* 3a. TENSTORRENT: NÚCLEOS TENSIX */}
       <SlideSection
         brand="MFQC // ACELERADORES"
         meta="RISC-V & FLUJO ESPACIAL"
@@ -152,7 +147,6 @@ export function HeterogeneousHardware() {
         />
       </SlideSection>
 
-      {/* 3b. TENSTORRENT: NOC BIDIMENSIONAL */}
       <SlideSection
         brand="MFQC // ACELERADORES"
         meta="RED EN CHIP 2D"
@@ -181,7 +175,6 @@ export function HeterogeneousHardware() {
         />
       </SlideSection>
 
-      {/* 4a. RDMA & KERNEL BYPASS */}
       <SlideSection
         brand="MFQC // RED INTELIGENTE"
         meta="RDMA & KERNEL BYPASS"
@@ -210,7 +203,6 @@ export function HeterogeneousHardware() {
         />
       </SlideSection>
 
-      {/* 4b. STATEMENT: GPUDIRECT RDMA */}
       <StatementSlide
         brand="MFQC // RED INTELIGENTE"
         meta="GPUDIRECT RDMA"
@@ -225,7 +217,6 @@ export function HeterogeneousHardware() {
         accent="cyan"
       />
 
-      {/* 5a. SILICIO DE RED: CONNECTX & PENSANDO */}
       <SlideSection
         brand="MFQC // RED INTELIGENTE"
         meta="NICS PROGRAMABLES"
@@ -255,7 +246,6 @@ export function HeterogeneousHardware() {
         />
       </SlideSection>
 
-      {/* 5b. TELEMETRÍA & ULTRA ETHERNET */}
       <SlideSection
         brand="MFQC // RED INTELIGENTE"
         meta="ESTÁNDAR ABIERTO: UEC"
@@ -284,7 +274,6 @@ export function HeterogeneousHardware() {
         />
       </SlideSection>
 
-      {/* 6a. DATA PROCESSING UNITS (DPUS) */}
       <SlideSection
         brand="MFQC // RED INTELIGENTE"
         meta="EL TERCER PILAR: DPUS"
@@ -313,7 +302,6 @@ export function HeterogeneousHardware() {
         />
       </SlideSection>
 
-      {/* 6b. IN-NETWORK COMPUTING & SHARP */}
       <SlideSection
         brand="MFQC // RED INTELIGENTE"
         meta="CÓMPUTO EN TRÁNSITO"

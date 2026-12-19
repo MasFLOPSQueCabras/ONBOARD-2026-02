@@ -1,0 +1,13 @@
+{
+  "name": "MFQC Onboarding",
+  "build": {
+    "dockerfile": "../Dockerfile",
+    "context": ".."
+  },
+  "workspaceFolder": "/workspace",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached",
+  "runArgs": ["--init", "--ipc=host"],
+  "remoteUser": "pwuser",
+  "forwardPorts": [5173, 4173, 3000],
+  "postCreateCommand": "bun install --frozen-lockfile"
+}
