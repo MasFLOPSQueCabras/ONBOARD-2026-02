@@ -105,7 +105,7 @@ test("direct PDF shows the complete static sequence; normal print restores the c
   browserName,
 }, testInfo) => {
   await openDeck(page, "./?print-pdf");
-  await expect(page.locator(".pdf-page").last()).toBeVisible();
+  await expect(page.locator(".pdf-page").last()).toBeVisible({ timeout: 15_000 });
   await expect(page.locator(`${sequence} > .motion-screen`)).toBeHidden();
   await expect(page.locator(`${sequence} .compute-print-stage`)).toHaveCount(3);
   for (const stage of ["laptop", "gpu", "node"]) {

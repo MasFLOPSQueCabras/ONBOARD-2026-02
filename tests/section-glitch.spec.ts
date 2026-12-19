@@ -57,19 +57,13 @@ test("section glitch fires once per section entry and not on fragments or overvi
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await expect(page.locator(".reveal")).toHaveAttribute("data-motion", "enabled");
   expect(await count()).toBe(2);
-  // Freeze one 120ms entry for a review screenshot, then restore normal playback.
+  // Freeze one 120ms entry at 40ms via CSS so slow CI frames cannot finish it before capture.
   await page.evaluate(() => {
-    document.addEventListener("animationstart", function capture(e) {
-      if (e.animationName !== "mfqc-section-glitch") return;
-      const a = (e.target as HTMLElement)
-        .getAnimations()
-        .find((a) => a instanceof CSSAnimation && a.animationName === "mfqc-section-glitch");
-      if (a) {
-        a.pause();
-        a.currentTime = 40;
-      }
-      document.removeEventListener("animationstart", capture);
-    });
+    const freeze = document.createElement("style");
+    freeze.id = "test-freeze-glitch";
+    freeze.textContent =
+      ".section-entry-glitch { animation-play-state: paused !important; animation-delay: -40ms !important; }";
+    document.head.append(freeze);
     window.RevealDeck?.slide(
       window.RevealDeck.getIndices(document.getElementById("bottlenecks")!).h,
       0,
@@ -78,11 +72,9 @@ test("section glitch fires once per section entry and not on fragments or overvi
   await expect.poll(count).toBe(3);
   await expect(page.locator(".section-entry-glitch")).toHaveCSS("animation-duration", "0.12s");
   await page.screenshot({ path: info.outputPath("glitch.png") });
-  await page.evaluate(() =>
-    document.getAnimations().forEach((a) => {
-      if (a.playState === "paused") a.play();
-    }),
-  );
+  await page.evaluate(() => {
+    document.getElementById("test-freeze-glitch")?.remove();
+  });
   await expect(page.locator(".section-entry-glitch")).toHaveCount(0);
 });
 test("direct entry and print suppress decorative motion as requested", async ({ page }) => {
