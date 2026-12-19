@@ -31,22 +31,50 @@ function HardwareBlock({
   );
 }
 
+const QUEUE_ITEMS = Array.from({ length: 4 }, (_, index) => ({
+  index,
+  offset: index * 19,
+  style: { "--queue-delay": `${index * 180}ms` } as CSSProperties,
+}));
+
+const FLOW_META = {
+  memory: {
+    label: "Rutas de datos entre procesadores y memoria",
+    normalCopy:
+      "Amarillo: datos desde RAM/HBM hacia el procesador. Cian: transferencia entre CPU y GPU.",
+    busyCopy:
+      "Si las solicitudes superan lo que puede servir la memoria, se acumulan y el procesador espera.",
+    bandwidthTerm: "Ancho de banda de memoria",
+    bandwidthDef: "Bytes/s entre la memoria y el procesador.",
+  },
+  network: {
+    label: "Varios emisores comparten un enlace de salida",
+    normalCopy: "Dos emisores envían datos a través de un enlace de salida compartido.",
+    busyCopy: "Si llegan más datos de los que pueden salir, crece la cola y aumenta la espera.",
+    bandwidthTerm: "Ancho de banda de interconexión",
+    bandwidthDef: "Bytes/s entre dispositivos o nodos.",
+  },
+} as const;
+
+const PACKET_COLORS = ["memory", "network"] as const;
+const FLOW_STEP_LABELS = ["Flujo", "Cuello de botella"] as const;
+
 function WaitingQueue({ x, y }: { x: number; y: number }) {
   return (
     <g className="packet-queue">
       <text className="packet-detail" x={x + 35} y={y - 9}>
         Cola de espera
       </text>
-      {Array.from({ length: 4 }, (_, index) => (
+      {QUEUE_ITEMS.map(({ index, offset, style }) => (
         <rect
           className="packet-queued-item"
           key={index}
-          x={x + index * 19}
+          x={x + offset}
           y={y}
           width="13"
           height="14"
           rx="2"
-          style={{ "--queue-delay": `${index * 180}ms` } as CSSProperties}
+          style={style}
         />
       ))}
     </g>
@@ -62,9 +90,7 @@ function PacketDiagram({
 }) {
   const id = useId().replaceAll(":", "");
   const isMemory = kind === "memory";
-  const label = isMemory
-    ? "Rutas de datos entre procesadores y memoria"
-    : "Varios emisores comparten un enlace de salida";
+  const { label } = FLOW_META[kind];
 
   function link(d: string, color: "memory" | "network", limited = false) {
     return (
@@ -84,7 +110,7 @@ function PacketDiagram({
       aria-label={label}
     >
       <defs>
-        {(["memory", "network"] as const).map((color) => (
+        {PACKET_COLORS.map((color) => (
           <marker
             key={color}
             id={`${id}-${color}`}
@@ -151,13 +177,10 @@ function PacketDiagram({
 }
 
 export function HardwarePacketFlow({ kind }: { kind: FlowKind }) {
-  const isMemory = kind === "memory";
-  const label = isMemory
-    ? "Rutas de datos entre procesadores y memoria"
-    : "Varios emisores comparten un enlace de salida";
+  const meta = FLOW_META[kind];
   return (
-    <figure className="packet-flow" data-packet-flow={kind} aria-label={label}>
-      <DiagramSteps labels={["Flujo", "Cuello de botella"]} />
+    <figure className="packet-flow" data-packet-flow={kind} aria-label={meta.label}>
+      <DiagramSteps labels={FLOW_STEP_LABELS} />
       <div className="packet-scene motion-screen">
         <PacketDiagram kind={kind} />
       </div>
@@ -165,25 +188,13 @@ export function HardwarePacketFlow({ kind }: { kind: FlowKind }) {
         <PacketDiagram kind={kind} staticDiagram />
       </div>
       <div className="packet-explanation">
-        <p className="packet-normal-copy">
-          {isMemory
-            ? "Amarillo: datos desde RAM/HBM hacia el procesador. Cian: transferencia entre CPU y GPU."
-            : "Dos emisores envían datos a través de un enlace de salida compartido."}
-        </p>
-        <p className="packet-busy-copy">
-          {isMemory
-            ? "Si las solicitudes superan lo que puede servir la memoria, se acumulan y el procesador espera."
-            : "Si llegan más datos de los que pueden salir, crece la cola y aumenta la espera."}
-        </p>
+        <p className="packet-normal-copy">{meta.normalCopy}</p>
+        <p className="packet-busy-copy">{meta.busyCopy}</p>
       </div>
       <dl className="packet-definitions">
         <div>
-          <dt>{isMemory ? "Ancho de banda de memoria" : "Ancho de banda de interconexión"}</dt>
-          <dd>
-            {isMemory
-              ? "Bytes/s entre la memoria y el procesador."
-              : "Bytes/s entre dispositivos o nodos."}
-          </dd>
+          <dt>{meta.bandwidthTerm}</dt>
+          <dd>{meta.bandwidthDef}</dd>
         </div>
         <div>
           <dt>Latencia</dt>

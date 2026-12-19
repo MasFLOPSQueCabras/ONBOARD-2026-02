@@ -11,11 +11,12 @@ interface LatencyDatum {
   color: string;
 }
 
+const BASE_LATENCY_NS = 0.5;
+
 const RAW_LATENCY_DATA = [
   {
     tier: "01 // L1 D-Cache",
     shortTier: "01 L1 Cache",
-    base: 0.5,
     latencyNs: 1.0,
     display: "1.0 ns (~4 ciclos CPU)",
     shortDisplay: "1 ns",
@@ -24,7 +25,6 @@ const RAW_LATENCY_DATA = [
   {
     tier: "02 // L2 Cache",
     shortTier: "02 L2 Cache",
-    base: 0.5,
     latencyNs: 3.5,
     display: "3.5 ns (~14 ciclos CPU)",
     shortDisplay: "3.5 ns",
@@ -33,7 +33,6 @@ const RAW_LATENCY_DATA = [
   {
     tier: "03 // L3 Cache (Compartida)",
     shortTier: "03 L3 Cache",
-    base: 0.5,
     latencyNs: 12.0,
     display: "12 ns (~50 ciclos CPU)",
     shortDisplay: "12 ns",
@@ -42,7 +41,6 @@ const RAW_LATENCY_DATA = [
   {
     tier: "04 // RAM DDR5 Local (NUMA 0)",
     shortTier: "04 RAM Local",
-    base: 0.5,
     latencyNs: 70.0,
     display: "70 ns (~280 ciclos CPU)",
     shortDisplay: "70 ns",
@@ -51,7 +49,6 @@ const RAW_LATENCY_DATA = [
   {
     tier: "05 // RAM Remota (Cross-Socket)",
     shortTier: "05 RAM Remota",
-    base: 0.5,
     latencyNs: 135.0,
     display: "135 ns (NUMA Inter-Socket)",
     shortDisplay: "135 ns",
@@ -60,7 +57,6 @@ const RAW_LATENCY_DATA = [
   {
     tier: "06 // NVLink Inter-GPU (VRAM Remota)",
     shortTier: "06 NVLink GPU",
-    base: 0.5,
     latencyNs: 280.0,
     display: "280 ns (Malla GPU NVLink)",
     shortDisplay: "280 ns",
@@ -69,7 +65,6 @@ const RAW_LATENCY_DATA = [
   {
     tier: "07 // InfiniBand RDMA (Red Clúster)",
     shortTier: "07 InfiniBand",
-    base: 0.5,
     latencyNs: 1200.0,
     display: "1,200 ns (1.2 µs sin kernel)",
     shortDisplay: "1.2 µs",
@@ -78,20 +73,19 @@ const RAW_LATENCY_DATA = [
   {
     tier: "08 // Red Ethernet TCP/IP Tradicional",
     shortTier: "08 Ethernet TCP",
-    base: 0.5,
     latencyNs: 25000.0,
     display: "25,000 ns (25 µs con kernel Linux)",
     shortDisplay: "25 µs",
     color: "#64748b",
   },
-];
+] as const;
 
 function buildLatencyChartDefinition(isMobile: boolean) {
   const chartData: readonly LatencyDatum[] = RAW_LATENCY_DATA.map((item) => ({
     label: isMobile
       ? `${item.shortTier} [${item.shortDisplay}]`
       : `${item.tier} — [ ${item.display} ]`,
-    base: item.base,
+    base: BASE_LATENCY_NS,
     latencyNs: item.latencyNs,
     color: item.color,
   }));

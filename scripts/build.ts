@@ -14,13 +14,17 @@ const base = isProd ? "/ONBOARD-2026-02/" : "/";
 rmSync(outdir, { recursive: true, force: true });
 mkdirSync(assetsDir, { recursive: true });
 
+const copiedFonts = new Set<string>();
 const woff2AssetsPlugin: BunPlugin = {
   name: "woff2-assets",
   setup(build) {
     build.onResolve({ filter: /\.woff2$/ }, (args) => {
       const resolved = Bun.resolveSync(args.path, args.resolveDir);
       const name = basename(resolved);
-      cpSync(resolved, resolve(assetsDir, name));
+      if (!copiedFonts.has(name)) {
+        copiedFonts.add(name);
+        cpSync(resolved, resolve(assetsDir, name));
+      }
       return { path: `${base}assets/${name}`, external: true };
     });
   },

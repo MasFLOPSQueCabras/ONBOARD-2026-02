@@ -1,15 +1,19 @@
-import { test, expect } from "@playwright/test";
-import { openDeck, selectSlide, expectSlideFits, exportPdf, EXPECTED_SLIDES } from "./support/deck";
-for (const viewport of [
-  { width: 1440, height: 900 },
-  { width: 390, height: 844 },
-  { width: 844, height: 390 },
-  { width: 820, height: 1180 },
-]) {
-  test(`hardware cards reveal and reverse ${viewport.width}`, async ({ page }, info) => {
-    page.on("pageerror", (e) => {
-      throw e;
-    });
+import { expect, test } from "@playwright/test";
+import {
+  EXPECTED_SLIDES,
+  RESPONSIVE_VIEWPORTS,
+  expectSlideFits,
+  exportPdf,
+  failOnPageError,
+  openDeck,
+  selectSlide,
+  waitForPrintReady,
+} from "./support/deck";
+
+test.beforeEach(({ page }) => failOnPageError(page));
+
+for (const viewport of RESPONSIVE_VIEWPORTS) {
+  test(`hardware cards reveal and reverse ${viewport.width}`, async ({ page }) => {
     await page.setViewportSize(viewport);
     await openDeck(page);
     for (const cards of await page.locator("[data-hardware-cards]").all()) {
@@ -34,7 +38,6 @@ for (const viewport of [
       }
       await expectSlideFits(cards, "[data-hardware-cards]", 1);
     }
-    await page.screenshot({ path: info.outputPath("initial.png") });
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.keyboard.press("Space");
     await page.emulateMedia({ reducedMotion: "reduce" });
@@ -44,18 +47,14 @@ for (const viewport of [
     );
   });
 }
-test("hardware print reveals all cards without fragment pages", async ({
-  page,
-  browserName,
-}, info) => {
-  await page.goto("./?print-pdf");
+
+test("hardware print reveals all cards without fragment pages", async ({ page, browserName }) => {
+  await openDeck(page, "./?print-pdf");
   await expect(page.locator(".pdf-page")).toHaveCount(EXPECTED_SLIDES);
-  for (const capability of await page.locator(".hardware-capability").all())
+  for (const capability of await page.locator(".hardware-capability").all()) {
     await expect(capability).toBeVisible();
+  }
   await page.emulateMedia({ media: "print" });
-  await page.evaluate(async () => {
-    await document.fonts.ready;
-    await new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())));
-  });
-  await exportPdf(page, browserName, info.outputPath("hardware.pdf"));
+  await waitForPrintReady(page);
+  await exportPdf(page, browserName);
 });

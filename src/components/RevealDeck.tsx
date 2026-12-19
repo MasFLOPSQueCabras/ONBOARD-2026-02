@@ -38,7 +38,9 @@ export function Deck({ config, initialSlide, children }: DeckProps) {
 
       const unhideOverview = () => {
         if (!deck.isOverview()) return;
-        el.querySelectorAll("section").forEach((section) => {
+        el.querySelectorAll<HTMLElement>(
+          "section[hidden], section[aria-hidden], section[style*='display']",
+        ).forEach((section) => {
           section.removeAttribute("hidden");
           section.removeAttribute("aria-hidden");
           if (section.style.display === "none") {

@@ -17,7 +17,7 @@ const baseNoSlash = basePath.slice(0, -1);
 const server = Bun.serve({
   hostname: values.host,
   port: Number(values.port),
-  async fetch(req) {
+  fetch(req) {
     const url = new URL(req.url);
     const { pathname } = url;
 
@@ -39,20 +39,20 @@ const server = Bun.serve({
       return new Response("Not Found", { status: 404 });
     }
 
+    let stat;
     try {
-      if (statSync(candidate).isDirectory()) {
-        return Response.redirect(new URL(pathname + "/" + url.search, url).href, 302);
-      }
+      stat = statSync(candidate);
     } catch {
       return new Response("Not Found", { status: 404 });
     }
 
-    const file = Bun.file(candidate);
-    if (await file.exists()) {
-      return new Response(file);
+    if (stat.isDirectory()) {
+      return Response.redirect(new URL(pathname + "/" + url.search, url).href, 302);
     }
 
-    return new Response("Not Found", { status: 404 });
+    return stat.isFile()
+      ? new Response(Bun.file(candidate))
+      : new Response("Not Found", { status: 404 });
   },
 });
 

@@ -1,5 +1,15 @@
 import { expect, test, type Page } from "@playwright/test";
-import { openDeck, selectSlide, expectSlideFits, exportPdf, EXPECTED_SLIDES } from "./support/deck";
+import {
+  EXPECTED_SLIDES,
+  RESPONSIVE_VIEWPORTS,
+  countRunningAnimations,
+  expectSlideFits,
+  exportPdf,
+  failOnPageError,
+  openDeck,
+  selectSlide,
+  waitForPrintReady,
+} from "./support/deck";
 
 function diagram(page: Page, kind: "memory" | "network") {
   return page.locator(`[data-packet-flow="${kind}"]`);
@@ -9,19 +19,10 @@ function expectDiagramFits(page: Page, kind: "memory" | "network") {
   return expectSlideFits(diagram(page, kind), "h2,p,svg,dl,.diagram-steps", 1);
 }
 
-test.beforeEach(({ page }) => {
-  page.on("pageerror", (error) => {
-    throw error;
-  });
-});
+test.beforeEach(({ page }) => failOnPageError(page));
 
-for (const viewport of [
-  { width: 1440, height: 900 },
-  { width: 390, height: 844 },
-  { width: 844, height: 390 },
-  { width: 820, height: 1180 },
-]) {
-  test(`packet diagrams and explanations fit ${viewport.width}`, async ({ page }, testInfo) => {
+for (const viewport of RESPONSIVE_VIEWPORTS) {
+  test(`packet diagrams and explanations fit ${viewport.width}`, async ({ page }) => {
     await page.setViewportSize(viewport);
     await openDeck(page, "./#/bottlenecks");
     for (const kind of ["memory", "network"] as const) {
@@ -32,7 +33,6 @@ for (const viewport of [
       await page.keyboard.press("Space");
       await expect(figure.locator(".motion-screen .packet-queue")).toBeVisible();
       await expectDiagramFits(page, kind);
-      await page.screenshot({ path: testInfo.outputPath(`${kind}.png`) });
       await page.keyboard.press("p");
       await expect(figure.locator(".motion-screen .packet-queue")).toBeHidden();
     }
@@ -48,10 +48,7 @@ test("packets only move on the active visible slide and queue stages remain reve
   await openDeck(page, "./#/bottlenecks");
   const memory = page.locator('[data-packet-flow="memory"]');
   const network = page.locator('[data-packet-flow="network"]');
-  const running = () =>
-    memory.evaluate(
-      (el) => el.getAnimations({ subtree: true }).filter((a) => a.playState === "running").length,
-    );
+  const running = () => countRunningAnimations(memory);
   await expect.poll(running).toBe(5);
   expect(await network.evaluate((el) => el.getAnimations({ subtree: true }).length)).toBe(0);
   await page.keyboard.press("Space");
@@ -91,7 +88,7 @@ test("packets only move on the active visible slide and queue stages remain reve
 test("packet PDF and ordinary printing show labeled static queues without particles", async ({
   page,
   browserName,
-}, testInfo) => {
+}) => {
   await openDeck(page, "./?print-pdf");
   await expect(page.locator(".pdf-page")).toHaveCount(EXPECTED_SLIDES);
   for (const kind of ["memory", "network"] as const) {
@@ -101,16 +98,10 @@ test("packet PDF and ordinary printing show labeled static queues without partic
     await expect(figure.locator(".packet-pulse").first()).toBeHidden();
   }
   await page.emulateMedia({ media: "print" });
-  await page.evaluate(async () => {
-    await document.fonts.ready;
-    await new Promise<void>((resolve) =>
-      requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
-    );
-  });
+  await waitForPrintReady(page);
   await exportPdf(
     page,
     browserName,
-    testInfo.outputPath("packet-flow.pdf"),
     await page.evaluate(() => window.RevealDeck?.getSlides().length),
   );
   await page.emulateMedia({ media: "screen" });

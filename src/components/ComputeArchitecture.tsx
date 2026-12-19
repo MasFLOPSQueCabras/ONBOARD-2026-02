@@ -21,7 +21,19 @@ const stages = [
   },
 ] as const;
 
+const STAGE_LABELS = stages.map((stage) => stage.name);
+
+const COMPUTE_UNIT_STYLES: readonly CSSProperties[] = Array.from(
+  { length: 16 },
+  (_, index) =>
+    ({
+      "--cell-x": `${(index % 4) * 26}px`,
+      "--cell-y": `${Math.floor(index / 4) * 26}px`,
+    }) as CSSProperties,
+);
+
 function ComputeDiagram({ stage }: { stage?: ComputeStage }) {
+  const unitStyles = stage === "laptop" ? COMPUTE_UNIT_STYLES.slice(0, 1) : COMPUTE_UNIT_STYLES;
   return (
     <svg className="compute-diagram" data-stage={stage} viewBox="0 0 640 260" aria-hidden="true">
       {(!stage || stage === "laptop") && (
@@ -62,20 +74,8 @@ function ComputeDiagram({ stage }: { stage?: ComputeStage }) {
         </g>
       )}
       <g className="compute-units">
-        {Array.from({ length: stage === "laptop" ? 1 : 16 }, (_, index) => (
-          <rect
-            key={index}
-            className="compute-unit"
-            width="20"
-            height="20"
-            rx="3"
-            style={
-              {
-                "--cell-x": `${(index % 4) * 26}px`,
-                "--cell-y": `${Math.floor(index / 4) * 26}px`,
-              } as CSSProperties
-            }
-          />
+        {unitStyles.map((style, index) => (
+          <rect key={index} className="compute-unit" width="20" height="20" rx="3" style={style} />
         ))}
       </g>
     </svg>
@@ -86,7 +86,7 @@ export function ComputeTransformation() {
   return (
     <figure className="architecture-figure" data-compute-transformation>
       <div className="compute-sequence motion-screen">
-        <DiagramSteps labels={stages.map((stage) => stage.name)} />
+        <DiagramSteps labels={STAGE_LABELS} />
         <div className="compute-focus" data-id="architecture-node">
           <ComputeDiagram />
         </div>

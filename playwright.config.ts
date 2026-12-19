@@ -7,8 +7,6 @@ export default defineConfig({
   testDir: "./tests",
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
-  timeout: process.env.CI ? 60_000 : 30_000,
-  expect: { timeout: process.env.CI ? 15_000 : 5_000 },
   retries: process.env.CI ? 1 : 0,
   workers: process.env.CI ? 2 : localWorkers,
   reporter: process.env.CI ? [["github"], ["list"]] : "list",

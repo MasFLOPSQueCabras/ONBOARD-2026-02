@@ -70,13 +70,9 @@ for (const viewport of viewports) {
 
   test(`posters stay readable without horizontal scrolling at ${viewport.width}×${viewport.height}`, async ({
     page,
-  }, info) => {
+  }) => {
     await page.setViewportSize(viewport);
-    for (const [name, path] of [
-      ["preview", "./?poster"],
-      ["portrait", "posters/"],
-      ["landscape", "posters/?layout=landscape"],
-    ] as const) {
+    for (const path of ["./?poster", "posters/", "posters/?layout=landscape"] as const) {
       await page.goto(path);
       await page.evaluate(() => document.fonts.ready);
       await readyOffline(page);
@@ -89,7 +85,6 @@ for (const viewport of viewports) {
       });
       expect(overflow).toEqual([]);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(viewport.width);
-      await page.screenshot({ path: info.outputPath(`${name}.png`), fullPage: true });
     }
   });
 }

@@ -30,12 +30,11 @@ async function attemptFailedUpdate(page: Page) {
   });
 }
 
-test("a first-slide visit saves every slide, font and both poster views for reopening offline", async ({
+test("a first-slide visit saves every slide, font and image for reopening offline", async ({
   page,
   context,
   release,
-  browserName,
-}, info) => {
+}) => {
   const errors: string[] = [];
   const requests: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
@@ -54,22 +53,59 @@ test("a first-slide visit saves every slide, font and both poster views for reop
     .filter((path) => /\.woff2?$/.test(path));
   expect(fonts).toHaveLength(6);
   expect(fonts.every((path) => path.endsWith(".woff2"))).toBe(true);
-  for (let index = 0; index < EXPECTED_SLIDES; index++) {
-    await page.evaluate((index) => {
-      const deck = window.RevealDeck!;
-      const slide = deck.getSlides()[index]!;
+  const slideIssues = await page.evaluate(async () => {
+    const deck = window.RevealDeck!;
+    const issues: string[] = [];
+    for (const [index, slide] of deck.getSlides().entries()) {
       const { h, v } = deck.getIndices(slide);
       deck.slide(h, v, -1);
-    }, index);
-    const slide = page.locator("section.present:not(.stack)");
-    await expect(slide).toBeVisible();
-    expect((await slide.innerText()).trim()).not.toBe("");
-    for (const img of await slide.locator("img").all()) {
-      await expect
-        .poll(() => img.evaluate((image) => (image as HTMLImageElement).naturalWidth))
-        .toBeGreaterThan(0);
+      await new Promise(requestAnimationFrame);
+      const present = document.querySelector<HTMLElement>("section.present:not(.stack)");
+      if (!present || !present.getClientRects().length) {
+        issues.push(`slide ${index}: not visible`);
+        continue;
+      }
+      if (!present.innerText.trim()) {
+        issues.push(`slide ${index}: empty text`);
+      }
+      for (const img of present.querySelectorAll("img")) {
+        if (!img.complete) {
+          await new Promise<void>((resolve) => {
+            img.addEventListener("load", () => resolve(), { once: true });
+            img.addEventListener("error", () => resolve(), { once: true });
+          });
+        }
+        if (img.naturalWidth === 0) {
+          issues.push(`slide ${index}: broken image ${img.src}`);
+        }
+      }
     }
-  }
+    return issues;
+  });
+  expect(slideIssues).toEqual([]);
+  expect(errors).toEqual([]);
+  expect(
+    requests.filter(
+      (url) => !url.startsWith(release.url) || new URL(url).pathname.endsWith(".woff"),
+    ),
+  ).toEqual([]);
+});
+
+test("a first-slide visit saves posters and print-pdf for reopening offline", async ({
+  page,
+  context,
+  release,
+  browserName,
+}) => {
+  const errors: string[] = [];
+  const requests: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  context.on("request", (request) => {
+    requests.push(request.url());
+  });
+  await openDeck(page, release.url);
+  await readyOffline(page);
+  await context.setOffline(true);
   await page.close();
   const reopened = await context.newPage();
   reopened.on("pageerror", (error) => errors.push(error.message));
@@ -79,36 +115,42 @@ test("a first-slide visit saves every slide, font and both poster views for reop
     await expect(reopened.locator("svg").first()).toBeVisible();
     await reopened.evaluate(() => document.fonts.ready);
     if (path.startsWith("posters/")) {
-      await exportPdf(
-        reopened,
-        browserName,
-        info.outputPath(`${path.includes("landscape") ? "landscape" : "portrait"}-offline.pdf`),
-        1,
-      );
+      await exportPdf(reopened, browserName, 1);
     }
   }
-  await reopened.goto(release.url + "?print-pdf");
+  await openDeck(reopened, release.url + "?print-pdf");
   await expect(reopened.locator(".pdf-page")).toHaveCount(EXPECTED_SLIDES);
-  await reopened.evaluate(() => document.fonts.ready);
-  for (const font of [
-    '400 16px "JetBrains Mono"',
-    '700 16px "JetBrains Mono"',
-    '800 16px "JetBrains Mono"',
-    '400 16px "Space Grotesk"',
-    '700 16px "Space Grotesk"',
-    "800 16px Syne",
-  ]) {
-    const loaded = await reopened.evaluate(async (font) => {
-      const faces = await document.fonts.load(font, "áéíóúñ¿¡");
-      return faces.map((face) => face.status);
-    }, font);
-    expect(loaded, font).toEqual(["loaded"]);
+  const fontResults = await reopened.evaluate(
+    async (fontsToCheck) => {
+      return Promise.all(
+        fontsToCheck.map(async (font) => {
+          const faces = await document.fonts.load(font, "áéíóúñ¿¡");
+          return [font, faces.map((face) => face.status)] as const;
+        }),
+      );
+    },
+    [
+      '400 16px "JetBrains Mono"',
+      '700 16px "JetBrains Mono"',
+      '800 16px "JetBrains Mono"',
+      '400 16px "Space Grotesk"',
+      '700 16px "Space Grotesk"',
+      "800 16px Syne",
+    ],
+  );
+  for (const [font, statuses] of fontResults) {
+    expect(statuses, font).toEqual(["loaded"]);
   }
-  for (const chart of await reopened.locator("[data-chart] svg").all()) {
-    expect(await chart.evaluate((svg) => svg.getBoundingClientRect().width)).toBeGreaterThan(0);
-    expect(await chart.innerHTML()).not.toMatch(/NaN|Infinity/);
-  }
-  await exportPdf(reopened, browserName, info.outputPath("deck-offline.pdf"));
+  const chartIssues = await reopened.evaluate(() =>
+    [...document.querySelectorAll("[data-chart] svg")].flatMap((svg, index) => {
+      const issues: string[] = [];
+      if (svg.getBoundingClientRect().width <= 0) issues.push(`chart ${index}: zero width`);
+      if (/NaN|Infinity/.test(svg.innerHTML)) issues.push(`chart ${index}: invalid number`);
+      return issues;
+    }),
+  );
+  expect(chartIssues).toEqual([]);
+  await exportPdf(reopened, browserName);
   expect(errors).toEqual([]);
   expect(
     requests.filter(

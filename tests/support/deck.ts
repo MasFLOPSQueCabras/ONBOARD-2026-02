@@ -3,6 +3,19 @@ import type {} from "../../src/components/RevealDeck";
 
 export const EXPECTED_SLIDES = 103;
 
+export const RESPONSIVE_VIEWPORTS = [
+  { width: 1440, height: 900 },
+  { width: 390, height: 844 },
+  { width: 844, height: 390 },
+  { width: 820, height: 1180 },
+] as const;
+
+export function failOnPageError(page: Page) {
+  page.on("pageerror", (error) => {
+    throw error;
+  });
+}
+
 export async function readyOffline(page: Page) {
   await page.waitForFunction(() => navigator.serviceWorker.controller?.state === "activated");
   await expect(page.locator("html")).toHaveAttribute("data-offline-state", "ready");
@@ -11,7 +24,12 @@ export async function readyOffline(page: Page) {
 
 export async function openDeck(page: Page, url = "./") {
   await page.goto(url);
-  await page.waitForFunction(() => window.RevealDeck?.isReady());
+  await page.waitForFunction(() => {
+    const deck = window.RevealDeck;
+    if (!deck?.isReady()) return false;
+    if (!new URLSearchParams(location.search).has("print-pdf")) return true;
+    return document.querySelectorAll(".pdf-page").length === deck.getSlides().length;
+  });
   await page.evaluate(() => document.fonts.ready);
 }
 
@@ -26,18 +44,45 @@ export async function selectSlide(content: Locator, fragment = -1) {
   await expect(content).toBeVisible();
 }
 
-export async function exportPdf(
-  page: Page,
-  browserName: string,
-  path: string,
-  expectedPages?: number,
-) {
+export async function slideToId(page: Page, id: string, v = 0, fragment?: number) {
+  await page.evaluate(
+    ({ id, v, fragment }) => {
+      const target = document.getElementById(id);
+      if (!target || !window.RevealDeck) throw new Error(`Missing slide #${id}`);
+      const { h } = window.RevealDeck.getIndices(target);
+      window.RevealDeck.slide(h, v, fragment);
+    },
+    { id, v, fragment },
+  );
+}
+
+export async function waitForPrintReady(page: Page) {
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await new Promise<void>((resolve) =>
+      requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+    );
+  });
+}
+
+export function countRunningAnimations(target: Page | Locator): Promise<number> {
+  if ("goto" in target) {
+    return target.evaluate(
+      () => document.getAnimations().filter((a) => a.playState === "running").length,
+    );
+  }
+  return target.evaluate(
+    (el) => el.getAnimations({ subtree: true }).filter((a) => a.playState === "running").length,
+  );
+}
+
+export async function exportPdf(page: Page, browserName: string, expectedPages?: number) {
   if (browserName !== "chromium") return;
   const pdf = await page.pdf({
-    path,
     preferCSSPageSize: true,
     printBackground: true,
   });
+  expect(pdf.byteLength).toBeGreaterThan(0);
   if (expectedPages !== undefined) {
     expect(pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)?.length).toBe(expectedPages);
   }

@@ -1,11 +1,16 @@
 import { expect, test } from "@playwright/test";
-import { openDeck, expectSlideFits, selectSlide, exportPdf, EXPECTED_SLIDES } from "./support/deck";
+import {
+  EXPECTED_SLIDES,
+  RESPONSIVE_VIEWPORTS,
+  countRunningAnimations,
+  expectSlideFits,
+  exportPdf,
+  failOnPageError,
+  openDeck,
+  selectSlide,
+} from "./support/deck";
 
-test.beforeEach(({ page }) => {
-  page.on("pageerror", (error) => {
-    throw error;
-  });
-});
+test.beforeEach(({ page }) => failOnPageError(page));
 
 test("keyboard navigation, overview and returning from the poster", async ({ page }) => {
   await openDeck(page);
@@ -84,20 +89,14 @@ test("opening order and navigation guide match the keyboard behavior", async ({ 
   await expect(page.locator("#hpc-magnitude")).toHaveClass(/present/);
 });
 
-for (const viewport of [
-  { width: 1440, height: 900 },
-  { width: 390, height: 844 },
-  { width: 844, height: 390 },
-  { width: 820, height: 1180 },
-]) {
-  test(`content fits at ${viewport.width}×${viewport.height}`, async ({ page }, testInfo) => {
+for (const viewport of RESPONSIVE_VIEWPORTS) {
+  test(`content fits at ${viewport.width}×${viewport.height}`, async ({ page }) => {
     await page.setViewportSize(viewport);
     await openDeck(page);
     await expectSlideFits(page.locator(".slides > section").first());
     for (const selector of ["#navigation", "#connect"]) {
       await selectSlide(page.locator(selector).first());
       await expectSlideFits(page.locator(selector));
-      await page.screenshot({ path: testInfo.outputPath(`${selector.slice(1)}.png`) });
     }
     for (const selector of [
       "[data-hardware-cards]",
@@ -107,9 +106,6 @@ for (const viewport of [
       '[data-chart="power"]',
     ]) {
       await selectSlide(page.locator(selector).first());
-      await page.screenshot({
-        path: testInfo.outputPath(`${selector.replace(/[^a-z]/g, "")}.png`),
-      });
       await expectSlideFits(page.locator(selector).first());
     }
     await selectSlide(
@@ -146,23 +142,12 @@ test("reduced motion stops decorative animations in the deck and posters", async
   for (const url of ["./", "./?poster", "./#poster", "posters/", "posters/?layout=landscape"]) {
     await page.goto(url);
     await expect(page.locator("h1").first()).toBeVisible();
-    await expect
-      .poll(() =>
-        page.evaluate(
-          () =>
-            document.getAnimations().filter((animation) => animation.playState === "running")
-              .length,
-        ),
-      )
-      .toBe(0);
+    await expect.poll(() => countRunningAnimations(page)).toBe(0);
     await expect(page.locator(".title-neon-flops").first()).toHaveCSS("opacity", "1");
   }
 });
 
-test("both poster orientations print and remain navigable", async ({
-  page,
-  browserName,
-}, testInfo) => {
+test("both poster orientations print and remain navigable", async ({ page, browserName }) => {
   await page.goto("posters/");
   await page.evaluate(() => document.fonts.ready);
   for (const layout of ["portrait", "landscape"] as const) {
@@ -172,7 +157,7 @@ test("both poster orientations print and remain navigable", async ({
       })
       .click();
     await expect(page.locator("#poster-root svg")).toBeVisible();
-    await exportPdf(page, browserName, testInfo.outputPath(`poster-${layout}.pdf`), 1);
+    await exportPdf(page, browserName, 1);
   }
   await page.getByRole("link", { name: "Volver a Slides" }).click();
   await page.waitForFunction(() => window.RevealDeck?.isReady());
@@ -181,7 +166,7 @@ test("both poster orientations print and remain navigable", async ({
 test("PDF has populated slides, desktop chart labels and contained content", async ({
   page,
   browserName,
-}, testInfo) => {
+}) => {
   await page.setViewportSize({ width: 1920, height: 1080 });
   await openDeck(page, "./?print-pdf");
   await expect(page.locator(".pdf-page").first()).toBeVisible();
@@ -202,10 +187,5 @@ test("PDF has populated slides, desktop chart labels and contained content", asy
     .locator(".pdf-page")
     .evaluateAll((pages) => pages.filter((page) => !page.textContent?.trim()).length);
   expect(emptyPages).toBe(0);
-  await exportPdf(
-    page,
-    browserName,
-    testInfo.outputPath("presentation.pdf"),
-    await page.locator(".pdf-page").count(),
-  );
+  await exportPdf(page, browserName, await page.locator(".pdf-page").count());
 });

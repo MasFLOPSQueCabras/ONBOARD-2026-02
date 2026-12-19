@@ -10,6 +10,12 @@ export interface StatementSlideProps {
   accent?: "yellow" | "cyan" | "pink";
 }
 
+const ACCENT_STYLES = {
+  yellow: { border: "border-mfqc-yellow", tag: "text-mfqc-yellow" },
+  cyan: { border: "border-mfqc-cyan", tag: "text-mfqc-cyan" },
+  pink: { border: "border-mfqc-pink", tag: "text-mfqc-pink" },
+} as const;
+
 export function StatementSlide({
   brand,
   meta,
@@ -18,16 +24,7 @@ export function StatementSlide({
   detail,
   accent = "yellow",
 }: StatementSlideProps) {
-  const isCyan = accent === "cyan";
-  const isPink = accent === "pink";
-
-  const borderColor = isCyan
-    ? "border-mfqc-cyan"
-    : isPink
-      ? "border-mfqc-pink"
-      : "border-mfqc-yellow";
-
-  const tagColor = isCyan ? "text-mfqc-cyan" : isPink ? "text-mfqc-pink" : "text-mfqc-yellow";
+  const { border: borderColor, tag: tagColor } = ACCENT_STYLES[accent];
 
   return (
     <section>

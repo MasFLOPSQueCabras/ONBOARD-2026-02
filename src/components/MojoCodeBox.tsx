@@ -10,6 +10,16 @@ export interface MojoCodeBoxProps {
 const TOKEN_REGEX =
   /(@[a-zA-Z_]\w*)|(\b(?:fn|def|var|let|alias|struct|trait|return|if|elif|else|for|in|while|borrowed|inout|owned|raises|from|import)\b)|(\b(?:Int|UInt|Float32|Float64|Bool|String|DType|UnsafePointer|DTypePointer|SIMD|Scalar|LayoutTensor)\b)|(\b\d+(?:\.\d+)?\b)|("[^"]*")|(\b[a-zA-Z_]\w*(?=[([]))|([->:]+|[()[\]{},=+\-*/])/g;
 
+const TOKEN_CLASSES = [
+  "font-semibold text-emerald-400", // decorator
+  "font-bold text-yellow-400", // keyword
+  "font-medium text-sky-300", // type
+  "text-purple-300", // number
+  "text-emerald-300", // stringLit
+  "text-yellow-300", // funcCall
+  "text-zinc-400", // symbol
+] as const;
+
 const EMPTY_HIGHLIGHT_LINES: readonly number[] = [];
 
 function highlightMojoLine(line: string): ReactNode {
@@ -39,50 +49,17 @@ function highlightMojoLine(line: string): ReactNode {
       elements.push(line.slice(lastIndex, matchStart));
     }
 
-    const [full, decorator, keyword, type, number, stringLit, funcCall, symbol] = match;
-
-    if (decorator) {
-      elements.push(
-        <span key={matchStart} className="font-semibold text-emerald-400">
-          {decorator}
-        </span>,
-      );
-    } else if (keyword) {
-      elements.push(
-        <span key={matchStart} className="font-bold text-yellow-400">
-          {keyword}
-        </span>,
-      );
-    } else if (type) {
-      elements.push(
-        <span key={matchStart} className="font-medium text-sky-300">
-          {type}
-        </span>,
-      );
-    } else if (number) {
-      elements.push(
-        <span key={matchStart} className="text-purple-300">
-          {number}
-        </span>,
-      );
-    } else if (stringLit) {
-      elements.push(
-        <span key={matchStart} className="text-emerald-300">
-          {stringLit}
-        </span>,
-      );
-    } else if (funcCall) {
-      elements.push(
-        <span key={matchStart} className="text-yellow-300">
-          {funcCall}
-        </span>,
-      );
-    } else if (symbol) {
-      elements.push(
-        <span key={matchStart} className="text-zinc-400">
-          {symbol}
-        </span>,
-      );
+    const full = match[0];
+    for (let i = 0; i < TOKEN_CLASSES.length; i++) {
+      const token = match[i + 1];
+      if (token) {
+        elements.push(
+          <span key={matchStart} className={TOKEN_CLASSES[i]}>
+            {token}
+          </span>,
+        );
+        break;
+      }
     }
 
     lastIndex = matchStart + full.length;

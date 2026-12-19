@@ -9,18 +9,40 @@ export interface ViewportConfig {
   isPrintPdf: boolean;
 }
 
+const DESKTOP_VIEWPORT: ViewportConfig = {
+  width: 1600,
+  height: 900,
+  margin: 0.04,
+  isMobile: false,
+  isPrintPdf: false,
+};
+
+const PRINT_VIEWPORT: ViewportConfig = {
+  ...DESKTOP_VIEWPORT,
+  isPrintPdf: true,
+};
+
+function isSameViewport(a: ViewportConfig, b: ViewportConfig): boolean {
+  return (
+    a.width === b.width &&
+    a.height === b.height &&
+    a.margin === b.margin &&
+    a.isMobile === b.isMobile &&
+    a.isPrintPdf === b.isPrintPdf
+  );
+}
+
 export function isPrintPdfSearch(search = window.location.search): boolean {
   return /[?&]print-pdf(?:[=&]|$)/i.test(search);
 }
 
 function computeViewportConfig(): ViewportConfig {
   if (typeof window === "undefined") {
-    return { width: 1600, height: 900, margin: 0.04, isMobile: false, isPrintPdf: false };
+    return DESKTOP_VIEWPORT;
   }
 
-  const isPrintPdf = isPrintPdfSearch();
-  if (isPrintPdf) {
-    return { width: 1600, height: 900, margin: 0.04, isMobile: false, isPrintPdf: true };
+  if (isPrintPdfSearch()) {
+    return PRINT_VIEWPORT;
   }
 
   const vWidth = window.visualViewport?.width ?? window.innerWidth;
@@ -40,7 +62,7 @@ function computeViewportConfig(): ViewportConfig {
     };
   }
 
-  return { width: 1600, height: 900, margin: 0.04, isMobile: false, isPrintPdf: false };
+  return DESKTOP_VIEWPORT;
 }
 
 export function useRevealViewport(): ViewportConfig {
@@ -48,31 +70,20 @@ export function useRevealViewport(): ViewportConfig {
 
   useEffect(() => {
     let printing = false;
+    const updateConfig = (next: ViewportConfig) => {
+      setConfig((prev) => (isSameViewport(prev, next) ? prev : next));
+    };
     const handleResize = () => {
       if (printing) return;
-      setConfig((prev) => {
-        const next = computeViewportConfig();
-        if (
-          prev.width === next.width &&
-          prev.height === next.height &&
-          prev.margin === next.margin &&
-          prev.isMobile === next.isMobile &&
-          prev.isPrintPdf === next.isPrintPdf
-        ) {
-          return prev;
-        }
-        return next;
-      });
+      updateConfig(computeViewportConfig());
     };
     const beforePrint = () => {
       printing = true;
-      flushSync(() =>
-        setConfig({ width: 1600, height: 900, margin: 0.04, isMobile: false, isPrintPdf: true }),
-      );
+      flushSync(() => updateConfig(PRINT_VIEWPORT));
     };
     const afterPrint = () => {
       printing = false;
-      flushSync(() => setConfig(computeViewportConfig()));
+      flushSync(() => updateConfig(computeViewportConfig()));
     };
     const controller = new AbortController();
     const { signal } = controller;

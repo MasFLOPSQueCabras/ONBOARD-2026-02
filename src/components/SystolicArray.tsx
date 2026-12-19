@@ -1,11 +1,24 @@
 import { type CSSProperties, useId } from "react";
 import { DiagramSteps } from "./DiagramSteps";
 
+const SYSTOLIC_STEPS = ["Entradas", "MAC", "Salidas"] as const;
+const SYSTOLIC_AXES = [0, 1, 2] as const;
+const SYSTOLIC_CELLS = SYSTOLIC_AXES.flatMap((row) =>
+  SYSTOLIC_AXES.map((col) => ({
+    key: `${row}-${col}`,
+    label: `C${row + 1}${col + 1}`,
+    x: 180 + col * 136,
+    y: 106 + row * 82,
+    cx: 235 + col * 136,
+    style: { "--wave-delay": `${(row + col) * 140}ms` } as CSSProperties,
+  })),
+);
+
 export function SystolicArray() {
   const id = useId().replaceAll(":", "");
   return (
     <figure className="systolic-array" aria-label="Matriz sistólica didáctica de tres por tres">
-      <DiagramSteps labels={["Entradas", "MAC", "Salidas"]} />
+      <DiagramSteps labels={SYSTOLIC_STEPS} />
       <div className="systolic-scene">
         <svg
           viewBox="0 0 620 360"
@@ -31,7 +44,7 @@ export function SystolicArray() {
           <text className="systolic-label" x="74" y="70">
             A · datos →
           </text>
-          {[0, 1, 2].map((i) => (
+          {SYSTOLIC_AXES.map((i) => (
             <g key={i}>
               <path
                 className="systolic-a"
@@ -47,30 +60,20 @@ export function SystolicArray() {
               <text className="systolic-input" x={235 + i * 136} y="68">{`bk,${i + 1}`}</text>
             </g>
           ))}
-          {[0, 1, 2].flatMap((row) =>
-            [0, 1, 2].map((col) => (
-              <g
-                className="systolic-cell"
-                key={`${row}-${col}`}
-                style={{ "--wave-delay": `${(row + col) * 140}ms` } as CSSProperties}
-              >
-                <rect x={180 + col * 136} y={106 + row * 82} width="110" height="60" rx="7" />
-                <text className="systolic-mac" x={235 + col * 136} y={132 + row * 82}>
-                  × +
-                </text>
-                <text
-                  className="systolic-mac systolic-small"
-                  x={235 + col * 136}
-                  y={153 + row * 82}
-                >{`C${row + 1}${col + 1}`}</text>
-                <text
-                  className="systolic-result"
-                  x={235 + col * 136}
-                  y={142 + row * 82}
-                >{`C${row + 1}${col + 1}`}</text>
-              </g>
-            )),
-          )}
+          {SYSTOLIC_CELLS.map(({ key, label, x, y, cx, style }) => (
+            <g className="systolic-cell" key={key} style={style}>
+              <rect x={x} y={y} width="110" height="60" rx="7" />
+              <text className="systolic-mac" x={cx} y={y + 26}>
+                × +
+              </text>
+              <text className="systolic-mac systolic-small" x={cx} y={y + 47}>
+                {label}
+              </text>
+              <text className="systolic-result" x={cx} y={y + 36}>
+                {label}
+              </text>
+            </g>
+          ))}
         </svg>
       </div>
       <div className="systolic-summary">

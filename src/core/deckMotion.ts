@@ -21,38 +21,53 @@ export function attachDeckMotion(deck: RevealApi, root: HTMLElement) {
   };
 
   const update = () => {
+    const isReady = deck.isReady();
+    const isOverview = deck.isOverview();
+
     // Disable Reveal's legacy paper stylesheet without activating its irreversible PDF view.
     if (!isPrintPdf) {
       document.documentElement.toggleAttribute("data-ordinary-print", printing);
       document.documentElement.classList.toggle("print-pdf", printing || hadPrintClass);
     }
-    const current = deck.isReady() && !deck.isOverview() ? deck.getCurrentSlide() : null;
+
+    const current = isReady && !isOverview ? deck.getCurrentSlide() : null;
     if (active !== current) {
       clearGlitch();
       active?.removeAttribute("data-motion-active");
       active = current;
       active?.setAttribute("data-motion-active", "true");
     }
-    root.dataset.motion = isPrintPdf || printing || reducedMotion.matches ? "static" : "enabled";
-    root.dataset.motionPaused = String(document.hidden || deck.isOverview());
-    if (root.dataset.motion === "static" || root.dataset.motionPaused === "true") clearGlitch();
-    if (deck.isReady()) {
-      const h = deck.getIndices().h;
+
+    const motion = isPrintPdf || printing || reducedMotion.matches ? "static" : "enabled";
+    const motionPaused = String(document.hidden || isOverview);
+    if (root.dataset.motion !== motion) root.dataset.motion = motion;
+    if (root.dataset.motionPaused !== motionPaused) root.dataset.motionPaused = motionPaused;
+
+    const motionLive = motion === "enabled" && motionPaused === "false";
+    if (!motionLive) clearGlitch();
+
+    if (isReady) {
+      const { h, f } = deck.getIndices();
       if (h !== sectionIndex) {
         sectionIndex = h;
-        if (h > 0 && root.dataset.motion === "enabled" && root.dataset.motionPaused === "false") {
+        if (h > 0 && motionLive) {
           glitchHeader = current?.querySelector<HTMLElement>(".inky-header") ?? null;
           glitchHeader?.classList.add("section-entry-glitch");
         }
       }
+
+      const autoAnimate = autoAnimateEnabled && motionLive;
+      if (deck.getConfig().autoAnimate !== autoAnimate) {
+        deck.configure({ autoAnimate });
+      }
+
+      if (active) {
+        const fragmentStep = String(f ?? -1);
+        if (active.dataset.fragmentStep !== fragmentStep) {
+          active.dataset.fragmentStep = fragmentStep;
+        }
+      }
     }
-    const autoAnimate =
-      autoAnimateEnabled &&
-      root.dataset.motion === "enabled" &&
-      root.dataset.motionPaused === "false";
-    if (deck.isReady() && deck.getConfig().autoAnimate !== autoAnimate)
-      deck.configure({ autoAnimate });
-    if (active) active.dataset.fragmentStep = String(deck.getIndices().f ?? -1);
   };
   const beforePrint = () => {
     printing = true;
