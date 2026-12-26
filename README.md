@@ -18,6 +18,7 @@ bun run check:unused # Detect unused files, exports & deps (Knip)
 bun run email:dev    # Preview React Email templates (localhost:3000)
 bun run email:build  # Export HTML & plain-text emails to emails/dist/
 bun run email:copy   # Export & copy ready-to-paste <body> HTML to clipboard
+bun run test:unit    # Check viewport boundaries and email rendering
 bun run test:e2e     # Build and run Playwright suite (Chromium, Firefox, WebKit)
 ```
 
@@ -31,10 +32,21 @@ Use the prebuilt multi-arch image (`ghcr.io/masflopsquecabras/onboard-2026-02/de
 podman compose up dev      # Dev server (http://localhost:5173)
 podman compose up preview  # Production preview (http://localhost:4173/ONBOARD-2026-02/)
 podman compose up email    # Email preview (http://localhost:3000)
-podman compose run --rm ci # Full CI suite (checks, email build, E2E across 3 browsers)
+podman compose run --rm ci # Checks, unit tests, email build and E2E across 3 browsers
 ```
 
 Works identically with `docker compose` or via `.devcontainer/devcontainer.json`.
+
+## Investigating Playwright retries
+
+CI retries a failing test once. A recovered failure produces a warning and keeps the browser job green. Download `playwright-traces-<browser>` from the workflow run for the first failure screenshot (when available) and the retry trace. Artifacts expire after seven days.
+
+To repeat the two WebKit architecture checks locally without retries, run:
+
+```bash
+bun run build
+bunx --no-install playwright test tests/architecture.spec.ts --project=webkit --retries=0 --repeat-each=20 -g 'architecture fragments|diagram motion'
+```
 
 ## Structure
 

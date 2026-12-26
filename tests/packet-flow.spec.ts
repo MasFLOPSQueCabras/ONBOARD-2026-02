@@ -24,20 +24,22 @@ test("packet diagrams and explanations fit across viewports", async ({ page }) =
   await page.setViewportSize(RESPONSIVE_VIEWPORTS[0]);
   await openDeck(page, "./#/bottlenecks");
   for (const viewport of RESPONSIVE_VIEWPORTS) {
-    await setDeckViewport(page, viewport);
-    for (const kind of ["memory", "network"] as const) {
-      await selectSlide(diagram(page, kind));
-      await expectDiagramFits(page, kind);
-      const figure = diagram(page, kind);
-      await expect(figure.locator(".motion-screen .packet-queue")).toBeHidden();
-      await page.keyboard.press("Space");
-      await expect(figure.locator(".motion-screen .packet-queue")).toBeVisible();
-      await expectDiagramFits(page, kind);
-      await page.keyboard.press("p");
-      await expect(figure.locator(".motion-screen .packet-queue")).toBeHidden();
-    }
-    await setDeckViewport(page, { width: viewport.height, height: viewport.width });
-    await expectDiagramFits(page, "network");
+    await test.step(`${viewport.width}×${viewport.height}`, async () => {
+      await setDeckViewport(page, viewport);
+      for (const kind of ["memory", "network"] as const) {
+        await selectSlide(diagram(page, kind));
+        await expectDiagramFits(page, kind);
+        const figure = diagram(page, kind);
+        await expect(figure.locator(".motion-screen .packet-queue")).toBeHidden();
+        await page.keyboard.press("Space");
+        await expect(figure.locator(".motion-screen .packet-queue")).toBeVisible();
+        await expectDiagramFits(page, kind);
+        await page.keyboard.press("p");
+        await expect(figure.locator(".motion-screen .packet-queue")).toBeHidden();
+      }
+      await setDeckViewport(page, { width: viewport.height, height: viewport.width });
+      await expectDiagramFits(page, "network");
+    });
   }
 });
 

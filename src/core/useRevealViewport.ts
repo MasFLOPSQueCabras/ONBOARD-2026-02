@@ -41,12 +41,15 @@ function computeViewportConfig(): ViewportConfig {
     return DESKTOP_VIEWPORT;
   }
 
-  if (isPrintPdfSearch()) {
-    return PRINT_VIEWPORT;
-  }
+  return viewportFor(
+    window.visualViewport?.width ?? window.innerWidth,
+    window.visualViewport?.height ?? window.innerHeight,
+    window.location.search,
+  );
+}
 
-  const vWidth = window.visualViewport?.width ?? window.innerWidth;
-  const vHeight = window.visualViewport?.height ?? window.innerHeight;
+export function viewportFor(vWidth: number, vHeight: number, search: string): ViewportConfig {
+  if (isPrintPdfSearch(search)) return PRINT_VIEWPORT;
   const isMobile = vHeight > vWidth || vWidth < 768;
 
   if (isMobile) {

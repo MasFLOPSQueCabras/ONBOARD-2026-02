@@ -28,5 +28,7 @@ services:
       - "3000:3000"
 
   ci:
+    # Allow all 12 local Playwright workers and their browser threads.
+    pids_limit: 8192
     <<: *mfqc
-    command: sh -c "bun install --frozen-lockfile && bun --parallel check check:unused email:build && bun run test:e2e"
+    command: sh -c "bun install --frozen-lockfile && bun --parallel check check:unused email:build test:unit && bun run test:e2e"

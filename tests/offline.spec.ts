@@ -27,7 +27,7 @@ async function attemptFailedUpdate(page: Page) {
         { once: true },
       );
     });
-    await registration.update();
+    window.dispatchEvent(new Event("online"));
     await failed;
   });
 }
@@ -142,16 +142,24 @@ test("a first-slide visit saves posters and print-pdf for reopening offline", as
   for (const [font, statuses] of fontResults) {
     expect(statuses, font).toEqual(["loaded"]);
   }
-  const chartIssues = await reopened.evaluate(() =>
-    [...document.querySelectorAll("[data-chart] svg")].flatMap((svg, index) => {
-      const issues: string[] = [];
-      if (svg.getBoundingClientRect().width <= 0) issues.push(`chart ${index}: zero width`);
-      if (/NaN|Infinity/.test(svg.innerHTML)) issues.push(`chart ${index}: invalid number`);
-      return issues;
-    }),
-  );
-  expect(chartIssues).toEqual([]);
-  await exportPdf(reopened, browserName);
+  await test.step("Offline bandwidth and power charts", async () => {
+    for (const metric of ["bandwidth", "power"]) {
+      const charts = reopened.locator(`[data-chart="${metric}"] svg`);
+      await expect(charts.first()).toBeVisible();
+      const issues = await charts.evaluateAll((svgs) =>
+        svgs.flatMap((svg, index) => {
+          const { width, height } = svg.getBoundingClientRect();
+          if (!(width > 0 && height > 0)) return [`SVG ${index} has no size`];
+          if (!svg.childElementCount) return [`SVG ${index} is empty`];
+          if (/NaN|Infinity/.test(svg.innerHTML)) return [`SVG ${index} has invalid values`];
+          return [];
+        }),
+      );
+      expect(issues, metric).toEqual([]);
+    }
+  });
+  await test.step("Offline PDF page count", () =>
+    exportPdf(reopened, browserName, EXPECTED_SLIDES));
   expect(errors).toEqual([]);
   expect(
     requests.filter(
@@ -201,8 +209,32 @@ test("unavailable service worker storage leaves the presentation usable", async 
 });
 
 test("a failed update preserves the cached release", async ({ page, context, release }) => {
+  await page.clock.setFixedTime(new Date("2026-01-01T00:00:00Z"));
   await page.goto(release.url);
   await readyOffline(page);
+  await test.step("Visible tabs check once per minute", async () => {
+    const counts = await page.evaluate(() => {
+      const prototype = ServiceWorkerRegistration.prototype;
+      const original = Object.getOwnPropertyDescriptor(prototype, "update")!;
+      const now = Date.now;
+      let calls = 0;
+      prototype.update = function () {
+        calls++;
+        return Promise.resolve(this);
+      };
+      try {
+        return [59999, 60000, 60001].map((elapsed) => {
+          Date.now = () => now() + elapsed;
+          document.dispatchEvent(new Event("visibilitychange"));
+          return calls;
+        });
+      } finally {
+        Date.now = now;
+        Object.defineProperty(prototype, "update", original);
+      }
+    });
+    expect(counts).toEqual([0, 1, 1]);
+  });
   release.version = 2;
   release.unavailableFileSuffix = "index.html";
   await attemptFailedUpdate(page);

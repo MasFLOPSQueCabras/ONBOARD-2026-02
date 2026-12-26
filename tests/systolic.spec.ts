@@ -18,17 +18,19 @@ test("systolic stages fit and reverse across viewports", async ({ page }) => {
   const slide = page.locator("section.systolic-slide");
   const figure = page.locator(".systolic-array");
   for (const viewport of RESPONSIVE_VIEWPORTS) {
-    await setDeckViewport(page, viewport);
-    await selectSlide(slide);
-    for (let stage = 0; stage < 3; stage++) {
-      if (stage) await page.keyboard.press("Space");
-      await expect(figure.locator(`.systolic-stage-${stage}`)).toBeVisible();
-      await expectSlideFits(slide, "p,svg,figcaption", 1);
-    }
-    await page.keyboard.press("p");
-    await expect(figure.locator(".systolic-stage-1")).toBeVisible();
-    await page.keyboard.press("p");
-    await expect(figure.locator(".systolic-stage-0")).toBeVisible();
+    await test.step(`${viewport.width}×${viewport.height}`, async () => {
+      await setDeckViewport(page, viewport);
+      await selectSlide(slide);
+      for (let stage = 0; stage < 3; stage++) {
+        if (stage) await page.keyboard.press("Space");
+        await expect(figure.locator(`.systolic-stage-${stage}`)).toBeVisible();
+        await expectSlideFits(slide, "p,svg,figcaption", 1);
+      }
+      await page.keyboard.press("p");
+      await expect(figure.locator(".systolic-stage-1")).toBeVisible();
+      await page.keyboard.press("p");
+      await expect(figure.locator(".systolic-stage-0")).toBeVisible();
+    });
   }
   await page.keyboard.press("Space");
   await expect(figure.locator(".systolic-stage-1")).toBeVisible();

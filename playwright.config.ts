@@ -10,7 +10,7 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   workers: process.env.CI ? ciWorkers : localWorkers,
-  reporter: process.env.CI ? [["github"], ["list"]] : "list",
+  reporter: process.env.CI ? [["github"], ["list"], ["./tests/support/retries.ts"]] : "list",
   use: {
     baseURL: "http://127.0.0.1:4173/ONBOARD-2026-02/",
     trace: "on-first-retry",

@@ -14,6 +14,7 @@
     "email:dev": "email dev --dir emails --port 3000",
     "email:build": "bun run scripts/render-email.ts",
     "email:copy": "bun run scripts/render-email.ts --copy",
+    "test:unit": "bun test ./unit",
     "test:e2e": "bun run build && playwright test"
   },
   "dependencies": {

@@ -6,16 +6,6 @@ import { render, toPlainText } from "react-email";
 import { INVITATION_DEFAULTS } from "../src/config.ts";
 import MfqcInvitation from "../emails/MfqcInvitation.tsx";
 
-const { values } = parseArgs({
-  options: {
-    name: { type: "string" },
-    date: { type: "string" },
-    time: { type: "string" },
-    location: { type: "string" },
-    copy: { type: "boolean", default: false },
-  },
-});
-
 function extractBodyHtml(html: string): string {
   const body = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i)?.[1];
   if (!body) {
@@ -55,7 +45,12 @@ function copyToClipboard(text: string): string {
   );
 }
 
-async function main() {
+export async function renderInvitation(values: {
+  name?: string;
+  date?: string;
+  time?: string;
+  location?: string;
+}) {
   const props = {
     ...INVITATION_DEFAULTS,
     recipientName: values.name ?? "{{nombre}}",
@@ -64,20 +59,33 @@ async function main() {
     ...(values.location ? { eventLocation: values.location } : {}),
   };
 
-  console.log("Rendering MfqcInvitation to HTML...");
-
   const html = await render(MfqcInvitation(props), { pretty: true });
   for (const [field, expected] of [
     ["recipientName", props.recipientName],
     ["presentationUrl", props.presentationUrl],
     ["posterUrl", props.posterUrl],
   ] as const) {
-    if (!html.includes(expected)) {
+    if (!html.includes(Bun.escapeHTML(expected))) {
       throw new Error(`Rendered email HTML is missing expected ${field}: ${expected}`);
     }
   }
 
-  const plainText = toPlainText(html);
+  return { html, plainText: toPlainText(html) };
+}
+
+async function main() {
+  const { values } = parseArgs({
+    options: {
+      name: { type: "string" },
+      date: { type: "string" },
+      time: { type: "string" },
+      location: { type: "string" },
+      copy: { type: "boolean", default: false },
+    },
+  });
+
+  console.log("Rendering MfqcInvitation to HTML...");
+  const { html, plainText } = await renderInvitation(values);
 
   const outDir = resolve(import.meta.dirname, "../emails/dist");
   const outHtmlPath = resolve(outDir, "invitation.html");
@@ -100,7 +108,8 @@ async function main() {
   }
 }
 
-main().catch((err) => {
-  console.error("Failed to render email:", err);
-  process.exit(1);
-});
+if (import.meta.main)
+  main().catch((err) => {
+    console.error("Failed to render email:", err);
+    process.exit(1);
+  });

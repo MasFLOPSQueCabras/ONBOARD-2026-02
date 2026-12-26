@@ -1,10 +1,17 @@
 {
-  "entry": ["src/main.tsx", "src/posters/main.tsx", "emails/*.tsx", "scripts/*.ts"],
+  "entry": [
+    "src/main.tsx",
+    "src/posters/main.tsx",
+    "emails/*.tsx",
+    "scripts/*.ts",
+    "tests/support/retries.ts",
+  ],
   "project": [
     "src/**/*.{ts,tsx,css}",
     "emails/**/*.tsx",
     "scripts/**/*.ts",
     "tests/**/*.ts",
+    "unit/**/*.ts",
     "*.ts",
   ],
   // AGENTS.md invokes the local intent CLI to discover and load repository skills.

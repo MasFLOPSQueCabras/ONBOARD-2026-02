@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import {
   EXPECTED_SLIDES,
   FAST_POLL,
@@ -12,6 +12,27 @@ import {
   setDeckViewport,
   waitForPrintReady,
 } from "./support/deck";
+
+async function expectFlicker(page: Page, root: string) {
+  await expect
+    .poll(
+      () =>
+        page.locator(root).evaluate((element) => {
+          const overhead = getComputedStyle(element, "::after");
+          const neon = getComputedStyle(element.querySelector(".title-neon-flops")!);
+          const index = neon.animationName.split(", ").indexOf("neon-box-flicker");
+          return [
+            overhead.animationName,
+            overhead.animationPlayState,
+            overhead.animationDuration,
+            neon.animationDuration.split(", ")[index],
+            neon.animationPlayState.split(", ")[index],
+          ];
+        }),
+      FAST_POLL,
+    )
+    .toEqual(["bulb-overhead-flicker", "running", "3.6s", "3.6s", "running"]);
+}
 
 test.beforeEach(({ page }) => failOnPageError(page));
 
@@ -37,7 +58,17 @@ test("keyboard navigation, overview and returning from the poster", async ({ pag
 test("returning to the title slide in overview keeps it visible", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await openDeck(page);
+  await expectFlicker(page, ".reveal-viewport");
   await page.keyboard.press("Escape");
+  await expect
+    .poll(
+      () =>
+        page
+          .locator(".reveal-viewport")
+          .evaluate((el) => getComputedStyle(el, "::after").animationPlayState),
+      FAST_POLL,
+    )
+    .toBe("paused");
   await expect(page.locator(".reveal")).toHaveClass(/overview/);
   await page.keyboard.press("ArrowRight");
   await page.keyboard.press("ArrowRight");
@@ -96,29 +127,31 @@ test("content fits across viewports", async ({ page }) => {
   await page.setViewportSize(RESPONSIVE_VIEWPORTS[0]);
   await openDeck(page);
   for (const viewport of RESPONSIVE_VIEWPORTS) {
-    await setDeckViewport(page, viewport);
-    await selectSlide(page.locator(".slides > section").first());
-    await expectSlideFits(page.locator(".slides > section").first());
-    for (const selector of ["#navigation", "#connect"]) {
-      await selectSlide(page.locator(selector).first());
-      await expectSlideFits(page.locator(selector));
-    }
-    for (const selector of [
-      "[data-hardware-cards]",
-      "[data-rubin-dsx]",
-      "[data-dsx-pod-specs]",
-      '[data-chart="bandwidth"]',
-      '[data-chart="power"]',
-    ]) {
-      await selectSlide(page.locator(selector).first());
-      await expectSlideFits(page.locator(selector).first());
-    }
-    await selectSlide(
-      page.locator('[aria-label="Gráfica de Jerarquía de Latencias de Memoria"]').first(),
-    );
-    await expectSlideFits(
-      page.locator('[aria-label="Gráfica de Jerarquía de Latencias de Memoria"]'),
-    );
+    await test.step(`${viewport.width}×${viewport.height}`, async () => {
+      await setDeckViewport(page, viewport);
+      await selectSlide(page.locator(".slides > section").first());
+      await expectSlideFits(page.locator(".slides > section").first());
+      for (const selector of ["#navigation", "#connect"]) {
+        await selectSlide(page.locator(selector).first());
+        await expectSlideFits(page.locator(selector));
+      }
+      for (const selector of [
+        "[data-hardware-cards]",
+        "[data-rubin-dsx]",
+        "[data-dsx-pod-specs]",
+        '[data-chart="bandwidth"]',
+        '[data-chart="power"]',
+      ]) {
+        await selectSlide(page.locator(selector).first());
+        await expectSlideFits(page.locator(selector).first());
+      }
+      await selectSlide(
+        page.locator('[aria-label="Gráfica de Jerarquía de Latencias de Memoria"]').first(),
+      );
+      await expectSlideFits(
+        page.locator('[aria-label="Gráfica de Jerarquía de Latencias de Memoria"]'),
+      );
+    });
   }
 });
 
@@ -162,6 +195,8 @@ test("both poster orientations print and remain navigable", async ({ page, brows
     await expect(page.locator("#poster-root svg")).toBeVisible();
     await exportPdf(page, browserName, 1);
   }
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expectFlicker(page, "#poster-root");
   await page.getByRole("link", { name: "Volver a Slides" }).click();
   await page.waitForFunction(() => window.RevealDeck?.isReady());
 });
@@ -172,64 +207,72 @@ test("PDF has populated slides, static diagrams, desktop chart labels and contai
 }) => {
   await page.setViewportSize({ width: 1920, height: 1080 });
   await openDeck(page, "./?print-pdf");
-  await expect(page.locator(".pdf-page").first()).toBeVisible();
-  await expect(page.locator(".pdf-page").last()).toBeVisible();
-  await expect(page.locator(".pdf-page")).toHaveCount(EXPECTED_SLIDES);
-  await expect(page.locator(".section-entry-glitch")).toHaveCount(0);
-  await expect(
-    page.locator('[aria-label="Gráfica de Jerarquía de Latencias de Memoria"]'),
-  ).toContainText("01 // L1 D-Cache");
-  for (const selector of [
-    "[data-hardware-cards]",
-    "[data-rubin-dsx]",
-    "[data-dsx-pod-specs]",
-    '[data-chart="bandwidth"]',
-    '[data-chart="power"]',
-  ]) {
-    await expectSlideFits(page.locator(selector).first());
-  }
-  const sequence = "[data-compute-transformation]";
-  await expect(page.locator(`${sequence} > .motion-screen`)).toBeHidden();
-  await expect(page.locator(`${sequence} .compute-print-stage`)).toHaveCount(3);
-  for (const stage of ["laptop", "gpu", "node"]) {
-    await expect(page.locator(`${sequence} [data-stage="${stage}"] .compute-${stage}`)).toHaveCSS(
-      "opacity",
-      "1",
+  await test.step("Page count, labels and layout", async () => {
+    await expect(page.locator(".pdf-page").first()).toBeVisible();
+    await expect(page.locator(".pdf-page").last()).toBeVisible();
+    await expect(page.locator(".pdf-page")).toHaveCount(EXPECTED_SLIDES);
+    await expect(page.locator(".section-entry-glitch")).toHaveCount(0);
+    await expect(
+      page.locator('[aria-label="Gráfica de Jerarquía de Latencias de Memoria"]'),
+    ).toContainText("01 // L1 D-Cache");
+    for (const selector of [
+      "[data-hardware-cards]",
+      "[data-rubin-dsx]",
+      "[data-dsx-pod-specs]",
+      '[data-chart="bandwidth"]',
+      '[data-chart="power"]',
+    ]) {
+      await expectSlideFits(page.locator(selector).first());
+    }
+  });
+  await test.step("Static architecture stages", async () => {
+    const sequence = "[data-compute-transformation]";
+    await expect(page.locator(`${sequence} > .motion-screen`)).toBeHidden();
+    await expect(page.locator(`${sequence} .compute-print-stage`)).toHaveCount(3);
+    for (const stage of ["laptop", "gpu", "node"]) {
+      await expect(page.locator(`${sequence} [data-stage="${stage}"] .compute-${stage}`)).toHaveCSS(
+        "opacity",
+        "1",
+      );
+      const other = stage === "laptop" ? "node" : "laptop";
+      await expect(
+        page.locator(`${sequence} [data-stage="${stage}"] .compute-${other}`),
+      ).toHaveCount(0);
+    }
+    await expectSlideFits(
+      page.locator("section:has(> .box-border [data-compute-transformation])"),
+      "h2,h3,p,svg,.diagram-steps",
+      1,
     );
-    const other = stage === "laptop" ? "node" : "laptop";
-    await expect(page.locator(`${sequence} [data-stage="${stage}"] .compute-${other}`)).toHaveCount(
-      0,
+    await expectSlideFits(
+      page.locator("section:has(> .box-border [data-connected-cluster])"),
+      "h2,h3,p,svg,.diagram-steps",
+      1,
     );
-  }
-  await expectSlideFits(
-    page.locator("section:has(> .box-border [data-compute-transformation])"),
-    "h2,h3,p,svg,.diagram-steps",
-    1,
-  );
-  await expectSlideFits(
-    page.locator("section:has(> .box-border [data-connected-cluster])"),
-    "h2,h3,p,svg,.diagram-steps",
-    1,
-  );
-  for (const capability of await page.locator(".hardware-capability").all()) {
-    await expect(capability).toBeVisible();
-  }
-  for (const kind of ["memory", "network"] as const) {
-    const figure = page.locator(`[data-packet-flow="${kind}"]`);
-    await expectSlideFits(figure, "h2,p,svg,dl,.diagram-steps", 1);
-    await expect(figure.locator(".packet-static .packet-queue")).toBeVisible();
-    await expect(figure.locator(".packet-pulse").first()).toBeHidden();
-  }
-  const emptyPages = await page
-    .locator(".pdf-page")
-    .evaluateAll((pages) => pages.filter((page) => !page.textContent?.trim()).length);
-  expect(emptyPages).toBe(0);
-  await page.emulateMedia({ media: "print" });
-  await waitForPrintReady(page);
-  const systolicSlide = page.locator("section.systolic-slide");
-  for (let stage = 0; stage < 3; stage++) {
-    await expect(systolicSlide.locator(`.systolic-stage-${stage}`)).toBeVisible();
-  }
-  await expect(systolicSlide.locator(".systolic-result").first()).toBeVisible();
-  await exportPdf(page, browserName, EXPECTED_SLIDES);
+  });
+  await test.step("Hardware and packet diagrams", async () => {
+    for (const capability of await page.locator(".hardware-capability").all()) {
+      await expect(capability).toBeVisible();
+    }
+    for (const kind of ["memory", "network"] as const) {
+      const figure = page.locator(`[data-packet-flow="${kind}"]`);
+      await expectSlideFits(figure, "h2,p,svg,dl,.diagram-steps", 1);
+      await expect(figure.locator(".packet-static .packet-queue")).toBeVisible();
+      await expect(figure.locator(".packet-pulse").first()).toBeHidden();
+    }
+  });
+  await test.step("Populated pages and printed systolic stages", async () => {
+    const emptyPages = await page
+      .locator(".pdf-page")
+      .evaluateAll((pages) => pages.filter((page) => !page.textContent?.trim()).length);
+    expect(emptyPages).toBe(0);
+    await page.emulateMedia({ media: "print" });
+    await waitForPrintReady(page);
+    const systolicSlide = page.locator("section.systolic-slide");
+    for (let stage = 0; stage < 3; stage++) {
+      await expect(systolicSlide.locator(`.systolic-stage-${stage}`)).toBeVisible();
+    }
+    await expect(systolicSlide.locator(".systolic-result").first()).toBeVisible();
+    await exportPdf(page, browserName, EXPECTED_SLIDES);
+  });
 });

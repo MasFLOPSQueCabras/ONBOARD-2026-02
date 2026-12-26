@@ -64,6 +64,12 @@ export async function selectSlide(content: Locator, fragment = -1) {
     if (!deck || !slide) throw new Error("Expected content inside a Reveal slide");
     const { h, v } = deck.getIndices(slide);
     deck.slide(h, v, fragment);
+    const current = deck.getIndices();
+    if (deck.getCurrentSlide() !== slide || (current.f ?? -1) !== fragment) {
+      throw new Error(
+        `Expected slide ${h}/${v} fragment ${fragment}, got ${JSON.stringify(current)}`,
+      );
+    }
   }, fragment);
   await expect(content).toBeVisible();
 }

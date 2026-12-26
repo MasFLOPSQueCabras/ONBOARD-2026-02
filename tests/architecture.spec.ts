@@ -77,19 +77,21 @@ test("architecture fits and preserves its stage during resize across viewports",
   await page.setViewportSize(RESPONSIVE_VIEWPORTS[0]);
   await openDeck(page, "./#/what-is-hpc");
   for (const viewport of RESPONSIVE_VIEWPORTS) {
-    await setDeckViewport(page, viewport);
-    await slideToId(page, "what-is-hpc", 0, -1);
-    for (const stage of ["laptop", "gpu", "node"] as const) {
-      await expectStage(page, stage);
+    await test.step(`${viewport.width}×${viewport.height}`, async () => {
+      await setDeckViewport(page, viewport);
+      await slideToId(page, "what-is-hpc", 0, -1);
+      for (const stage of ["laptop", "gpu", "node"] as const) {
+        await expectStage(page, stage);
+        await expectArchitectureFits(page);
+        await page.keyboard.press("Space");
+      }
+      await expect(page.locator("[data-connected-cluster]")).toBeVisible();
       await expectArchitectureFits(page);
-      await page.keyboard.press("Space");
-    }
-    await expect(page.locator("[data-connected-cluster]")).toBeVisible();
-    await expectArchitectureFits(page);
-    await page.keyboard.press("p");
-    await setDeckViewport(page, { width: viewport.height, height: viewport.width });
-    await expectStage(page, "node");
-    await expectArchitectureFits(page);
+      await page.keyboard.press("p");
+      await setDeckViewport(page, { width: viewport.height, height: viewport.width });
+      await expectStage(page, "node");
+      await expectArchitectureFits(page);
+    });
   }
 });
 
