@@ -2,6 +2,8 @@ import { expect, type Page } from "@playwright/test";
 import { openDeck, readyOffline, exportPdf, EXPECTED_SLIDES } from "./support/deck";
 import { test } from "./support/release";
 
+test.use({ serviceWorkers: "allow" });
+
 async function cachedUrls(page: Page) {
   return page.evaluate(async () => {
     const keys = await caches.keys();
@@ -59,7 +61,6 @@ test("a first-slide visit saves every slide, font and image for reopening offlin
     for (const [index, slide] of deck.getSlides().entries()) {
       const { h, v } = deck.getIndices(slide);
       deck.slide(h, v, -1);
-      await new Promise(requestAnimationFrame);
       const present = document.querySelector<HTMLElement>("section.present:not(.stack)");
       if (!present || !present.getClientRects().length) {
         issues.push(`slide ${index}: not visible`);

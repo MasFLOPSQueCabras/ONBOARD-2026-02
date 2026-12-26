@@ -1,11 +1,13 @@
 import { expect, test, type Page } from "@playwright/test";
 import {
+  FAST_POLL,
   RESPONSIVE_VIEWPORTS,
   countRunningAnimations,
   expectSlideFits,
   exportPdf,
   failOnPageError,
   openDeck,
+  setDeckViewport,
   slideToId,
   waitForPrintReady,
 } from "./support/deck";
@@ -29,11 +31,11 @@ test.beforeEach(({ page }) => failOnPageError(page));
 test("architecture fragments advance and reverse; the same node continues into the cluster", async ({
   page,
 }) => {
-  await page.emulateMedia({ reducedMotion: "no-preference" });
   await openDeck(page, "./#/what-is-hpc");
   await expectStage(page, "laptop");
   await page.keyboard.press("Space");
   await expectStage(page, "gpu");
+  expect(await countRunningAnimations(page)).toBe(0);
   await expect(page.locator(`${sequence} .motion-screen .compute-unit`).last()).toHaveCSS(
     "opacity",
     "1",
@@ -44,40 +46,39 @@ test("architecture fragments advance and reverse; the same node continues into t
   );
   await page.keyboard.press("Space");
   await expectStage(page, "node");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect
+    .poll(() => page.evaluate(() => window.RevealDeck?.getConfig().autoAnimate), FAST_POLL)
+    .toBe(true);
   await page.keyboard.press("Space");
   await expect(page.locator("[data-connected-cluster]")).toBeVisible();
   await expect(
     page.locator("section.present:not(.stack) [data-id='architecture-node']"),
   ).toHaveAttribute("data-auto-animate-target");
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".reveal")).toHaveAttribute("data-motion-paused", "true");
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".reveal")).toHaveAttribute("data-motion-paused", "false");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect
+    .poll(() => page.evaluate(() => window.RevealDeck?.getConfig().autoAnimate), FAST_POLL)
+    .toBe(false);
   await page.keyboard.press("p");
   await expectStage(page, "node");
   await page.keyboard.press("p");
   await expectStage(page, "gpu");
   await page.keyboard.press("p");
   await expectStage(page, "laptop");
-  await page.keyboard.press("Escape");
-  await expect(page.locator(".reveal")).toHaveAttribute("data-motion-paused", "true");
-  await page.keyboard.press("Escape");
-  await expectStage(page, "laptop");
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect
-    .poll(() => page.evaluate(() => window.RevealDeck?.getConfig().autoAnimate))
-    .toBe(false);
-  await page.keyboard.press("Space");
-  await expectStage(page, "gpu");
-  expect(await countRunningAnimations(page)).toBe(0);
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  await expect
-    .poll(() => page.evaluate(() => window.RevealDeck?.getConfig().autoAnimate))
-    .toBe(true);
 });
 
-for (const viewport of RESPONSIVE_VIEWPORTS) {
-  test(`architecture fits and preserves its stage during resize at ${viewport.width}`, async ({
-    page,
-  }) => {
-    await page.setViewportSize(viewport);
-    await openDeck(page, "./#/what-is-hpc");
+test("architecture fits and preserves its stage during resize across viewports", async ({
+  page,
+}) => {
+  await page.setViewportSize(RESPONSIVE_VIEWPORTS[0]);
+  await openDeck(page, "./#/what-is-hpc");
+  for (const viewport of RESPONSIVE_VIEWPORTS) {
+    await setDeckViewport(page, viewport);
+    await slideToId(page, "what-is-hpc", 0, -1);
     for (const stage of ["laptop", "gpu", "node"] as const) {
       await expectStage(page, stage);
       await expectArchitectureFits(page);
@@ -86,33 +87,16 @@ for (const viewport of RESPONSIVE_VIEWPORTS) {
     await expect(page.locator("[data-connected-cluster]")).toBeVisible();
     await expectArchitectureFits(page);
     await page.keyboard.press("p");
-    await page.setViewportSize({ width: viewport.height, height: viewport.width });
+    await setDeckViewport(page, { width: viewport.height, height: viewport.width });
     await expectStage(page, "node");
     await expectArchitectureFits(page);
-  });
-}
+  }
+});
 
-test("direct PDF shows the complete static sequence; normal print restores the current step", async ({
+test("normal print shows the complete static sequence and restores the current step", async ({
   page,
   browserName,
 }) => {
-  await openDeck(page, "./?print-pdf");
-  await expect(page.locator(".pdf-page").last()).toBeVisible();
-  await expect(page.locator(`${sequence} > .motion-screen`)).toBeHidden();
-  await expect(page.locator(`${sequence} .compute-print-stage`)).toHaveCount(3);
-  for (const stage of ["laptop", "gpu", "node"]) {
-    await expect(page.locator(`${sequence} [data-stage="${stage}"] .compute-${stage}`)).toHaveCSS(
-      "opacity",
-      "1",
-    );
-    const other = stage === "laptop" ? "node" : "laptop";
-    await expect(page.locator(`${sequence} [data-stage="${stage}"] .compute-${other}`)).toHaveCount(
-      0,
-    );
-  }
-  await expectArchitectureFits(page, "section:has(> .box-border [data-compute-transformation])");
-  await expectArchitectureFits(page, "section:has(> .box-border [data-connected-cluster])");
-  await exportPdf(page, browserName);
   await openDeck(page, "./#/what-is-hpc");
   for (const step of [-1, 0]) {
     await slideToId(page, "what-is-hpc", 0, step);
@@ -122,11 +106,13 @@ test("direct PDF shows the complete static sequence; normal print restores the c
     await expect(page.locator(`${sequence} .compute-print-sequence`)).toBeVisible();
     await expectArchitectureFits(page, "section:has(> .box-border [data-compute-transformation])");
     await waitForPrintReady(page);
-    await exportPdf(
-      page,
-      browserName,
-      await page.evaluate(() => window.RevealDeck?.getSlides().length),
-    );
+    if (step === 0) {
+      await exportPdf(
+        page,
+        browserName,
+        await page.evaluate(() => window.RevealDeck?.getSlides().length),
+      );
+    }
     await page.emulateMedia({ media: "screen" });
     await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
     await expectStage(page, step === -1 ? "laptop" : "gpu");

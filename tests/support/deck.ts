@@ -22,6 +22,30 @@ export async function readyOffline(page: Page) {
   await expect(page.locator('[role="status"]')).toHaveCount(0);
 }
 
+export const FAST_POLL = { intervals: [20, 50, 100] };
+
+export async function setDeckViewport(page: Page, viewport: { width: number; height: number }) {
+  await page.setViewportSize(viewport);
+  const isMobile = viewport.height > viewport.width || viewport.width < 768;
+  const expectedWidth = isMobile ? 440 : 1600;
+  const expectedHeight = isMobile
+    ? Math.max(
+        760,
+        Math.min(1040, Math.round((440 * viewport.height) / Math.max(viewport.width, 1))),
+      )
+    : 900;
+  await expect
+    .poll(
+      () =>
+        page.evaluate(() => {
+          const cfg = window.RevealDeck?.getConfig();
+          return cfg ? { width: cfg.width, height: cfg.height } : null;
+        }),
+      FAST_POLL,
+    )
+    .toEqual({ width: expectedWidth, height: expectedHeight });
+}
+
 export async function openDeck(page: Page, url = "./") {
   await page.goto(url);
   await page.waitForFunction(() => {

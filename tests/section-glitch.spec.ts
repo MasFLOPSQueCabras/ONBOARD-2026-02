@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { EXPECTED_SLIDES, failOnPageError, openDeck, slideToId } from "./support/deck";
+import { FAST_POLL, failOnPageError, openDeck, slideToId } from "./support/deck";
 
 test.beforeEach(({ page }) => failOnPageError(page));
 
@@ -19,7 +19,7 @@ test("section glitch fires once per section entry and not on fragments or overvi
   });
   await slideToId(page, "what-is-hpc", 0, -1);
   const count = () => page.evaluate(() => Number(document.documentElement.dataset.glitchCount));
-  await expect.poll(count).toBe(1);
+  await expect.poll(count, FAST_POLL).toBe(1);
   await expect(page.locator(".section-entry-glitch")).toHaveCount(0);
   await page.keyboard.press("Space");
   await page.keyboard.press("Escape");
@@ -28,7 +28,7 @@ test("section glitch fires once per section entry and not on fragments or overvi
   await slideToId(page, "what-is-hpc", 1);
   expect(await count()).toBe(1);
   await slideToId(page, "hpc-magnitude", 0);
-  await expect.poll(count).toBe(2);
+  await expect.poll(count, FAST_POLL).toBe(2);
   await expect(page.locator(".section-entry-glitch")).toHaveCount(0);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(page.locator(".reveal")).toHaveAttribute("data-motion", "static");
@@ -47,21 +47,19 @@ test("section glitch fires once per section entry and not on fragments or overvi
     document.head.append(freeze);
   });
   await slideToId(page, "bottlenecks", 0);
-  await expect.poll(count).toBe(3);
+  await expect.poll(count, FAST_POLL).toBe(3);
   await expect(page.locator(".section-entry-glitch")).toHaveCSS("animation-duration", "0.12s");
   await page.evaluate(() => {
     document.getElementById("test-freeze-glitch")?.remove();
   });
   await expect(page.locator(".section-entry-glitch")).toHaveCount(0);
 });
-test("direct entry and print suppress decorative motion as requested", async ({ page }) => {
+
+test("direct entry suppresses decorative motion as requested", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await openDeck(page, "./#/bottlenecks");
   await expect(page.locator(".section-entry-glitch")).toHaveCount(0);
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await expect(page.locator(".reveal")).toHaveAttribute("data-motion", "enabled");
-  await expect(page.locator(".section-entry-glitch")).toHaveCount(0);
-  await openDeck(page, "./?print-pdf");
-  await expect(page.locator(".pdf-page")).toHaveCount(EXPECTED_SLIDES);
   await expect(page.locator(".section-entry-glitch")).toHaveCount(0);
 });
